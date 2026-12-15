@@ -63,8 +63,8 @@ cosas que Netlify no ejecuta: va en un alojamiento de contenedores (Render, Rail
 
 **Backend en Render**: `render.yaml` (raíz) es un *Blueprint* que crea el servicio Docker y su PostgreSQL 16 y
 rellena solo la base de datos y `JWT_SECRET`. En Render: *New > Blueprint*, elegir el repositorio y, cuando las pida,
-escribir `ALLOWED_ORIGINS` y las `S3_*`. Antes hay que tener el bucket creado (Cloudflare R2: *R2 > Create bucket* y
-un token de API con permiso de lectura y escritura sobre él). En el plan gratuito el servicio se duerme tras 15 min sin
+escribir `ALLOWED_ORIGINS` y las `S3_*`. Antes hay que tener el bucket creado: Backblaze B2 (10 GB gratis, sin tarjeta),
+bucket privado y una *Application Key* de lectura y escritura sobre él. En el plan gratuito el servicio se duerme tras 15 min sin
 uso y la base de datos caduca a los 30 días.
 
 Variables que usa el backend (en Render, las del Blueprint):
@@ -74,7 +74,7 @@ Variables que usa el backend (en Render, las del Blueprint):
 | `SPRING_PROFILES_ACTIVE` | `prod` (sin él arranca el perfil `local`, con claves públicas) |
 | `DB_URL` o `DB_HOST` + `DB_PORT` + `DB_NAME`; `DB_USER`, `DB_PASSWORD` | PostgreSQL 16 |
 | `JWT_SECRET` | 32 bytes aleatorios en Base64 (`openssl rand -base64 32`) |
-| `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | almacén de fotos (Cloudflare R2, B2...); el bucket tiene que existir |
+| `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | almacén de fotos (Backblaze B2 o cualquier S3); el bucket tiene que existir |
 | `ALLOWED_ORIGINS` | dirección de la web, p. ej. `https://photography-now.netlify.app` (varias, separadas por comas; admite `*`) |
 | `PORT` | la pone el alojamiento; por defecto 8080 |
 
