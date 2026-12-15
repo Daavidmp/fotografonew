@@ -33,6 +33,8 @@ export interface TeacherSummaryDto {
   sessionMinutes: number;
   topics: string[];
   nextSlotAt: string | null;
+  /** Profile photo, `null` when none. */
+  avatarUrl?: string | null;
 }
 
 export interface SlotDto {
@@ -52,6 +54,7 @@ export interface TeacherDetailDto {
   sessionMinutes: number;
   topics: string[];
   openSlots: SlotDto[];
+  avatarUrl?: string | null;
 }
 
 export interface PersonRefDto {

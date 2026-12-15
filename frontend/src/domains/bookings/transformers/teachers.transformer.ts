@@ -42,6 +42,8 @@ function priceLabel(cents: number | null, i18n: BookingsI18n): string {
 export interface TeacherCardView {
   id: string;
   name: string;
+  /** Profile photo, `null` shows the initials. */
+  avatarUrl: string | null;
   headline: string;
   priceLabel: string;
   minutesLabel: string;
@@ -53,6 +55,7 @@ export function toTeacherCardView(dto: TeacherSummaryDto, i18n: BookingsI18n): T
   return {
     id: dto.userId,
     name: dto.displayName,
+    avatarUrl: dto.avatarUrl ?? null,
     headline: dto.headline,
     priceLabel: priceLabel(dto.sessionPriceCents, i18n),
     minutesLabel: i18n.t("bookings.teachers.minutes", { minutes: dto.sessionMinutes }),
@@ -108,6 +111,7 @@ export function toTeacherProfileView(
   return {
     id: card.id,
     name: card.name,
+    avatarUrl: card.avatarUrl,
     headline: card.headline,
     priceLabel: card.priceLabel,
     minutesLabel: card.minutesLabel,

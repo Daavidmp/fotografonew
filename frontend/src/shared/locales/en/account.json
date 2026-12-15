@@ -4,10 +4,45 @@
   "language": "Language",
   "logout": "Sign out",
   "memberSince": "Member since {date}",
-  "languages": { "es": "Español", "en": "English" },
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
   "roles": {
     "CORRECTOR": "Corrector",
     "INSTRUCTOR": "Teacher",
     "ADMIN": "Administrator"
+  },
+  "details": {
+    "title": "Your details",
+    "lockedHint": "They are protected. Type your password to see and change them.",
+    "unlockedHint": "Change whatever you like. They are protected again when you leave this page.",
+    "password": "Your password",
+    "unlock": "Show my details",
+    "lock": "Hide",
+    "name": "Name",
+    "email": "Email",
+    "level": "Experience level",
+    "changePassword": "Change the password (optional)",
+    "newPassword": "New password",
+    "newPasswordHint": "Leave it empty to keep the current one.",
+    "repeatPassword": "Repeat the new password",
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "nothingChanged": "You have not changed anything.",
+    "errors": {
+      "wrongPassword": "That password is not right.",
+      "email": "Type a valid email.",
+      "nameTooLong": "The name is too long.",
+      "passwordShort": "The new password needs at least {min} characters.",
+      "passwordMismatch": "The two passwords do not match."
+    }
+  },
+  "install": {
+    "title": "Install the app",
+    "hint": "Open it from your desktop or home screen, full screen and without the browser around it.",
+    "action": "Install",
+    "manualBefore": "On iPhone or iPad: tap",
+    "manualAfter": "and then “Add to Home Screen”."
   }
 }

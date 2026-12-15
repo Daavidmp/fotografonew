@@ -9,6 +9,8 @@ import UiCard from "~/shared/components/display/UiCard.vue";
 import UiIcon from "~/shared/components/display/UiIcon.vue";
 import LayoutPage from "~/shared/components/layout/LayoutPage.vue";
 import { useAuthenticationStore } from "~/shared/stores/authentication";
+import AccountDetailsCard from "../components/AccountDetailsCard.vue";
+import AccountInstallApp from "../components/AccountInstallApp.vue";
 import AccountLanguageSelect from "../components/AccountLanguageSelect.vue";
 import { toProfileView } from "../transformers/account.transformer";
 
@@ -26,7 +28,12 @@ const profile = computed(() =>
   <LayoutPage :title="$t('account.title')" testid-prefix="account--page">
     <UiCard v-if="profile" testid-prefix="account--page--identity">
       <div class="flex items-center gap-4">
-        <UiAvatar :name="profile.displayName" :size="64" testid-prefix="account--page--avatar" />
+        <UiAvatar
+          :name="profile.displayName"
+          :src="profile.avatarUrl"
+          :size="64"
+          testid-prefix="account--page--avatar"
+        />
         <div class="flex min-w-0 flex-col gap-1">
           <p data-testid="account--page--name-txt" class="truncate text-lg font-semibold">
             {{ profile.displayName }}
@@ -53,11 +60,16 @@ const profile = computed(() =>
       </p>
     </UiCard>
 
+    <AccountDetailsCard v-if="profile" />
+
     <UiCard testid-prefix="account--page--settings">
       <h2 data-testid="account--page--settings-title-txt" class="mb-4 text-base font-semibold">
         {{ $t("account.settings") }}
       </h2>
-      <AccountLanguageSelect />
+      <div class="flex flex-col gap-4">
+        <AccountLanguageSelect />
+        <AccountInstallApp />
+      </div>
     </UiCard>
 
     <UiButton

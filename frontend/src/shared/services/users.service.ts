@@ -9,6 +9,8 @@ export interface PublicProfileDto {
   displayName: string;
   staff: boolean;
   active: boolean;
+  /** Public profile photo, `null` when the person has none. */
+  avatarUrl?: string | null;
 }
 
 /** Public data of up to 50 people in one call; unknown ids are simply absent. */

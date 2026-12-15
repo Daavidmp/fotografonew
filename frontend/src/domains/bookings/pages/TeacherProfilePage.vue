@@ -47,7 +47,12 @@ watch(teacherId, load);
       <template v-if="profile">
         <UiCard testid-prefix="teacher--page--about">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <UiAvatar :name="profile.name" :size="72" testid-prefix="teacher--page--avatar" />
+            <UiAvatar
+              :name="profile.name"
+              :src="profile.avatarUrl"
+              :size="72"
+              testid-prefix="teacher--page--avatar"
+            />
             <div class="flex min-w-0 flex-1 flex-col gap-2">
               <p data-testid="teacher--page--headline-txt" class="text-lg font-semibold">
                 {{ profile.headline }}

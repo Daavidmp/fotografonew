@@ -24,6 +24,8 @@ export interface UserDto {
   experienceLevel: string | null;
   roles: string[];
   createdAt: string;
+  /** Profile photo, `null` when none. */
+  avatarUrl?: string | null;
 }
 
 export interface RegisterPayload {

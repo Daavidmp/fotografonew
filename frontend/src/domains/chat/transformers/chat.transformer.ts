@@ -11,6 +11,8 @@ export const MAX_MESSAGE_CHARS = 2000;
 export interface ChatViewContext {
   meId: string | null;
   nameOf: (id: string) => string;
+  /** The person's profile photo; leave it out where no photo is shown. */
+  avatarOf?: (id: string) => string | null;
   i18n: I18nLike;
   now?: Date;
 }
@@ -18,6 +20,8 @@ export interface ChatViewContext {
 export interface ConversationView {
   id: string;
   name: string;
+  /** The other person's photo, `null` shows the initials. */
+  avatarUrl: string | null;
   kind: ConversationKind;
   kindLabel: string;
   preview: string;
@@ -77,6 +81,7 @@ export function toConversationView(
   return {
     id: dto.id,
     name: (otherId && context.nameOf(otherId)) || i18n.t("chat.unknownPerson"),
+    avatarUrl: (otherId && context.avatarOf?.(otherId)) || null,
     kind: dto.kind,
     kindLabel: i18n.t(`chat.kind.${dto.kind}`),
     preview: previewOf(dto.lastMessage, i18n),

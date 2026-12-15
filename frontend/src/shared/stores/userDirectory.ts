@@ -28,6 +28,11 @@ export const useUserDirectoryStore = defineStore("userDirectory", () => {
     return profiles.value[id]?.displayName ?? fallback;
   }
 
+  /** The person's profile photo, or `null` when they have none or are still unknown. */
+  function avatarOf(id: string): string | null {
+    return profiles.value[id]?.avatarUrl ?? null;
+  }
+
   function isStaff(id: string): boolean {
     return profiles.value[id]?.staff ?? false;
   }
@@ -38,5 +43,5 @@ export const useUserDirectoryStore = defineStore("userDirectory", () => {
 
   useSessionReset(clear);
 
-  return { profiles, ensure, nameOf, isStaff };
+  return { profiles, ensure, nameOf, avatarOf, isStaff };
 });

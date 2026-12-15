@@ -4,10 +4,45 @@
   "language": "Idioma",
   "logout": "Cerrar sesión",
   "memberSince": "Miembro desde el {date}",
-  "languages": { "es": "Español", "en": "English" },
+  "languages": {
+    "es": "Español",
+    "en": "English"
+  },
   "roles": {
     "CORRECTOR": "Corrector",
     "INSTRUCTOR": "Profesor",
     "ADMIN": "Administrador"
+  },
+  "details": {
+    "title": "Tus datos",
+    "lockedHint": "Están protegidos. Escribe tu contraseña para verlos y cambiarlos.",
+    "unlockedHint": "Puedes cambiar lo que quieras. Se vuelven a proteger al salir de esta página.",
+    "password": "Tu contraseña",
+    "unlock": "Ver mis datos",
+    "lock": "Ocultar",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "level": "Nivel de experiencia",
+    "changePassword": "Cambiar la contraseña (opcional)",
+    "newPassword": "Contraseña nueva",
+    "newPasswordHint": "Déjala vacía para no cambiarla.",
+    "repeatPassword": "Repite la contraseña nueva",
+    "save": "Guardar cambios",
+    "saved": "Cambios guardados.",
+    "nothingChanged": "No has cambiado nada.",
+    "errors": {
+      "wrongPassword": "La contraseña no es correcta.",
+      "email": "Escribe un correo válido.",
+      "nameTooLong": "El nombre es demasiado largo.",
+      "passwordShort": "La contraseña nueva necesita al menos {min} caracteres.",
+      "passwordMismatch": "Las dos contraseñas no coinciden."
+    }
+  },
+  "install": {
+    "title": "Instala la app",
+    "hint": "Ábrela desde el escritorio o la pantalla de inicio, a pantalla completa y sin el navegador alrededor.",
+    "action": "Instalar",
+    "manualBefore": "En el iPhone o el iPad: pulsa",
+    "manualAfter": "y luego «Añadir a pantalla de inicio»."
   }
 }

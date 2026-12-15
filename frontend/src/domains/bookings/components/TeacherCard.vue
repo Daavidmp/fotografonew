@@ -15,6 +15,7 @@ defineProps<{ teacher: TeacherCardView }>();
     <div class="flex items-start gap-3">
       <UiAvatar
         :name="teacher.name"
+        :src="teacher.avatarUrl"
         :size="48"
         :testid-prefix="`teachers--list--avatar-${teacher.id}`"
       />

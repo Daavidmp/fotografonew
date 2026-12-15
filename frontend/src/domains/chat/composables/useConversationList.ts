@@ -20,6 +20,7 @@ export function useConversationList() {
       toConversationView(dto, {
         meId: authentication.userInfo?.id ?? null,
         nameOf: (id) => directory.nameOf(id),
+        avatarOf: (id) => directory.avatarOf(id),
         i18n: { t, te, d },
       }),
     ),

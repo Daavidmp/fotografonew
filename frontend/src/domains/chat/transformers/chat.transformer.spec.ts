@@ -16,7 +16,13 @@ const i18n: I18nLike = {
   d: (value, format) => `${format}:${new Date(value).toISOString()}`,
 };
 const NOW = new Date("2026-12-15T12:00:00Z");
-const context = { meId: "me", nameOf: (id: string) => (id === "ana" ? "Ana" : ""), i18n, now: NOW };
+const context = {
+  meId: "me",
+  nameOf: (id: string) => (id === "ana" ? "Ana" : ""),
+  avatarOf: (id: string) => (id === "ana" ? "https://img.test/ana.jpg" : null),
+  i18n,
+  now: NOW,
+};
 
 const message = (overrides: Partial<MessageDto> = {}): MessageDto => ({
   id: "m1",
@@ -59,10 +65,11 @@ describe("chat.transformer", () => {
     expect(composerState("  \n ").canSend).toBe(false);
   });
 
-  it("should name the other person, preview the last text and show the time for today's messages", () => {
+  it("should name the other person, show their photo, preview the last text and show the time for today's messages", () => {
     expect(toConversationView(conversation(), context)).toEqual({
       id: "c1",
       name: "Ana",
+      avatarUrl: "https://img.test/ana.jpg",
       kind: "DIRECT",
       kindLabel: "chat.kind.DIRECT",
       preview: "Hola",

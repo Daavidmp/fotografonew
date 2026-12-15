@@ -19,6 +19,7 @@ withDefaults(defineProps<{ conversation: ConversationView; active?: boolean }>()
     >
       <UiAvatar
         :name="conversation.name"
+        :src="conversation.avatarUrl"
         :testid-prefix="`chat--list--item-${conversation.id}-avatar`"
       />
       <div class="flex min-w-0 flex-1 flex-col gap-0.5">
