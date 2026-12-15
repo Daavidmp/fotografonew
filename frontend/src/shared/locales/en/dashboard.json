@@ -1,0 +1,17 @@
+{
+  "greeting": {
+    "morning": "Good morning, {name}",
+    "afternoon": "Good afternoon, {name}",
+    "evening": "Good evening, {name}"
+  },
+  "subtitle": "Here's what you have today.",
+  "continueLearning": "Keep learning",
+  "recentCorrections": "Your latest corrections",
+  "actions": {
+    "newCorrection": "Request a correction",
+    "lessons": "Watch lessons",
+    "challenges": "Take a challenge",
+    "teachers": "Book a teacher",
+    "queue": "Correction queue"
+  }
+}

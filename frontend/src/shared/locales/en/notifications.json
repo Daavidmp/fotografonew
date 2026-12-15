@@ -1,0 +1,14 @@
+{
+  "title": "Notifications",
+  "subtitle": "The latest from your account",
+  "bell": "Notifications",
+  "bellUnread": "Notifications, {count} unread",
+  "filter": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "markAll": "Mark all as read",
+  "empty": "You have no notifications",
+  "emptyUnread": "You have no unread notifications",
+  "unreadMark": "Unread"
+}

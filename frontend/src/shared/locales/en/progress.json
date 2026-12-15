@@ -1,0 +1,33 @@
+{
+  "title": "Your progress",
+  "subtitle": "Your level, your streak and what you have earned",
+  "level": "Level {number}",
+  "maxLevel": "You have reached the top level",
+  "xpTotal": "{xp} XP in total",
+  "xpToNext": "{xp} XP to go for the next level",
+  "streak": "{count} day in a row | {count} days in a row",
+  "streakTitle": "Streak",
+  "viewAll": "See my progress",
+  "levelTitle": "Level",
+  "xpTitle": "Experience",
+  "bar": "Progress to the next level",
+  "badges": {
+    "title": "Badges",
+    "earned": "Earned",
+    "pending": "To earn",
+    "none": "You have not earned any badge yet",
+    "earnedOn": "Earned on {date}"
+  },
+  "history": {
+    "title": "XP history",
+    "empty": "You have not earned any XP yet"
+  },
+  "sources": {
+    "LESSON": "Lesson",
+    "CHALLENGE": "Challenge",
+    "CORRECTION": "Correction",
+    "REFERENCE": "Reference",
+    "STREAK": "Streak",
+    "BADGE": "Badge"
+  }
+}

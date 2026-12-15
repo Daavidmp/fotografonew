@@ -1,0 +1,32 @@
+{
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "retry": "Retry",
+    "send": "Send",
+    "delete": "Delete",
+    "continue": "Continue",
+    "seeAll": "See all",
+    "loadMore": "Load more"
+  },
+  "states": {
+    "loading": "Loading…",
+    "empty": "Nothing here yet",
+    "error": "We couldn't load this"
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "badRequest": "The data sent is not valid.",
+    "paymentRequired": "You need a higher plan to do this.",
+    "forbidden": "You don't have permission to do this.",
+    "notFound": "We couldn't find what you're looking for.",
+    "conflict": "That action clashes with the current state. Refresh and try again.",
+    "tooLarge": "The file is too large.",
+    "unsupported": "That format is not supported.",
+    "unprocessable": "We couldn't process the request.",
+    "tooManyRequests": "Too many attempts. Wait a moment.",
+    "network": "Can't reach the server."
+  }
+}

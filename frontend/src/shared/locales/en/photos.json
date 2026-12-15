@@ -1,0 +1,7 @@
+{
+  "choose": "Choose photo",
+  "errors": {
+    "unsupported": "Only JPEG or PNG photos are supported.",
+    "tooLarge": "The photo is larger than {max} MB."
+  }
+}

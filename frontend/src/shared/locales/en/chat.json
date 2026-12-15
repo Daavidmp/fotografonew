@@ -1,0 +1,38 @@
+{
+  "title": "Chat",
+  "selectConversation": "Pick a conversation to read it.",
+  "emptyList": "You have no conversations yet",
+  "emptyListDescription": "They open by themselves when a corrector takes your correction, or you can write to someone on the team.",
+  "noMessages": "No messages yet",
+  "emptyThread": "No messages yet. Write the first one!",
+  "unknownPerson": "Unknown person",
+  "photo": "📷 Photo",
+  "photoRemoved": "Photo removed",
+  "photoAlt": "Photo sent",
+  "unreadCount": "{count} unread",
+  "kind": {
+    "CORRECTION": "Correction",
+    "DIRECT": "Direct"
+  },
+  "loadOlder": "Load earlier messages",
+  "composer": {
+    "placeholder": "Write a message",
+    "label": "Message",
+    "send": "Send message",
+    "emoji": "Emojis",
+    "emojiPicker": "Emoji picker",
+    "attach": "Attach a screenshot",
+    "counter": "{count}/{max}",
+    "tooLong": "The message is over {max} characters."
+  },
+  "attach": {
+    "title": "Send a screenshot",
+    "caption": "Caption (optional)",
+    "captionPlaceholder": "Tell them what you are looking at",
+    "send": "Send screenshot"
+  },
+  "open": {
+    "label": "Open chat",
+    "forbidden": "You can only open a direct chat with someone on the team."
+  }
+}

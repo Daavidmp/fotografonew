@@ -1,0 +1,13 @@
+{
+  "title": "Tu perfil",
+  "settings": "Ajustes",
+  "language": "Idioma",
+  "logout": "Cerrar sesión",
+  "memberSince": "Miembro desde el {date}",
+  "languages": { "es": "Español", "en": "English" },
+  "roles": {
+    "CORRECTOR": "Corrector",
+    "INSTRUCTOR": "Profesor",
+    "ADMIN": "Administrador"
+  }
+}

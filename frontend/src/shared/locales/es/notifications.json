@@ -1,0 +1,14 @@
+{
+  "title": "Notificaciones",
+  "subtitle": "Lo último que ha pasado en tu cuenta",
+  "bell": "Notificaciones",
+  "bellUnread": "Notificaciones, {count} sin leer",
+  "filter": {
+    "all": "Todas",
+    "unread": "Sin leer"
+  },
+  "markAll": "Marcar todas como leídas",
+  "empty": "No tienes notificaciones",
+  "emptyUnread": "No tienes notificaciones sin leer",
+  "unreadMark": "Sin leer"
+}

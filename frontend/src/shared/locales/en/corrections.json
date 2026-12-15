@@ -1,0 +1,98 @@
+{
+  "title": "Corrections",
+  "subtitle": "Your photos sent to a corrector.",
+  "askNew": "Request a correction",
+  "noTopics": "No specific topic",
+  "status": {
+    "REQUESTED": "Pending",
+    "IN_PROGRESS": "In progress",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
+  "topics": {
+    "FRAMING": "Framing",
+    "LIGHT": "Light",
+    "FOCUS": "Focus",
+    "COLOR": "Color",
+    "RETOUCH": "Retouching",
+    "EXPOSURE": "Exposure",
+    "ISO": "ISO",
+    "APERTURE": "Aperture",
+    "SHUTTER": "Shutter",
+    "COMPOSITION": "Composition",
+    "POSTPRODUCTION": "Post-production"
+  },
+  "recent": {
+    "emptyTitle": "You have not requested any corrections yet",
+    "emptyDescription": "Upload a photo and a corrector will tell you how to improve it."
+  },
+  "list": {
+    "emptyTitle": "You have no corrections yet",
+    "emptyDescription": "Request your first correction and it will show up here."
+  },
+  "photo": {
+    "place": "Tap the photo to place a point"
+  },
+  "new": {
+    "title": "Request a correction",
+    "subtitle": "Pick a photo and tell the corrector what to look at.",
+    "photo": "Your photo",
+    "changePhoto": "Change photo",
+    "photoRequired": "Choose a photo to continue.",
+    "marks": "Marks",
+    "marksHint": "Tap the photo to point out up to {max} spots you want looked at.",
+    "removeMark": "Remove mark {n}",
+    "topics": "Topics",
+    "topicsHint": "Pick the ones you care about. If you are not sure, leave it empty.",
+    "note": "Note for the corrector",
+    "noteHint": "Optional, up to {max} characters.",
+    "submit": "Request correction",
+    "quotaExceeded": "You have used this month's free correction. Go Premium to request more.",
+    "seePlans": "See plans"
+  },
+  "detail": {
+    "title": "Correction",
+    "photoAlt": "Correction photo",
+    "photoDeleted": "The photo is no longer available.",
+    "placingHint": "Tap the photo to place the suggestion's point.",
+    "student": "Student:",
+    "corrector": "Corrector:",
+    "suggestions": "Suggestions",
+    "cropNote": "The dashed box on the photo is the suggested crop.",
+    "openChat": "Open chat",
+    "cancel": "Cancel request"
+  },
+  "queue": {
+    "title": "Correction queue",
+    "subtitle": "Requests nobody has taken, oldest first.",
+    "emptyTitle": "No pending requests",
+    "emptyDescription": "When someone requests a correction it will appear here.",
+    "conflict": "Another corrector got there first. We refreshed the list.",
+    "accept": "Take"
+  },
+  "deliver": {
+    "title": "Deliver correction",
+    "hint": "Write 1 to 10 suggestions. You can pin each one on the photo and propose a crop.",
+    "number": "Suggestion {n}",
+    "titleLabel": "Title",
+    "detailLabel": "Detail (optional)",
+    "place": "Place on photo",
+    "placing": "Tap the photo…",
+    "location": "Point: {x} %, {y} %",
+    "clearLocation": "Remove point",
+    "add": "Add suggestion",
+    "cropToggle": "Propose a crop",
+    "crop": {
+      "x": "Left (%)",
+      "y": "Top (%)",
+      "width": "Width (%)",
+      "height": "Height (%)"
+    },
+    "submit": "Deliver correction",
+    "errors": {
+      "count": "Deliver between 1 and {max} suggestions.",
+      "title": "Each suggestion needs a title of up to {max} characters.",
+      "crop": "The crop must be a rectangle that fits inside the photo."
+    }
+  }
+}

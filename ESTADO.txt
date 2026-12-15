@@ -1,0 +1,64 @@
+PHOTOGRAPHY NOW — ESTADO DEL PROYECTO
+=====================================
+
+Esta es una INSTANTANEA DE TRABAJO EN CURSO. El backend esta terminado y probado; el frontend esta a medias.
+No esta listo para usarse todavia.
+
+
+1. BACKEND (carpeta backend/)  ->  TERMINADO
+---------------------------------------------
+Spring Boot 4.2 · Java 21 · arquitectura hexagonal · PostgreSQL · almacenamiento S3.
+
+Hecho y probado:
+  - Identidad: registro, login, refresco de sesion de un solo uso con deteccion de robo, roles, perfiles publicos.
+  - Fotos: subida validada por contenido (JPEG/PNG), bucket privado, enlaces temporales.
+  - Correcciones: pedir, cola de correctores, coger, entregar sugerencias y recorte, cancelar.
+    Cupo del plan gratuito (1 al mes), XP e insignia al usarlas, avisos.
+  - Chat: ligado a una correccion o directo (solo si una de las dos personas es del equipo), emojis,
+    capturas, tiempo real por WebSocket, notificacion de mensaje nuevo.
+  - Planes y suscripciones, clases grabadas, retos, referencias, progreso (XP, nivel, racha, insignias),
+    profesores y reservas (hueco atomico, ventana de pago de 15 min), pagos de reservas, notificaciones y dispositivos.
+  - NUEVO: el WebSocket acepta el token como subprotocolo (["bearer", token]), porque un navegador no puede
+    enviar la cabecera Authorization al abrir un WebSocket.
+
+Tests: 435 rapidos + 229 de integracion (664) en verde en la ultima ejecucion completa. Despues solo se anadio lo
+del subprotocolo y se volvio a ejecutar ChatApiIT (38 tests, 0 fallos); no se ha repetido la suite entera.
+
+
+2. FRONTEND (carpeta frontend/)  ->  A MEDIAS
+----------------------------------------------
+Vue 3 · Pinia · TypeScript · Vite · Tailwind. Misma arquitectura que "vision", con cada dominio separado en carpetas
+pages/ components/ composables/ stores/ services/ transformers/.
+
+Hecho y verificado (lint, tipos, arquitectura y 104 tests en verde):
+  - Nucleo: cliente HTTP con interceptores (cabecera de sesion, refresco unico de sesion con un reintento, politica de
+    errores), i18n es/en, almacen de sesion, guardas de rutas, composables, kit de componentes propio con el diseno
+    aprobado (grafito oscuro, acento indigo, Inter), puertas de calidad propias (pnpm gates).
+  - Dominios completos: auth (login y registro), photos (subida), account (perfil e idioma).
+
+Escrito por agentes en paralelo, TODAVIA SIN INTEGRAR NI VERIFICAR JUNTO:
+  corrections, chat (con tiempo real y emojis), lessons, challenges, references, progress, plans, notifications,
+  bookings. Pueden contener errores de compilacion o de tests: nadie los ha ejecutado todos juntos.
+
+Escrito por mi, a la espera de lo anterior: dashboard (pantalla de inicio que compone los componentes de los demas).
+
+
+3. QUE QUEDA
+------------
+  [ ] Esperar a que terminen los agentes de los dominios del frontend.
+  [ ] Cablear la app: registrar las rutas de cada dominio en src/app/router/index.ts y poner la campana de
+      notificaciones en la barra superior.
+  [ ] Pasar todas las puertas del frontend (pnpm gates) y arreglar lo que falle.
+  [ ] Prueba conectada de verdad: backend real + frontend, recorriendo registro, correccion, chat en vivo, etc.
+  [ ] Repasar el uso en movil (375 px) y escritorio.
+  [ ] Pasar de nuevo la suite completa del backend (mvn verify).
+
+Fuera de alcance por falta de credenciales o decisiones tuyas:
+  - Pasarela de pago real (Stripe/Apple/Google) y su webhook: sin ella las reservas quedan pendientes de pago.
+  - Notificaciones push reales (APNs/FCM): hoy solo se registran en el log.
+  - Alojamiento del video de las clases (las URLs son externas).
+  - Pantallas de gestion para instructores y administradores (crear clases, retos y referencias): el backend las
+    tiene, el frontend de esta version solo cubre la parte de alumnas, correctores y profesores.
+  - Que los intentos de una referencia den 50 XP cada uno, sin limite, es decision pendiente (se puede farmear).
+
+Arrancar en local: ver README.md.

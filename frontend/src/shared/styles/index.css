@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./colors.css";
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-surface-page font-sans text-text-primary antialiased;
+    min-height: 100dvh;
+  }
+
+  /* One visible focus ring for every interactive element, keyboard users included. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+}

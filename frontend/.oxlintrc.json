@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "vue"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "rules": {
+    "no-console": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/domains/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["~/domains/*/*", "~/domains/*/*/**"],
+                "message": "No deep cross-domain imports. Import another domain only through its public API `~/domains/<domain>` (its index.ts). Intra-domain imports are relative (./)."
+              },
+              {
+                "group": ["~/app/*", "~/app/*/**"],
+                "message": "A domain must not import the app layer. Dependency direction is shared -> domains -> app."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["~/domains/*", "~/domains/*/**"],
+                "message": "The shared kernel must not import a domain. Dependency direction is shared -> domains -> app."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.spec.ts", "src/test-setup.ts"],
+      "globals": {
+        "describe": "readonly",
+        "it": "readonly",
+        "test": "readonly",
+        "expect": "readonly",
+        "vi": "readonly",
+        "beforeEach": "readonly",
+        "afterEach": "readonly",
+        "beforeAll": "readonly",
+        "afterAll": "readonly"
+      },
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}

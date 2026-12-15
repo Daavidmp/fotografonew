@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  // Dead-surface gate: files nothing imports, exports nothing reads, dependencies nothing uses.
+  // No baseline: what fails is fixed, never written down.
+  "workspaces": {
+    ".": {
+      // A domain's barrel is its public API and stays an entry point; its exports are still checked.
+      "entry": ["src/domains/*/index.ts"],
+      "project": ["src/**/*.{ts,vue,css}"],
+      // Specs are NOT consumers: an export read only by its own spec is dead surface.
+      "vitest": { "entry": [] }
+    }
+  },
+  "includeEntryExports": true,
+  "ignoreExportsUsedInFile": true,
+  // Pulled in by `@import "tailwindcss"` in the stylesheet; no source file imports it.
+  "ignoreDependencies": ["tailwindcss"]
+}

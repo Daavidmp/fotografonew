@@ -1,0 +1,43 @@
+{
+  "title": "Retos",
+  "subtitle": "Practica con retos y gana XP.",
+  "xp": "+{xp} XP",
+  "minutes": "{minutes} min",
+  "requiredLevel": "Requiere nivel {level}",
+  "submitted": "Enviado",
+  "lesson": "Ver la clase asociada",
+  "tips": "Consejos",
+  "tabs": { "all": "Retos", "mine": "Mis envíos" },
+  "filters": { "category": "Categoría", "allCategories": "Todas las categorías" },
+  "categories": {
+    "PORTRAIT": "Retrato",
+    "LANDSCAPE": "Paisaje",
+    "STREET": "Calle",
+    "NIGHT": "Nocturna",
+    "MACRO": "Macro",
+    "FREE": "Libre"
+  },
+  "status": {
+    "SUBMITTED": "Enviado",
+    "REVIEWED": "Corregido"
+  },
+  "empty": {
+    "catalog": "No hay retos en esta categoría",
+    "mine": "Aún no has enviado ningún reto"
+  },
+  "daily": {
+    "title": "Reto del día",
+    "empty": "Hoy no hay reto del día. Vuelve mañana."
+  },
+  "submit": {
+    "title": "Tu envío",
+    "choose": "Elegir foto del reto",
+    "sending": "Enviando…",
+    "earned": "¡Reto enviado! Has ganado {xp} XP."
+  },
+  "errors": {
+    "locked": "Todavía no tienes el nivel necesario para este reto.",
+    "alreadySubmitted": "Ya has enviado este reto.",
+    "invalidPhoto": "Esa foto no es válida para este reto."
+  }
+}

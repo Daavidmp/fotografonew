@@ -1,0 +1,33 @@
+{
+  "title": "Tu progreso",
+  "subtitle": "Tu nivel, tu racha y lo que has ganado",
+  "level": "Nivel {number}",
+  "maxLevel": "Has llegado al nivel máximo",
+  "xpTotal": "{xp} XP en total",
+  "xpToNext": "Te faltan {xp} XP para el siguiente nivel",
+  "streak": "{count} día seguido | {count} días seguidos",
+  "streakTitle": "Racha",
+  "viewAll": "Ver mi progreso",
+  "levelTitle": "Nivel",
+  "xpTitle": "Experiencia",
+  "bar": "Progreso hacia el siguiente nivel",
+  "badges": {
+    "title": "Insignias",
+    "earned": "Ganadas",
+    "pending": "Por ganar",
+    "none": "Todavía no has ganado ninguna insignia",
+    "earnedOn": "Ganada el {date}"
+  },
+  "history": {
+    "title": "Historial de XP",
+    "empty": "Aún no has ganado XP"
+  },
+  "sources": {
+    "LESSON": "Clase",
+    "CHALLENGE": "Reto",
+    "CORRECTION": "Corrección",
+    "REFERENCE": "Referencia",
+    "STREAK": "Racha",
+    "BADGE": "Insignia"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Your profile",
+  "settings": "Settings",
+  "language": "Language",
+  "logout": "Sign out",
+  "memberSince": "Member since {date}",
+  "languages": { "es": "Español", "en": "English" },
+  "roles": {
+    "CORRECTOR": "Corrector",
+    "INSTRUCTOR": "Teacher",
+    "ADMIN": "Administrator"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Referencias",
+  "subtitle": "Imágenes para estudiar y recrear con tu cámara.",
+  "guides": "Cómo recrearlo",
+  "attempts": "Mis intentos",
+  "tabs": { "all": "Catálogo", "favorites": "Favoritas" },
+  "filters": {
+    "kind": "Tipo",
+    "difficulty": "Dificultad",
+    "allKinds": "Todos los tipos",
+    "allDifficulties": "Todas las dificultades"
+  },
+  "kinds": {
+    "FILM": "Película",
+    "PAINTING": "Pintura",
+    "PHOTOGRAPHER": "Fotógrafo"
+  },
+  "difficulties": {
+    "BEGINNER": "Fácil",
+    "INTERMEDIATE": "Media",
+    "ADVANCED": "Difícil"
+  },
+  "aspects": {
+    "LIGHT": "Luz",
+    "LENS": "Objetivo",
+    "EXPOSURE": "Exposición",
+    "COLOR": "Color",
+    "COMPOSITION": "Composición"
+  },
+  "empty": {
+    "catalog": "No hay referencias con esos filtros",
+    "favorites": "Aún no tienes referencias favoritas"
+  },
+  "favorite": {
+    "add": "Añadir a favoritas",
+    "remove": "Quitar de favoritas",
+    "is": "Favorita"
+  },
+  "attempt": {
+    "title": "Mi intento",
+    "hint": "Sube tu versión de esta imagen y gana XP.",
+    "choose": "Elegir mi foto",
+    "sending": "Enviando…",
+    "earned": "¡Intento enviado! Has ganado {xp} XP."
+  },
+  "errors": {
+    "attempt": "No hemos podido enviar tu intento."
+  }
+}

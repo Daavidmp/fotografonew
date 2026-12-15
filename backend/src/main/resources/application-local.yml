@@ -1,0 +1,17 @@
+# Solo para desarrollo local. Estos secretos son públicos (están en el repositorio):
+# NUNCA deben usarse en un entorno real. En producción: SPRING_PROFILES_ACTIVE=prod con JWT_SECRET y S3_* propios.
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:qHiu60KLG7DOcfcNzooWmIBQqE5Oxx5TwKdCOxBUTdE=}
+  dev:
+    admin:                       # usuario administrador de pruebas, creado al arrancar (ver LocalAdminSeeder)
+      email: admin@photographynow.local
+      password: Admin123!
+  storage:
+    s3:                          # almacén de docker-compose.yml (SeaweedFS)
+      endpoint: ${S3_ENDPOINT:http://localhost:8333}
+      region: ${S3_REGION:us-east-1}
+      bucket: ${S3_BUCKET:photography-now}
+      access-key: ${S3_ACCESS_KEY:devaccesskey}
+      secret-key: ${S3_SECRET_KEY:devsecretkey}

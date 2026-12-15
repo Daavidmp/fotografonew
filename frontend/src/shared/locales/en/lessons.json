@@ -1,0 +1,46 @@
+{
+  "title": "Lessons",
+  "subtitle": "Learn at your own pace with recorded lessons.",
+  "premium": "Premium",
+  "completed": "Completed",
+  "progress": "{percent}% watched",
+  "chapters": "Chapters",
+  "tabs": { "all": "Catalogue", "favorites": "Favourites" },
+  "filters": {
+    "search": "Search",
+    "searchPlaceholder": "Title or topic…",
+    "topic": "Topic",
+    "level": "Level",
+    "allTopics": "All topics",
+    "allLevels": "All levels"
+  },
+  "levels": {
+    "BEGINNER": "Beginner",
+    "INTERMEDIATE": "Intermediate",
+    "ADVANCED": "Advanced"
+  },
+  "empty": {
+    "catalog": "No lessons match those filters",
+    "favorites": "You have no favourite lessons yet"
+  },
+  "continue": {
+    "title": "Keep watching",
+    "empty": "You have no lessons in progress.",
+    "browse": "Browse lessons"
+  },
+  "locked": {
+    "badge": "Locked lesson",
+    "title": "This lesson is Premium",
+    "description": "Go Premium to watch this lesson and all the others without limits.",
+    "cta": "See plans"
+  },
+  "favorite": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites"
+  },
+  "complete": {
+    "button": "Mark as completed",
+    "earned": "Lesson completed! You earned {xp} XP.",
+    "already": "This lesson was already completed."
+  }
+}

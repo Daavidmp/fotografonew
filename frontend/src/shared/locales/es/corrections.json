@@ -1,0 +1,98 @@
+{
+  "title": "Correcciones",
+  "subtitle": "Tus fotos pedidas a un corrector.",
+  "askNew": "Pedir corrección",
+  "noTopics": "Sin tema concreto",
+  "status": {
+    "REQUESTED": "Pendiente",
+    "IN_PROGRESS": "En curso",
+    "COMPLETED": "Completada",
+    "CANCELLED": "Cancelada"
+  },
+  "topics": {
+    "FRAMING": "Encuadre",
+    "LIGHT": "Luz",
+    "FOCUS": "Enfoque",
+    "COLOR": "Color",
+    "RETOUCH": "Retoque",
+    "EXPOSURE": "Exposición",
+    "ISO": "ISO",
+    "APERTURE": "Apertura",
+    "SHUTTER": "Obturación",
+    "COMPOSITION": "Composición",
+    "POSTPRODUCTION": "Postproducción"
+  },
+  "recent": {
+    "emptyTitle": "Aún no has pedido correcciones",
+    "emptyDescription": "Sube una foto y un corrector te dirá cómo mejorarla."
+  },
+  "list": {
+    "emptyTitle": "Todavía no tienes correcciones",
+    "emptyDescription": "Pide tu primera corrección y aparecerá aquí."
+  },
+  "photo": {
+    "place": "Tocar la foto para colocar un punto"
+  },
+  "new": {
+    "title": "Pedir corrección",
+    "subtitle": "Elige una foto y cuéntale al corrector en qué fijarse.",
+    "photo": "Tu foto",
+    "changePhoto": "Cambiar foto",
+    "photoRequired": "Elige una foto para continuar.",
+    "marks": "Marcas",
+    "marksHint": "Toca la foto para señalar hasta {max} puntos que quieras que mire.",
+    "removeMark": "Quitar marca {n}",
+    "topics": "Temas",
+    "topicsHint": "Elige los que te interesen. Si no lo sabes, déjalo vacío.",
+    "note": "Nota para el corrector",
+    "noteHint": "Opcional, hasta {max} caracteres.",
+    "submit": "Pedir corrección",
+    "quotaExceeded": "Has agotado la corrección gratuita de este mes. Pasa a Premium para pedir más.",
+    "seePlans": "Ver planes"
+  },
+  "detail": {
+    "title": "Corrección",
+    "photoAlt": "Foto de la corrección",
+    "photoDeleted": "La foto ya no está disponible.",
+    "placingHint": "Toca la foto para colocar el punto de la sugerencia.",
+    "student": "Alumna:",
+    "corrector": "Corrector:",
+    "suggestions": "Sugerencias",
+    "cropNote": "El recuadro punteado en la foto es el recorte sugerido.",
+    "openChat": "Abrir chat",
+    "cancel": "Cancelar petición"
+  },
+  "queue": {
+    "title": "Cola de correcciones",
+    "subtitle": "Peticiones sin coger, de la más antigua a la más reciente.",
+    "emptyTitle": "No hay peticiones pendientes",
+    "emptyDescription": "Cuando alguien pida una corrección aparecerá aquí.",
+    "conflict": "Otro corrector se te adelantó. Hemos actualizado la lista.",
+    "accept": "Coger"
+  },
+  "deliver": {
+    "title": "Entregar corrección",
+    "hint": "Escribe de 1 a 10 sugerencias. Puedes situar cada una en la foto y proponer un recorte.",
+    "number": "Sugerencia {n}",
+    "titleLabel": "Título",
+    "detailLabel": "Detalle (opcional)",
+    "place": "Colocar en la foto",
+    "placing": "Toca la foto…",
+    "location": "Punto: {x} %, {y} %",
+    "clearLocation": "Quitar punto",
+    "add": "Añadir sugerencia",
+    "cropToggle": "Proponer un recorte",
+    "crop": {
+      "x": "Izquierda (%)",
+      "y": "Arriba (%)",
+      "width": "Ancho (%)",
+      "height": "Alto (%)"
+    },
+    "submit": "Entregar corrección",
+    "errors": {
+      "count": "Entrega entre 1 y {max} sugerencias.",
+      "title": "Cada sugerencia necesita un título de hasta {max} caracteres.",
+      "crop": "El recorte tiene que ser un rectángulo que quepa dentro de la foto."
+    }
+  }
+}

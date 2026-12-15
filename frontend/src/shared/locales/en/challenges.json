@@ -1,0 +1,43 @@
+{
+  "title": "Challenges",
+  "subtitle": "Practise with challenges and earn XP.",
+  "xp": "+{xp} XP",
+  "minutes": "{minutes} min",
+  "requiredLevel": "Requires level {level}",
+  "submitted": "Submitted",
+  "lesson": "Watch the related lesson",
+  "tips": "Tips",
+  "tabs": { "all": "Challenges", "mine": "My submissions" },
+  "filters": { "category": "Category", "allCategories": "All categories" },
+  "categories": {
+    "PORTRAIT": "Portrait",
+    "LANDSCAPE": "Landscape",
+    "STREET": "Street",
+    "NIGHT": "Night",
+    "MACRO": "Macro",
+    "FREE": "Free"
+  },
+  "status": {
+    "SUBMITTED": "Submitted",
+    "REVIEWED": "Reviewed"
+  },
+  "empty": {
+    "catalog": "There are no challenges in this category",
+    "mine": "You have not submitted any challenge yet"
+  },
+  "daily": {
+    "title": "Daily challenge",
+    "empty": "There is no daily challenge today. Come back tomorrow."
+  },
+  "submit": {
+    "title": "Your entry",
+    "choose": "Choose the challenge photo",
+    "sending": "Sending…",
+    "earned": "Challenge submitted! You earned {xp} XP."
+  },
+  "errors": {
+    "locked": "You do not have the level required for this challenge yet.",
+    "alreadySubmitted": "You have already submitted this challenge.",
+    "invalidPhoto": "That photo is not valid for this challenge."
+  }
+}

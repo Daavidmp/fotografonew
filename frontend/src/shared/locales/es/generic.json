@@ -1,0 +1,32 @@
+{
+  "actions": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "back": "Volver",
+    "retry": "Reintentar",
+    "send": "Enviar",
+    "delete": "Eliminar",
+    "continue": "Continuar",
+    "seeAll": "Ver todo",
+    "loadMore": "Cargar más"
+  },
+  "states": {
+    "loading": "Cargando…",
+    "empty": "No hay nada por aquí todavía",
+    "error": "No hemos podido cargar esto"
+  },
+  "errors": {
+    "unknown": "Ha ocurrido un error inesperado. Inténtalo de nuevo.",
+    "badRequest": "Los datos enviados no son válidos.",
+    "paymentRequired": "Necesitas un plan superior para hacer esto.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "notFound": "No hemos encontrado lo que buscas.",
+    "conflict": "Esa acción choca con el estado actual. Actualiza e inténtalo de nuevo.",
+    "tooLarge": "El archivo es demasiado grande.",
+    "unsupported": "Ese formato no está admitido.",
+    "unprocessable": "No hemos podido procesar la petición.",
+    "tooManyRequests": "Demasiados intentos. Espera un momento.",
+    "network": "Sin conexión con el servidor."
+  }
+}

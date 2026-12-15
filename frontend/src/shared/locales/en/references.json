@@ -1,0 +1,49 @@
+{
+  "title": "References",
+  "subtitle": "Images to study and recreate with your camera.",
+  "guides": "How to recreate it",
+  "attempts": "My attempts",
+  "tabs": { "all": "Catalogue", "favorites": "Favourites" },
+  "filters": {
+    "kind": "Type",
+    "difficulty": "Difficulty",
+    "allKinds": "All types",
+    "allDifficulties": "All difficulties"
+  },
+  "kinds": {
+    "FILM": "Film",
+    "PAINTING": "Painting",
+    "PHOTOGRAPHER": "Photographer"
+  },
+  "difficulties": {
+    "BEGINNER": "Easy",
+    "INTERMEDIATE": "Medium",
+    "ADVANCED": "Hard"
+  },
+  "aspects": {
+    "LIGHT": "Light",
+    "LENS": "Lens",
+    "EXPOSURE": "Exposure",
+    "COLOR": "Colour",
+    "COMPOSITION": "Composition"
+  },
+  "empty": {
+    "catalog": "No references match those filters",
+    "favorites": "You have no favourite references yet"
+  },
+  "favorite": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "is": "Favourite"
+  },
+  "attempt": {
+    "title": "My attempt",
+    "hint": "Upload your version of this image and earn XP.",
+    "choose": "Choose my photo",
+    "sending": "Sending…",
+    "earned": "Attempt sent! You earned {xp} XP."
+  },
+  "errors": {
+    "attempt": "We could not send your attempt."
+  }
+}

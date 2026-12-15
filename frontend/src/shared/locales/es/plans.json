@@ -1,0 +1,52 @@
+{
+  "title": "Planes",
+  "subtitle": "Elige cómo quieres aprender",
+  "catalogue": "Planes disponibles",
+  "priceTbd": "Precio por definir",
+  "perMonth": "{price} / mes",
+  "perYear": "{price} / año",
+  "unlimited": "Sin límite",
+  "quota": "{count} corrección al mes | {count} correcciones al mes",
+  "corrections": "Correcciones",
+  "trial": "{days} días de prueba",
+  "features": {
+    "adFree": "Sin anuncios",
+    "allLessons": "Todas las clases"
+  },
+  "interval": {
+    "label": "Facturación",
+    "MONTH": "Mensual",
+    "YEAR": "Anual"
+  },
+  "current": {
+    "title": "Tu plan actual",
+    "free": "Plan gratuito",
+    "periodEnd": "Vigente hasta el {date}",
+    "trialEnds": "La prueba termina el {date}",
+    "cancelling": "No se renovará: seguirá activo hasta el final del periodo."
+  },
+  "status": {
+    "TRIALING": "En prueba",
+    "ACTIVE": "Activo",
+    "PAST_DUE": "Pago pendiente",
+    "CANCELLED": "Cancelado",
+    "EXPIRED": "Caducado"
+  },
+  "actions": {
+    "tryPremium": "Probar Premium",
+    "cancel": "Cancelar al final del periodo",
+    "confirmCancel": "Sí, cancelar",
+    "keep": "Mantener mi plan"
+  },
+  "cancelDialog": {
+    "title": "¿Cancelar tu suscripción?",
+    "body": "Seguirás teniendo tu plan hasta el final del periodo y después no se renovará."
+  },
+  "messages": {
+    "started": "Tu prueba ha empezado.",
+    "cancelled": "Listo: tu suscripción no se renovará.",
+    "paymentUnavailable": "El pago todavía no está disponible. Estamos trabajando en ello: vuelve a intentarlo más adelante.",
+    "alreadySubscribed": "Ya tienes una suscripción vigente.",
+    "failed": "No hemos podido empezar la prueba. Inténtalo de nuevo."
+  }
+}
