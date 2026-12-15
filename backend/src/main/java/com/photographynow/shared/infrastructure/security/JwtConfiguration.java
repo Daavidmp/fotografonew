@@ -26,8 +26,13 @@ class JwtConfiguration {
         byte[] key;
         try {
             key = Base64.getDecoder().decode(properties.secret());
-        } catch (IllegalArgumentException e) {
-            throw new IllegalStateException("app.security.jwt.secret no es Base64 válido", e);
+        } catch (IllegalArgumentException standard) {
+            // Algunos alojamientos generan la clave en Base64 para URL (con - y _ en vez de + y /).
+            try {
+                key = Base64.getUrlDecoder().decode(properties.secret());
+            } catch (IllegalArgumentException urlSafe) {
+                throw new IllegalStateException("app.security.jwt.secret no es Base64 válido", standard);
+            }
         }
         if (key.length < MIN_KEY_BYTES) {
             throw new IllegalStateException(

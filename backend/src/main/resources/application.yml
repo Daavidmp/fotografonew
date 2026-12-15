@@ -1,3 +1,7 @@
+server:
+  port: ${PORT:8080}           # los alojamientos (Render, Railway, Fly) dicen el puerto por PORT
+  forward-headers-strategy: framework   # detrás de su proxy https, para que los enlaces salgan con https
+
 spring:
   application:
     name: photography-now-backend
@@ -13,7 +17,8 @@ spring:
 
   datasource:
     # Coincide con docker-compose.yml (puerto 5433). En otros entornos, por variables de entorno.
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/photography_now}
+    # DB_URL completa, o por piezas (DB_HOST, DB_PORT, DB_NAME), que es como las da Render.
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:photography_now}}
     username: ${DB_USER:photography}
     password: ${DB_PASSWORD:photography}
 
@@ -31,6 +36,10 @@ spring:
     locations: classpath:db/migration
 
 app:
+  web:
+    # Orígenes de la web cuando se publica aparte del backend (Netlify), separados por comas.
+    # Ej.: https://photography-now.netlify.app,https://*--photography-now.netlify.app
+    allowed-origins: ${ALLOWED_ORIGINS:}
   security:
     jwt:
       secret: ${JWT_SECRET:}     # obligatorio. En local lo aporta application-local.yml; en producción, la variable de entorno
