@@ -48,7 +48,8 @@ describe("ReferencesPage", () => {
   it("should filter by kind through the backend", async () => {
     const wrapper = await mountPage();
 
-    await byId(wrapper, "references--page--kind-select").setValue("FILM");
+    await byId(wrapper, "references--page--kind-select").trigger("click");
+    await byId(wrapper, "references--page--kind-option-FILM-btn").trigger("click");
     await flushPromises();
 
     expect(service.fetchReferences).toHaveBeenLastCalledWith({

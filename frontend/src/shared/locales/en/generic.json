@@ -28,5 +28,7 @@
     "unprocessable": "We couldn't process the request.",
     "tooManyRequests": "Too many attempts. Wait a moment.",
     "network": "Can't reach the server."
-  }
+  },
+  "searchPlaceholder": "Search…",
+  "noMatches": "Nothing matches your search."
 }

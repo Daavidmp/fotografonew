@@ -71,7 +71,8 @@ describe("ChallengesPage", () => {
   it("should filter by category through the backend", async () => {
     const wrapper = await mountPage();
 
-    await byId(wrapper, "challenges--page--category-select").setValue("NIGHT");
+    await byId(wrapper, "challenges--page--category-select").trigger("click");
+    await byId(wrapper, "challenges--page--category-option-NIGHT-btn").trigger("click");
     await flushPromises();
 
     expect(service.fetchChallenges).toHaveBeenLastCalledWith({

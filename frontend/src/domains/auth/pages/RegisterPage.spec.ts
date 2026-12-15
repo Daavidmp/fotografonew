@@ -24,8 +24,10 @@ const byId = (wrapper: ReturnType<typeof mountPage>, id: string) =>
 describe("RegisterPage", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("should offer the three experience levels", () => {
-    const options = mountPage().findAll('[data-testid="auth--page--register-level-select"] option');
+  it("should offer the three experience levels when the level list opens", async () => {
+    const wrapper = mountPage();
+    await byId(wrapper, "auth--page--register-level-select").trigger("click");
+    const options = wrapper.findAll('[role="option"]');
 
     expect(options.map((option) => option.text())).toEqual([
       "Estoy empezando",
@@ -77,7 +79,8 @@ describe("RegisterPage", () => {
     await byId(wrapper, "auth--page--register-name-input").setValue("  Ana ");
     await byId(wrapper, "auth--page--register-email-input").setValue("ana@mail.com");
     await byId(wrapper, "auth--page--register-password-input").setValue("clave-segura-1");
-    await byId(wrapper, "auth--page--register-level-select").setValue("ADVANCED");
+    await byId(wrapper, "auth--page--register-level-select").trigger("click");
+    await byId(wrapper, "auth--page--register-level-option-ADVANCED-btn").trigger("click");
     await wrapper.find("form").trigger("submit");
     await flushPromises();
 

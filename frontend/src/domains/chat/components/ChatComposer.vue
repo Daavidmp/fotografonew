@@ -64,32 +64,37 @@ function onEnter(event: KeyboardEvent): void {
       <ChatEmojiPicker :testid-prefix="`${props.testidPrefix}--emoji`" @pick="insert" />
     </div>
 
-    <div class="flex items-end gap-1">
-      <UiIconButton
-        icon="smile"
-        :label="$t('chat.composer.emoji')"
-        :active="showEmoji"
-        :testid-prefix="`${props.testidPrefix}--emoji-toggle`"
-        @click="showEmoji = !showEmoji"
-      />
-      <UiIconButton
-        icon="paperclip"
-        :label="$t('chat.composer.attach')"
-        :testid-prefix="`${props.testidPrefix}--attach`"
-        @click="showAttach = true"
-      />
+    <!-- Bottom-aligned: the field grows upwards while the buttons stay level with its last line. -->
+    <div class="flex items-end gap-2">
+      <div class="flex h-11 shrink-0 items-center gap-0.5">
+        <UiIconButton
+          icon="smile"
+          :label="$t('chat.composer.emoji')"
+          :active="showEmoji"
+          :testid-prefix="`${props.testidPrefix}--emoji-toggle`"
+          @click="showEmoji = !showEmoji"
+        />
+        <UiIconButton
+          icon="paperclip"
+          :label="$t('chat.composer.attach')"
+          :testid-prefix="`${props.testidPrefix}--attach`"
+          @click="showAttach = true"
+        />
+      </div>
       <div class="min-w-0 flex-1" @keydown.enter="onEnter">
         <UiTextarea
           id="chat-composer-text"
           ref="field"
           v-model="text"
           :rows="1"
+          auto-grow
           :placeholder="$t('chat.composer.placeholder')"
           :invalid="state.tooLong"
           :testid-prefix="props.testidPrefix"
         />
       </div>
       <UiButton
+        class="w-11 shrink-0 px-0"
         :disabled="!state.canSend"
         :loading="isSending"
         :testid-prefix="`${props.testidPrefix}--send`"

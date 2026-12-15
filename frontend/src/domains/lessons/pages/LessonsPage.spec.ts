@@ -63,7 +63,8 @@ describe("LessonsPage", () => {
   it("should ask for the lessons of a topic when the topic filter changes", async () => {
     const wrapper = await mountPage();
 
-    await byId(wrapper, "lessons--filters--topic-select").setValue("LIGHT");
+    await byId(wrapper, "lessons--filters--topic-select").trigger("click");
+    await byId(wrapper, "lessons--filters--topic-option-LIGHT-btn").trigger("click");
     await flushPromises();
 
     expect(service.fetchCatalog).toHaveBeenLastCalledWith(

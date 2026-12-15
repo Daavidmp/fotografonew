@@ -21,6 +21,7 @@ const selected = computed({
   >
     <UiSelect
       id="account-language"
+      icon="globe"
       v-model="selected"
       :options="options"
       testid-prefix="account--page--language"

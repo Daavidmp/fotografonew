@@ -2,6 +2,7 @@
 import UiButton from "~/shared/components/actions/UiButton.vue";
 import UiCard from "~/shared/components/display/UiCard.vue";
 import UiIcon from "~/shared/components/display/UiIcon.vue";
+import UiCheckbox from "~/shared/components/form/UiCheckbox.vue";
 import UiField from "~/shared/components/form/UiField.vue";
 import UiInput from "~/shared/components/form/UiInput.vue";
 import UiTextarea from "~/shared/components/form/UiTextarea.vue";
@@ -148,15 +149,11 @@ defineEmits<{ add: []; remove: [index: number]; clearLocation: [index: number]; 
     </UiButton>
 
     <UiCard :testid-prefix="`${props.testidPrefix}-crop`">
-      <label class="flex items-center gap-3 text-sm font-medium">
-        <input
-          v-model="crop.enabled"
-          type="checkbox"
-          :data-testid="`${props.testidPrefix}-crop-enabled-check`"
-          class="size-4 accent-accent"
-        />
-        {{ $t("corrections.deliver.cropToggle") }}
-      </label>
+      <UiCheckbox
+        v-model="crop.enabled"
+        :label="$t('corrections.deliver.cropToggle')"
+        :testid-prefix="`${props.testidPrefix}-crop-enabled`"
+      />
       <div v-if="crop.enabled" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <UiField
           v-for="field in ['x', 'y', 'width', 'height'] as const"

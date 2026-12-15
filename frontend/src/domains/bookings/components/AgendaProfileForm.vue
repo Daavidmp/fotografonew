@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import UiButton from "~/shared/components/actions/UiButton.vue";
 import UiCard from "~/shared/components/display/UiCard.vue";
 import FeatureAsyncState from "~/shared/components/feedback/FeatureAsyncState.vue";
+import UiCheckbox from "~/shared/components/form/UiCheckbox.vue";
 import UiField from "~/shared/components/form/UiField.vue";
 import UiInput from "~/shared/components/form/UiInput.vue";
 import UiTextarea from "~/shared/components/form/UiTextarea.vue";
@@ -66,25 +67,21 @@ onMounted(load);
           />
         </UiField>
 
-        <div class="flex flex-col gap-2">
-          <label class="flex items-center gap-2 text-sm">
-            <input
-              v-model="values.acceptsBookings"
-              type="checkbox"
-              class="size-4 accent-accent"
-              data-testid="agenda--profile--accepts-bookings-check"
-            />
-            {{ t("bookings.agenda.profile.acceptsBookings") }}
-          </label>
-          <label class="flex items-center gap-2 text-sm">
-            <input
-              v-model="values.acceptsCorrections"
-              type="checkbox"
-              class="size-4 accent-accent"
-              data-testid="agenda--profile--accepts-corrections-check"
-            />
-            {{ t("bookings.agenda.profile.acceptsCorrections") }}
-          </label>
+        <div
+          class="flex flex-col gap-3 rounded-control border border-border-subtle bg-surface-raised/40 p-4"
+        >
+          <UiCheckbox
+            v-model="values.acceptsBookings"
+            variant="switch"
+            :label="t('bookings.agenda.profile.acceptsBookings')"
+            testid-prefix="agenda--profile--accepts-bookings"
+          />
+          <UiCheckbox
+            v-model="values.acceptsCorrections"
+            variant="switch"
+            :label="t('bookings.agenda.profile.acceptsCorrections')"
+            testid-prefix="agenda--profile--accepts-corrections"
+          />
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
@@ -122,17 +119,16 @@ onMounted(load);
           <legend class="mb-1 text-sm font-medium text-text-secondary">
             {{ t("bookings.agenda.profile.topics") }}
           </legend>
-          <div class="flex flex-wrap gap-x-4 gap-y-2">
-            <label v-for="code in TOPIC_CODES" :key="code" class="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                class="size-4 accent-accent"
-                :checked="values.topics.includes(code)"
-                :data-testid="`agenda--profile--topic-${code}-check`"
-                @change="toggleTopic(code)"
-              />
-              {{ t(`bookings.topics.${code}`) }}
-            </label>
+          <div class="flex flex-wrap gap-2">
+            <UiCheckbox
+              v-for="code in TOPIC_CODES"
+              :key="code"
+              variant="chip"
+              :model-value="values.topics.includes(code)"
+              :label="t(`bookings.topics.${code}`)"
+              :testid-prefix="`agenda--profile--topic-${code}`"
+              @update:model-value="toggleTopic(code)"
+            />
           </div>
         </fieldset>
 

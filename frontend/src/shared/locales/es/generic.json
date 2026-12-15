@@ -28,5 +28,7 @@
     "unprocessable": "No hemos podido procesar la petición.",
     "tooManyRequests": "Demasiados intentos. Espera un momento.",
     "network": "Sin conexión con el servidor."
-  }
+  },
+  "searchPlaceholder": "Buscar…",
+  "noMatches": "Nada coincide con lo que buscas."
 }

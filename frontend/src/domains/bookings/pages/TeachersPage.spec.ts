@@ -42,7 +42,8 @@ describe("TeachersPage", () => {
     const wrapper = mount(TeachersPage);
     await flushPromises();
 
-    await wrapper.find('[data-testid="teachers--page--topic-select"]').setValue("LIGHT");
+    await wrapper.find('[data-testid="teachers--page--topic-select"]').trigger("click");
+    await wrapper.find('[data-testid="teachers--page--topic-option-LIGHT-btn"]').trigger("click");
     await flushPromises();
 
     expect(service.fetchTeachers).toHaveBeenLastCalledWith(

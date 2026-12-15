@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
+import UiButton from "~/shared/components/actions/UiButton.vue";
+import UiIcon from "~/shared/components/display/UiIcon.vue";
 import UiProgressBar from "~/shared/components/display/UiProgressBar.vue";
 import FeatureAsyncState from "~/shared/components/feedback/FeatureAsyncState.vue";
 import { useContinueLessons } from "../composables/useContinueLessons";
@@ -40,16 +42,22 @@ const { cards, isLoading, hasError, reload } = useContinueLessons();
           </RouterLink>
         </li>
       </ul>
-      <p v-else data-testid="lessons--continue--empty-txt" class="text-sm text-text-secondary">
-        {{ $t("lessons.continue.empty") }}
-        <RouterLink
-          to="/lessons"
-          data-testid="lessons--continue--browse-btn"
-          class="text-accent hover:underline"
-        >
+      <div
+        v-else
+        class="flex flex-col items-start gap-3 rounded-card border border-dashed border-border-strong p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p data-testid="lessons--continue--empty-txt" class="text-sm text-text-secondary">
+          {{ $t("lessons.continue.empty") }}
+        </p>
+        <UiButton to="/lessons" size="sm" class="group" testid-prefix="lessons--continue--browse">
           {{ $t("lessons.continue.browse") }}
-        </RouterLink>
-      </p>
+          <UiIcon
+            name="arrow-right"
+            :size="16"
+            class="transition-transform group-hover:translate-x-0.5"
+          />
+        </UiButton>
+      </div>
     </FeatureAsyncState>
   </section>
 </template>
