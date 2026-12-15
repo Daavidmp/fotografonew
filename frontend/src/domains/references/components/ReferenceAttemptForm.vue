@@ -17,13 +17,30 @@ async function onUploaded(photo: UploadedPhoto): Promise<void> {
 
 <template>
   <div class="flex flex-col gap-3" data-testid="references--attempt--form-misc">
-    <h2 data-testid="references--attempt--title-txt" class="text-lg font-semibold">{{ $t("references.attempt.title") }}</h2>
-    <p class="text-sm text-text-secondary" data-testid="references--attempt--hint-txt">{{ $t("references.attempt.hint") }}</p>
-    <PhotoPicker :label="$t('references.attempt.choose')" testid-prefix="references--attempt--picker" @uploaded="onUploaded" />
-    <p v-if="isLoading" data-testid="references--attempt--sending-txt" class="text-sm text-text-secondary">
+    <h2 data-testid="references--attempt--title-txt" class="text-lg font-semibold">
+      {{ $t("references.attempt.title") }}
+    </h2>
+    <p class="text-sm text-text-secondary" data-testid="references--attempt--hint-txt">
+      {{ $t("references.attempt.hint") }}
+    </p>
+    <PhotoPicker
+      :label="$t('references.attempt.choose')"
+      testid-prefix="references--attempt--picker"
+      @uploaded="onUploaded"
+    />
+    <p
+      v-if="isLoading"
+      data-testid="references--attempt--sending-txt"
+      class="text-sm text-text-secondary"
+    >
       {{ $t("references.attempt.sending") }}
     </p>
-    <p v-if="errorMessage" role="alert" data-testid="references--attempt--error-txt" class="text-sm text-danger">
+    <p
+      v-if="errorMessage"
+      role="alert"
+      data-testid="references--attempt--error-txt"
+      class="text-sm text-danger"
+    >
       {{ errorMessage }}
     </p>
     <p

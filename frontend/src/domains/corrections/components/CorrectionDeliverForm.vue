@@ -17,9 +17,12 @@ import {
  * The corrector's delivery form: 1 to 10 suggestions (each with an optional point on the photo, placed by tapping
  * the photo) and an optional crop. The page owns the state and the submit; this only edits it.
  */
-const props = withDefaults(defineProps<{ errors: DeliveryErrors; isLoading: boolean; testidPrefix?: string }>(), {
-  testidPrefix: "correction-deliver",
-});
+const props = withDefaults(
+  defineProps<{ errors: DeliveryErrors; isLoading: boolean; testidPrefix?: string }>(),
+  {
+    testidPrefix: "correction-deliver",
+  },
+);
 
 const suggestions = defineModel<DraftSuggestion[]>("suggestions", { required: true });
 const crop = defineModel<DraftCrop>("crop", { required: true });
@@ -29,14 +32,30 @@ defineEmits<{ add: []; remove: [index: number]; clearLocation: [index: number]; 
 </script>
 
 <template>
-  <form class="flex flex-col gap-4" novalidate :data-testid="`${props.testidPrefix}-misc`" @submit.prevent="$emit('submit')">
-    <h2 :data-testid="`${props.testidPrefix}-title-txt`" class="text-lg font-semibold">{{ $t("corrections.deliver.title") }}</h2>
-    <p :data-testid="`${props.testidPrefix}-hint-txt`" class="text-sm text-text-secondary">{{ $t("corrections.deliver.hint") }}</p>
+  <form
+    class="flex flex-col gap-4"
+    novalidate
+    :data-testid="`${props.testidPrefix}-misc`"
+    @submit.prevent="$emit('submit')"
+  >
+    <h2 :data-testid="`${props.testidPrefix}-title-txt`" class="text-lg font-semibold">
+      {{ $t("corrections.deliver.title") }}
+    </h2>
+    <p :data-testid="`${props.testidPrefix}-hint-txt`" class="text-sm text-text-secondary">
+      {{ $t("corrections.deliver.hint") }}
+    </p>
 
-    <UiCard v-for="(suggestion, index) in suggestions" :key="index" :testid-prefix="`${props.testidPrefix}-item-${index}`">
+    <UiCard
+      v-for="(suggestion, index) in suggestions"
+      :key="index"
+      :testid-prefix="`${props.testidPrefix}-item-${index}`"
+    >
       <div class="flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
-          <span :data-testid="`${props.testidPrefix}-item-${index}-number-txt`" class="text-sm font-semibold text-success">
+          <span
+            :data-testid="`${props.testidPrefix}-item-${index}-number-txt`"
+            class="text-sm font-semibold text-success"
+          >
             {{ $t("corrections.deliver.number", { n: index + 1 }) }}
           </span>
           <button
@@ -84,13 +103,25 @@ defineEmits<{ add: []; remove: [index: number]; clearLocation: [index: number]; 
             @click="placingIndex = placingIndex === index ? null : index"
           >
             <UiIcon name="target" :size="16" />
-            {{ placingIndex === index ? $t("corrections.deliver.placing") : $t("corrections.deliver.place") }}
+            {{
+              placingIndex === index
+                ? $t("corrections.deliver.placing")
+                : $t("corrections.deliver.place")
+            }}
           </UiButton>
           <template v-if="suggestion.x !== null && suggestion.y !== null">
-            <span :data-testid="`${props.testidPrefix}-item-${index}-location-txt`" class="text-xs text-text-muted">
+            <span
+              :data-testid="`${props.testidPrefix}-item-${index}-location-txt`"
+              class="text-xs text-text-muted"
+            >
               {{ $t("corrections.deliver.location", { x: suggestion.x, y: suggestion.y }) }}
             </span>
-            <UiButton size="sm" variant="ghost" :testid-prefix="`${props.testidPrefix}-item-${index}-clear`" @click="$emit('clearLocation', index)">
+            <UiButton
+              size="sm"
+              variant="ghost"
+              :testid-prefix="`${props.testidPrefix}-item-${index}-clear`"
+              @click="$emit('clearLocation', index)"
+            >
               {{ $t("corrections.deliver.clearLocation") }}
             </UiButton>
           </template>
@@ -98,7 +129,12 @@ defineEmits<{ add: []; remove: [index: number]; clearLocation: [index: number]; 
       </div>
     </UiCard>
 
-    <p v-if="errors.suggestions" role="alert" :data-testid="`${props.testidPrefix}-count-error-txt`" class="text-sm text-danger">
+    <p
+      v-if="errors.suggestions"
+      role="alert"
+      :data-testid="`${props.testidPrefix}-count-error-txt`"
+      class="text-sm text-danger"
+    >
       {{ errors.suggestions }}
     </p>
     <UiButton
@@ -113,12 +149,17 @@ defineEmits<{ add: []; remove: [index: number]; clearLocation: [index: number]; 
 
     <UiCard :testid-prefix="`${props.testidPrefix}-crop`">
       <label class="flex items-center gap-3 text-sm font-medium">
-        <input v-model="crop.enabled" type="checkbox" :data-testid="`${props.testidPrefix}-crop-enabled-check`" class="size-4 accent-accent" />
+        <input
+          v-model="crop.enabled"
+          type="checkbox"
+          :data-testid="`${props.testidPrefix}-crop-enabled-check`"
+          class="size-4 accent-accent"
+        />
         {{ $t("corrections.deliver.cropToggle") }}
       </label>
       <div v-if="crop.enabled" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <UiField
-          v-for="field in (['x', 'y', 'width', 'height'] as const)"
+          v-for="field in ['x', 'y', 'width', 'height'] as const"
           :key="field"
           :for="`${props.testidPrefix}-crop-${field}`"
           :label="$t(`corrections.deliver.crop.${field}`)"
@@ -131,13 +172,24 @@ defineEmits<{ add: []; remove: [index: number]; clearLocation: [index: number]; 
             :testid-prefix="`${props.testidPrefix}-crop-${field}`"
           />
         </UiField>
-        <p v-if="errors.crop" role="alert" :data-testid="`${props.testidPrefix}-crop-error-txt`" class="col-span-full text-sm text-danger">
+        <p
+          v-if="errors.crop"
+          role="alert"
+          :data-testid="`${props.testidPrefix}-crop-error-txt`"
+          class="col-span-full text-sm text-danger"
+        >
           {{ errors.crop }}
         </p>
       </div>
     </UiCard>
 
-    <UiButton type="submit" size="lg" block :loading="isLoading" :testid-prefix="`${props.testidPrefix}-submit`">
+    <UiButton
+      type="submit"
+      size="lg"
+      block
+      :loading="isLoading"
+      :testid-prefix="`${props.testidPrefix}-submit`"
+    >
       {{ $t("corrections.deliver.submit") }}
     </UiButton>
   </form>

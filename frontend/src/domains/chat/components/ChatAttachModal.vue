@@ -8,9 +8,15 @@ import { PhotoPicker, type UploadedPhoto } from "~/domains/photos";
 import { composerState } from "../transformers/chat.transformer";
 
 /** Choose a screenshot and an optional caption. `send` resolves to whether it went out. */
-const props = withDefaults(defineProps<{ send: (photoId: string, caption: string) => Promise<boolean>; testidPrefix?: string }>(), {
-  testidPrefix: "chat--attach",
-});
+const props = withDefaults(
+  defineProps<{
+    send: (photoId: string, caption: string) => Promise<boolean>;
+    testidPrefix?: string;
+  }>(),
+  {
+    testidPrefix: "chat--attach",
+  },
+);
 const emit = defineEmits<{ close: [] }>();
 
 const photo = ref<UploadedPhoto | null>(null);
@@ -32,10 +38,18 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <UiModal :title="$t('chat.attach.title')" :testid-prefix="props.testidPrefix" @close="emit('close')">
+  <UiModal
+    :title="$t('chat.attach.title')"
+    :testid-prefix="props.testidPrefix"
+    @close="emit('close')"
+  >
     <div class="flex flex-col gap-4">
       <PhotoPicker :testid-prefix="`${props.testidPrefix}--picker`" @uploaded="photo = $event" />
-      <UiField :label="$t('chat.attach.caption')" for="chat-attach-caption" :testid-prefix="`${props.testidPrefix}--caption`">
+      <UiField
+        :label="$t('chat.attach.caption')"
+        for="chat-attach-caption"
+        :testid-prefix="`${props.testidPrefix}--caption`"
+      >
         <UiInput
           id="chat-attach-caption"
           v-model="caption"
@@ -44,7 +58,12 @@ async function submit(): Promise<void> {
           :testid-prefix="`${props.testidPrefix}--caption`"
         />
       </UiField>
-      <UiButton :disabled="!photo || captionTooLong" :loading="isSending" :testid-prefix="`${props.testidPrefix}--send`" @click="submit">
+      <UiButton
+        :disabled="!photo || captionTooLong"
+        :loading="isSending"
+        :testid-prefix="`${props.testidPrefix}--send`"
+        @click="submit"
+      >
         {{ $t("chat.attach.send") }}
       </UiButton>
     </div>

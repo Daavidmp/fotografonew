@@ -1,6 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { notificationTarget, toNotificationView, unreadCountLabel } from "./notifications.transformer";
+import {
+  notificationTarget,
+  toNotificationView,
+  unreadCountLabel,
+} from "./notifications.transformer";
 
 describe("notifications.transformer", () => {
   it.each([
@@ -18,14 +22,34 @@ describe("notifications.transformer", () => {
   });
 
   it("should build the view with a dateTime-formatted date and its target", () => {
-    const i18n: I18nLike = { t: (key) => key, te: () => true, d: (value, format) => `${format}(${String(value)})` };
+    const i18n: I18nLike = {
+      t: (key) => key,
+      te: () => true,
+      d: (value, format) => `${format}(${String(value)})`,
+    };
 
     expect(
       toNotificationView(
-        { id: "n1", type: "LEVEL_UP", title: "T", body: "B", data: null, read: false, readAt: null, createdAt: "2026-12-01T10:00:00Z" },
+        {
+          id: "n1",
+          type: "LEVEL_UP",
+          title: "T",
+          body: "B",
+          data: null,
+          read: false,
+          readAt: null,
+          createdAt: "2026-12-01T10:00:00Z",
+        },
         i18n,
       ),
-    ).toEqual({ id: "n1", title: "T", body: "B", dateLabel: "dateTime(2026-12-01T10:00:00Z)", read: false, target: "/progress" });
+    ).toEqual({
+      id: "n1",
+      title: "T",
+      body: "B",
+      dateLabel: "dateTime(2026-12-01T10:00:00Z)",
+      read: false,
+      target: "/progress",
+    });
   });
 
   it.each([

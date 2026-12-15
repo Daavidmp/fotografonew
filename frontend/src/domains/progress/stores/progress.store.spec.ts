@@ -8,7 +8,13 @@ vi.mock("../services/progress.service");
 vi.mock("~/shared/services/auth.service");
 
 const entries = (from: number, count: number) =>
-  Array.from({ length: count }, (_, i) => ({ id: from + i, amount: 1, sourceType: "LESSON", sourceId: null, createdAt: "" }));
+  Array.from({ length: count }, (_, i) => ({
+    id: from + i,
+    amount: 1,
+    sourceType: "LESSON",
+    sourceId: null,
+    createdAt: "",
+  }));
 
 describe("progress store", () => {
   beforeEach(() => {
@@ -26,7 +32,9 @@ describe("progress store", () => {
   });
 
   it("should offer more only while a full page comes back, and append the next page", async () => {
-    vi.mocked(service.fetchXpEntries).mockResolvedValueOnce(entries(1, 20)).mockResolvedValueOnce(entries(21, 3));
+    vi.mocked(service.fetchXpEntries)
+      .mockResolvedValueOnce(entries(1, 20))
+      .mockResolvedValueOnce(entries(21, 3));
     const store = useProgressStore();
 
     await store.loadXp();

@@ -7,7 +7,12 @@ import { useUserDirectoryStore } from "./userDirectory";
 vi.mock("~/shared/services/users.service");
 vi.mock("~/shared/services/auth.service");
 
-const profile = (id: string, displayName: string, staff = false) => ({ id, displayName, staff, active: true });
+const profile = (id: string, displayName: string, staff = false) => ({
+  id,
+  displayName,
+  staff,
+  active: true,
+});
 
 describe("userDirectory store", () => {
   beforeEach(() => {
@@ -16,7 +21,9 @@ describe("userDirectory store", () => {
   });
 
   it("should fetch only the people it has not seen, each at most once", async () => {
-    vi.mocked(usersService.fetchPublicProfiles).mockImplementation(async (ids) => ids.map((id) => profile(id, `Persona ${id}`)));
+    vi.mocked(usersService.fetchPublicProfiles).mockImplementation(async (ids) =>
+      ids.map((id) => profile(id, `Persona ${id}`)),
+    );
     const store = useUserDirectoryStore();
 
     await store.ensure(["a", "b", "a"]);
@@ -33,7 +40,9 @@ describe("userDirectory store", () => {
 
     await useUserDirectoryStore().ensure(ids);
 
-    expect(vi.mocked(usersService.fetchPublicProfiles).mock.calls.map(([batch]) => batch.length)).toEqual([50, 50, 20]);
+    expect(
+      vi.mocked(usersService.fetchPublicProfiles).mock.calls.map(([batch]) => batch.length),
+    ).toEqual([50, 50, 20]);
   });
 
   it("should use the fallback while a person is unknown and tell staff apart", async () => {

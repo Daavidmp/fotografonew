@@ -24,9 +24,14 @@ const results = [];
 for (const gate of GATES.filter((candidate) => !only || only.includes(candidate.id))) {
   const started = Date.now();
   const run = spawnSync(gate.command, gate.args, { stdio: "inherit", shell: true });
-  results.push({ id: gate.id, ok: run.status === 0, seconds: Math.round((Date.now() - started) / 1000) });
+  results.push({
+    id: gate.id,
+    ok: run.status === 0,
+    seconds: Math.round((Date.now() - started) / 1000),
+  });
 }
 
 console.log("\n── gates ──");
-for (const { id, ok, seconds } of results) console.log(`${ok ? "PASS" : "FAIL"}  ${id.padEnd(11)} ${seconds}s`);
+for (const { id, ok, seconds } of results)
+  console.log(`${ok ? "PASS" : "FAIL"}  ${id.padEnd(11)} ${seconds}s`);
 process.exit(results.every((result) => result.ok) ? 0 : 1);

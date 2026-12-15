@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { authErrorMessage, experienceOptions, validateLogin, validateRegister } from "./auth.transformer";
+import {
+  authErrorMessage,
+  experienceOptions,
+  validateLogin,
+  validateRegister,
+} from "./auth.transformer";
 
 // A stub that echoes the key (and its params), so the assertions name the message the code chose.
 const i18n: I18nLike = {
@@ -25,7 +30,12 @@ describe("auth.transformer", () => {
   });
 
   describe("validateRegister", () => {
-    const valid = { email: "ana@mail.com", password: "clave-segura-1", displayName: "Ana", experienceLevel: "BEGINNER" };
+    const valid = {
+      email: "ana@mail.com",
+      password: "clave-segura-1",
+      displayName: "Ana",
+      experienceLevel: "BEGINNER",
+    };
 
     it("should accept a complete form", () => {
       expect(validateRegister(valid, i18n)).toEqual({});
@@ -39,7 +49,9 @@ describe("auth.transformer", () => {
     });
 
     it("should not complain twice about an empty password", () => {
-      expect(validateRegister({ ...valid, password: "" }, i18n).password).toBe("auth.errors.passwordRequired");
+      expect(validateRegister({ ...valid, password: "" }, i18n).password).toBe(
+        "auth.errors.passwordRequired",
+      );
     });
   });
 
@@ -50,9 +62,9 @@ describe("auth.transformer", () => {
     });
 
     it("should show the backend's own explanation for other refusals, such as a weak password", () => {
-      expect(authErrorMessage(failure(400, "La contraseña debe tener al menos 8 caracteres"), i18n)).toBe(
-        "La contraseña debe tener al menos 8 caracteres",
-      );
+      expect(
+        authErrorMessage(failure(400, "La contraseña debe tener al menos 8 caracteres"), i18n),
+      ).toBe("La contraseña debe tener al menos 8 caracteres");
     });
 
     it("should fall back to the generic message when there is nothing to say", () => {

@@ -8,7 +8,11 @@ export const PROGRESS_SAVE_INTERVAL_MS = 15_000;
  * Drives a `<video>`: resumes where the person left, saves the position every ~15 s while playing and when it
  * pauses, ends or the screen closes, and jumps to a chapter. A failed save is silent: the next tick tries again.
  */
-export function useLessonPlayer(video: Ref<HTMLVideoElement | null>, lessonId: () => string, resumeAt: () => number) {
+export function useLessonPlayer(
+  video: Ref<HTMLVideoElement | null>,
+  lessonId: () => string,
+  resumeAt: () => number,
+) {
   const store = useLessonsStore();
   const save = useAsyncState((seconds: number) => store.saveProgress(lessonId(), seconds));
 

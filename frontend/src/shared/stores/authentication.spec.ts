@@ -61,7 +61,10 @@ describe("authentication store", () => {
     await store.register({ email: "ana@mail.com", password: "clave-segura-1", displayName: "Ana" });
 
     expect(authService.register).toHaveBeenCalledOnce();
-    expect(authService.login).toHaveBeenCalledWith({ email: "ana@mail.com", password: "clave-segura-1" });
+    expect(authService.login).toHaveBeenCalledWith({
+      email: "ana@mail.com",
+      password: "clave-segura-1",
+    });
     expect(store.isAuthenticated).toBe(true);
   });
 
@@ -70,7 +73,11 @@ describe("authentication store", () => {
     vi.mocked(authService.refresh).mockResolvedValue(session("1"));
     const store = useAuthenticationStore();
 
-    const results = await Promise.all([store.refreshToken(), store.refreshToken(), store.refreshToken()]);
+    const results = await Promise.all([
+      store.refreshToken(),
+      store.refreshToken(),
+      store.refreshToken(),
+    ]);
 
     expect(results).toEqual([true, true, true]);
     expect(authService.refresh).toHaveBeenCalledOnce();

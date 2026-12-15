@@ -55,7 +55,11 @@ function toBadgeView(dto: BadgeDto, i18n: I18nLike): BadgeView {
     description: dto.description,
     icon: badgeIcon(dto.icon),
     earned,
-    earnedLabel: earned ? i18n.t("progress.badges.earnedOn", { date: i18n.d ? i18n.d(dto.awardedAt!, "long") : dto.awardedAt }) : "",
+    earnedLabel: earned
+      ? i18n.t("progress.badges.earnedOn", {
+          date: i18n.d ? i18n.d(dto.awardedAt!, "long") : dto.awardedAt,
+        })
+      : "",
   };
 }
 
@@ -67,7 +71,9 @@ export function toProgressView(dto: ProgressDto, i18n: I18nLike): ProgressView {
     levelLabel: i18n.t("progress.level", { number: level.number }),
     levelName: level.name,
     totalXpLabel: i18n.t("progress.xpTotal", { xp: dto.totalXp }),
-    nextLevelLabel: isTop ? i18n.t("progress.maxLevel") : i18n.t("progress.xpToNext", { xp: xpToNextLevel }),
+    nextLevelLabel: isTop
+      ? i18n.t("progress.maxLevel")
+      : i18n.t("progress.xpToNext", { xp: xpToNextLevel }),
     barValue: isTop ? 1 : Math.min(barMax, Math.max(0, dto.totalXp - level.minXp)),
     barMax,
     streakDays: dto.streakDays,

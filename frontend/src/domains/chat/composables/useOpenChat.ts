@@ -10,13 +10,15 @@ const HTTP_FORBIDDEN = 403;
 export function useOpenChat() {
   const router = useRouter();
 
-  const { isLoading, error, execute } = useAsyncState(async (target: { correctionId?: string; userId?: string }) => {
-    const conversation = target.correctionId
-      ? await fetchConversationByCorrection(target.correctionId)
-      : await openDirectConversation(target.userId ?? "");
-    await router.push(`/chat/${conversation.id}`);
-    return conversation;
-  });
+  const { isLoading, error, execute } = useAsyncState(
+    async (target: { correctionId?: string; userId?: string }) => {
+      const conversation = target.correctionId
+        ? await fetchConversationByCorrection(target.correctionId)
+        : await openDirectConversation(target.userId ?? "");
+      await router.push(`/chat/${conversation.id}`);
+      return conversation;
+    },
+  );
 
   const isForbidden = computed(() => errorStatus(error.value) === HTTP_FORBIDDEN);
 

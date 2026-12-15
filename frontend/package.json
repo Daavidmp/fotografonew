@@ -20,8 +20,8 @@
     "gates": "node scripts/run-gates.mjs"
   },
   "dependencies": {
-    "emoji-picker-element": "^1.28.1",
     "@lucide/vue": "^1.92.0",
+    "emoji-picker-element": "^1.28.1",
     "pinia": "^3.0.4",
     "vue": "^3.5.44",
     "vue-i18n": "^11.4.15",

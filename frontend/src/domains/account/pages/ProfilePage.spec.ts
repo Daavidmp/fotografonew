@@ -37,13 +37,17 @@ describe("ProfilePage", () => {
     expect(wrapper.find('[data-testid="account--page--name-txt"]').text()).toBe("Ana García");
     expect(wrapper.find('[data-testid="account--page--email-txt"]').text()).toBe("ana@mail.com");
     expect(wrapper.find('[data-testid="account--page--role-txt"]').text()).toBe("Corrector");
-    expect(wrapper.find('[data-testid="account--page--experience-txt"]').text()).toBe("Estoy empezando");
+    expect(wrapper.find('[data-testid="account--page--experience-txt"]').text()).toBe(
+      "Estoy empezando",
+    );
   });
 
   it("should offer both languages", () => {
     const { wrapper } = mountPage();
 
-    const labels = wrapper.findAll('[data-testid="account--page--language-select"] option').map((option) => option.text());
+    const labels = wrapper
+      .findAll('[data-testid="account--page--language-select"] option')
+      .map((option) => option.text());
 
     expect(labels).toEqual(["Español", "English"]);
   });

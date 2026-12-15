@@ -18,7 +18,11 @@ const tabs = computed<OptionsCollection>(() => [
 </script>
 
 <template>
-  <LayoutPage :title="$t('bookings.agenda.title')" :subtitle="$t('bookings.agenda.subtitle')" testid-prefix="agenda--page">
+  <LayoutPage
+    :title="$t('bookings.agenda.title')"
+    :subtitle="$t('bookings.agenda.subtitle')"
+    testid-prefix="agenda--page"
+  >
     <FeatureTabs v-model="tab" :tabs="tabs" testid-prefix="agenda--page--tabs" />
     <AgendaProfileForm v-if="tab === 'profile'" />
     <AgendaSlotsPanel v-else-if="tab === 'slots'" />

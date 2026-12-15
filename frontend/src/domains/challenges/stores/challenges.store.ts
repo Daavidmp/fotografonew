@@ -30,7 +30,11 @@ export const useChallengesStore = defineStore("challenges", () => {
   // ── Actions ──
   async function loadCatalog(category: string, page: number): Promise<void> {
     const call = ++catalogCall;
-    const items = await fetchChallenges({ category: category || undefined, page, size: CHALLENGES_PAGE_SIZE });
+    const items = await fetchChallenges({
+      category: category || undefined,
+      page,
+      size: CHALLENGES_PAGE_SIZE,
+    });
     if (call !== catalogCall) return;
     catalog.value = page === 0 ? items : [...catalog.value, ...items];
     catalogHasMore.value = items.length === CHALLENGES_PAGE_SIZE;
@@ -54,7 +58,8 @@ export const useChallengesStore = defineStore("challenges", () => {
 
   async function submit(id: string, photoId: string): Promise<SubmissionDto> {
     const submission = await postSubmission(id, photoId);
-    const markSent = <T extends ChallengeSummaryDto>(item: T): T => (item.id === id ? { ...item, submitted: true } : item);
+    const markSent = <T extends ChallengeSummaryDto>(item: T): T =>
+      item.id === id ? { ...item, submitted: true } : item;
     catalog.value = catalog.value.map(markSent);
     if (daily.value) daily.value = markSent(daily.value);
     if (challenge.value) challenge.value = markSent(challenge.value);

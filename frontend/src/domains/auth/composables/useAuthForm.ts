@@ -22,7 +22,12 @@ export function useAuthForm(mode: Mode) {
   const i18n: I18nLike = { t, te };
   const authentication = useAuthenticationStore();
 
-  const values = reactive<RegisterValues>({ email: "", password: "", displayName: "", experienceLevel: "BEGINNER" });
+  const values = reactive<RegisterValues>({
+    email: "",
+    password: "",
+    displayName: "",
+    experienceLevel: "BEGINNER",
+  });
   const fieldErrors = ref<FieldErrors>({});
 
   const { error, isLoading, execute } = useAsyncState(async () => {
@@ -42,7 +47,8 @@ export function useAuthForm(mode: Mode) {
   const submitError = computed(() => (error.value ? authErrorMessage(error.value, i18n) : null));
 
   async function submit(): Promise<void> {
-    fieldErrors.value = mode === "login" ? validateLogin(values, i18n) : validateRegister(values, i18n);
+    fieldErrors.value =
+      mode === "login" ? validateLogin(values, i18n) : validateRegister(values, i18n);
     if (Object.keys(fieldErrors.value).length > 0) return;
     await execute();
   }

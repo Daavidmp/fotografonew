@@ -15,7 +15,9 @@ export function useCorrectionQueue() {
   const store = useCorrectionQueueStore();
   const { items, hasMore } = storeToRefs(store);
 
-  const views = computed(() => items.value.map((dto) => toCorrectionSummaryView(dto, { t, te, d })));
+  const views = computed(() =>
+    items.value.map((dto) => toCorrectionSummaryView(dto, { t, te, d })),
+  );
   const tookTooLate = ref(false);
   const acceptingId = ref<string | null>(null);
 

@@ -65,7 +65,12 @@ onBeforeUnmount(revokePreview);
       <UiIcon name="upload" :size="18" />
       {{ label ?? $t("photos.choose") }}
     </UiButton>
-    <p v-if="errorMessage" role="alert" :data-testid="`${props.testidPrefix}-error-txt`" class="text-sm text-danger">
+    <p
+      v-if="errorMessage"
+      role="alert"
+      :data-testid="`${props.testidPrefix}-error-txt`"
+      class="text-sm text-danger"
+    >
       {{ errorMessage }}
     </p>
   </div>

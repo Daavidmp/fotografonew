@@ -10,12 +10,16 @@ export function useChallengeSubmit() {
   const store = useChallengesStore();
   const earnedXp = ref<number | null>(null);
 
-  const { execute, isLoading, error } = useAsyncState(async (challengeId: string, photoId: string) => {
-    earnedXp.value = null;
-    earnedXp.value = (await store.submit(challengeId, photoId)).xpAwarded;
-  });
+  const { execute, isLoading, error } = useAsyncState(
+    async (challengeId: string, photoId: string) => {
+      earnedXp.value = null;
+      earnedXp.value = (await store.submit(challengeId, photoId)).xpAwarded;
+    },
+  );
 
-  const errorMessage = computed(() => (error.value ? submitErrorMessage(error.value, { t, te }) : null));
+  const errorMessage = computed(() =>
+    error.value ? submitErrorMessage(error.value, { t, te }) : null,
+  );
 
   return { submit: execute, isLoading, earnedXp, errorMessage };
 }

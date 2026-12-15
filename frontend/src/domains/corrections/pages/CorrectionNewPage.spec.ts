@@ -30,7 +30,12 @@ const byId = (wrapper: Wrapper, id: string) => wrapper.find(`[data-testid="${id}
 async function chooseAndTap(wrapper: Wrapper, taps: Array<[number, number]>) {
   await byId(wrapper, "picker-stub").trigger("click");
   const surface = byId(wrapper, "corrections--new--marks-surface-btn");
-  vi.spyOn(surface.element, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 200, height: 100 } as DOMRect);
+  vi.spyOn(surface.element, "getBoundingClientRect").mockReturnValue({
+    left: 0,
+    top: 0,
+    width: 200,
+    height: 100,
+  } as DOMRect);
   for (const [x, y] of taps) await surface.trigger("click", { clientX: x, clientY: y });
 }
 
@@ -43,7 +48,9 @@ describe("CorrectionNewPage", () => {
     await byId(wrapper, "corrections--new--submit-btn").trigger("submit");
     await wrapper.find("form").trigger("submit");
 
-    expect(byId(wrapper, "corrections--new--photo-error-txt").text()).toBe("Elige una foto para continuar.");
+    expect(byId(wrapper, "corrections--new--photo-error-txt").text()).toBe(
+      "Elige una foto para continuar.",
+    );
     expect(service.requestCorrection).not.toHaveBeenCalled();
   });
 
@@ -51,7 +58,10 @@ describe("CorrectionNewPage", () => {
     vi.mocked(service.requestCorrection).mockResolvedValue({ id: "c9" } as service.CorrectionDto);
     const wrapper = mountPage();
 
-    await chooseAndTap(wrapper, [[100, 50], [50, 25]]);
+    await chooseAndTap(wrapper, [
+      [100, 50],
+      [50, 25],
+    ]);
     await byId(wrapper, "corrections--new--topic-LIGHT-btn").trigger("click");
     await byId(wrapper, "corrections--new--note-input").setValue(" más cielo ");
     await wrapper.find("form").trigger("submit");
@@ -60,7 +70,10 @@ describe("CorrectionNewPage", () => {
     expect(service.requestCorrection).toHaveBeenCalledWith({
       photoId: "p1",
       topics: ["LIGHT"],
-      marks: [{ x: 50, y: 50 }, { x: 25, y: 25 }],
+      marks: [
+        { x: 50, y: 50 },
+        { x: 25, y: 25 },
+      ],
       note: "más cielo",
     });
     expect(navigation.push).toHaveBeenCalledWith("/corrections/c9");
@@ -69,7 +82,12 @@ describe("CorrectionNewPage", () => {
   it("should ignore a fourth mark and let the person remove one", async () => {
     const wrapper = mountPage();
 
-    await chooseAndTap(wrapper, [[10, 10], [20, 20], [30, 30], [40, 40]]);
+    await chooseAndTap(wrapper, [
+      [10, 10],
+      [20, 20],
+      [30, 30],
+      [40, 40],
+    ]);
     expect(byId(wrapper, "corrections--new--marks-student-3-misc").exists()).toBe(true);
     expect(byId(wrapper, "corrections--new--marks-student-4-misc").exists()).toBe(false);
 

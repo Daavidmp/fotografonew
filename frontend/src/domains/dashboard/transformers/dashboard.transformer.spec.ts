@@ -28,7 +28,12 @@ describe("dashboard.transformer", () => {
   });
 
   it("should offer the four everyday shortcuts to a student", () => {
-    expect(quickActions(false, i18n).map((action) => action.id)).toEqual(["new-correction", "lessons", "challenges", "teachers"]);
+    expect(quickActions(false, i18n).map((action) => action.id)).toEqual([
+      "new-correction",
+      "lessons",
+      "challenges",
+      "teachers",
+    ]);
   });
 
   it("should put the correction queue first for staff", () => {

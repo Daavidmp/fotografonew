@@ -15,7 +15,9 @@ export function usePlans() {
   const subscription = useAsyncState(() => store.loadMine());
 
   const planViews = computed(() => plans.value.map((plan) => toPlanView(plan, { t, te, d, n })));
-  const subscriptionView = computed(() => (mine.value ? toSubscriptionView(mine.value, { t, te, d }) : null));
+  const subscriptionView = computed(() =>
+    mine.value ? toSubscriptionView(mine.value, { t, te, d }) : null,
+  );
 
   async function load(): Promise<void> {
     await Promise.all([catalogue.execute(), subscription.execute()]);

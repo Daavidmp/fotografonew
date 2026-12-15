@@ -13,13 +13,21 @@ vi.mock("~/shared/infrastructure/tokenStorage", () => ({
   clearRefreshToken: vi.fn(),
 }));
 
-const route = (meta: RouteLocationNormalized["meta"]) => ({ path: "/x", meta }) as RouteLocationNormalized;
+const route = (meta: RouteLocationNormalized["meta"]) =>
+  ({ path: "/x", meta }) as RouteLocationNormalized;
 const from = route({});
 
 function signIn(roles: string[]): void {
   const store = useAuthenticationStore();
   store.accessToken = "tok";
-  store.userInfo = { id: "u", email: "a@b.c", displayName: "A", experienceLevel: null, roles, createdAt: "" };
+  store.userInfo = {
+    id: "u",
+    email: "a@b.c",
+    displayName: "A",
+    experienceLevel: null,
+    roles,
+    createdAt: "",
+  };
 }
 
 describe("guardChain", () => {
@@ -54,11 +62,15 @@ describe("guardChain", () => {
 
     setActivePinia(createPinia());
     signIn(["STUDENT", "CORRECTOR"]);
-    expect(await guardChain(route({ requiresAuth: true, requiresStaff: true }), from)).toBeUndefined();
+    expect(
+      await guardChain(route({ requiresAuth: true, requiresStaff: true }), from),
+    ).toBeUndefined();
   });
 
   it("should check the session before the role, so an anonymous visitor lands on the login, not on home", async () => {
-    expect(await guardChain(route({ requiresAuth: true, requiresStaff: true }), from)).toBe("/login");
+    expect(await guardChain(route({ requiresAuth: true, requiresStaff: true }), from)).toBe(
+      "/login",
+    );
   });
 
   it("should not touch a route that declares no requirement", async () => {

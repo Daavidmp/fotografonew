@@ -19,7 +19,9 @@ describe("references store", () => {
 
   it("should append the next page and drop empty filters from the request", async () => {
     const full = Array.from({ length: REFERENCES_PAGE_SIZE }, (_, i) => summary(`a${i}`));
-    vi.mocked(service.fetchReferences).mockResolvedValueOnce(full).mockResolvedValueOnce([summary("z")]);
+    vi.mocked(service.fetchReferences)
+      .mockResolvedValueOnce(full)
+      .mockResolvedValueOnce([summary("z")]);
     const store = useReferencesStore();
 
     await store.loadCatalog(filters, 0);
@@ -28,11 +30,20 @@ describe("references store", () => {
 
     expect(store.catalog).toHaveLength(REFERENCES_PAGE_SIZE + 1);
     expect(store.catalogHasMore).toBe(false);
-    expect(service.fetchReferences).toHaveBeenCalledWith({ kind: undefined, difficulty: undefined, page: 0, size: REFERENCES_PAGE_SIZE });
+    expect(service.fetchReferences).toHaveBeenCalledWith({
+      kind: undefined,
+      difficulty: undefined,
+      page: 0,
+      size: REFERENCES_PAGE_SIZE,
+    });
   });
 
   it("should flip the favourite on the open reference and drop it from the favourites when removed", async () => {
-    vi.mocked(service.fetchReference).mockResolvedValue({ id: "r1", favorite: true, guides: [] } as unknown as ReferenceDetailDto);
+    vi.mocked(service.fetchReference).mockResolvedValue({
+      id: "r1",
+      favorite: true,
+      guides: [],
+    } as unknown as ReferenceDetailDto);
     vi.mocked(service.fetchFavoriteReferences).mockResolvedValue([summary("r1", true)]);
     const store = useReferencesStore();
     await store.loadReference("r1");

@@ -38,7 +38,12 @@ const isMoreOpen = ref(false);
     </button>
   </nav>
 
-  <UiModal v-if="isMoreOpen" :title="$t('nav.more')" testid-prefix="layout--nav--more" @close="isMoreOpen = false">
+  <UiModal
+    v-if="isMoreOpen"
+    :title="$t('nav.more')"
+    testid-prefix="layout--nav--more"
+    @close="isMoreOpen = false"
+  >
     <ul class="flex flex-col gap-1">
       <li v-for="entry in secondaryEntries" :key="entry.id">
         <RouterLink

@@ -16,7 +16,12 @@ export const BOOKINGS_URLS = {
   staffBookings: "/api/staff/me/bookings",
 } as const;
 
-export type BookingStatusDto = "PENDING_PAYMENT" | "CONFIRMED" | "COMPLETED" | "CANCELLED" | "NO_SHOW";
+export type BookingStatusDto =
+  | "PENDING_PAYMENT"
+  | "CONFIRMED"
+  | "COMPLETED"
+  | "CANCELLED"
+  | "NO_SHOW";
 export type SlotStatusDto = "OPEN" | "BOOKED" | "CANCELLED";
 
 export interface TeacherSummaryDto {
@@ -113,8 +118,16 @@ export interface PageParams {
   size?: number;
 }
 
-export async function fetchTeachers(params: PageParams & { topic?: string }, signal?: AbortSignal): Promise<TeacherSummaryDto[]> {
-  return (await apiService.get<TeacherSummaryDto[]>(BOOKINGS_URLS.teachers, { params, signal })).data;
+export async function fetchTeachers(
+  params: PageParams & { topic?: string },
+  signal?: AbortSignal,
+): Promise<TeacherSummaryDto[]> {
+  return (
+    await apiService.get<TeacherSummaryDto[]>(BOOKINGS_URLS.teachers, {
+      params: { ...params },
+      signal,
+    })
+  ).data;
 }
 
 export async function fetchTeacher(id: string, signal?: AbortSignal): Promise<TeacherDetailDto> {
@@ -123,26 +136,50 @@ export async function fetchTeacher(id: string, signal?: AbortSignal): Promise<Te
 
 /** 409 (slot taken) and 422 (own slot, no price) are explained inline by the booking form, so no toast. */
 export async function createBooking(slotId: string, note: string | null): Promise<BookingDto> {
-  return (await apiService.post<BookingDto>(BOOKINGS_URLS.bookings, { slotId, note }, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<BookingDto>(
+      BOOKINGS_URLS.bookings,
+      { slotId, note },
+      { skipFeedbackInterceptor: true },
+    )
+  ).data;
 }
 
-export async function fetchMyBookings(params: PageParams = {}, signal?: AbortSignal): Promise<BookingDto[]> {
-  return (await apiService.get<BookingDto[]>(BOOKINGS_URLS.myBookings, { params, signal })).data;
+export async function fetchMyBookings(
+  params: PageParams = {},
+  signal?: AbortSignal,
+): Promise<BookingDto[]> {
+  return (
+    await apiService.get<BookingDto[]>(BOOKINGS_URLS.myBookings, { params: { ...params }, signal })
+  ).data;
 }
 
 /** 422 (too late for a refund) is shown inline next to the booking. */
 export async function cancelBooking(id: string): Promise<BookingDto> {
-  return (await apiService.post<BookingDto>(BOOKINGS_URLS.cancel(id), undefined, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<BookingDto>(BOOKINGS_URLS.cancel(id), undefined, {
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 /** 404 means "no profile yet" for a new staff member: the agenda tells that apart, so no toast. */
 export async function fetchStaffProfile(signal?: AbortSignal): Promise<StaffProfileDto> {
-  return (await apiService.get<StaffProfileDto>(BOOKINGS_URLS.staffProfile, { signal, skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.get<StaffProfileDto>(BOOKINGS_URLS.staffProfile, {
+      signal,
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 /** A 400 (unknown topic, invalid data) is shown inline in the form. */
 export async function saveStaffProfile(body: StaffProfileRequest): Promise<StaffProfileDto> {
-  return (await apiService.put<StaffProfileDto>(BOOKINGS_URLS.staffProfile, body, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.put<StaffProfileDto>(BOOKINGS_URLS.staffProfile, body, {
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 export async function fetchMySlots(signal?: AbortSignal): Promise<MySlotDto[]> {
@@ -151,26 +188,54 @@ export async function fetchMySlots(signal?: AbortSignal): Promise<MySlotDto[]> {
 
 /** 400 (bad range) and 409 (overlap) are shown inline in the slot form. */
 export async function addSlots(slots: SlotIntervalDto[]): Promise<SlotDto[]> {
-  return (await apiService.post<SlotDto[]>(BOOKINGS_URLS.staffSlots, { slots }, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<SlotDto[]>(
+      BOOKINGS_URLS.staffSlots,
+      { slots },
+      { skipFeedbackInterceptor: true },
+    )
+  ).data;
 }
 
 export async function removeSlot(id: string): Promise<void> {
   await apiService.delete<void>(BOOKINGS_URLS.staffSlot(id), { skipFeedbackInterceptor: true });
 }
 
-export async function fetchTeachingBookings(params: PageParams = {}, signal?: AbortSignal): Promise<BookingDto[]> {
-  return (await apiService.get<BookingDto[]>(BOOKINGS_URLS.staffBookings, { params, signal })).data;
+export async function fetchTeachingBookings(
+  params: PageParams = {},
+  signal?: AbortSignal,
+): Promise<BookingDto[]> {
+  return (
+    await apiService.get<BookingDto[]>(BOOKINGS_URLS.staffBookings, {
+      params: { ...params },
+      signal,
+    })
+  ).data;
 }
 
 /** The teacher's actions on a booking: a 409/422 (not started yet, changed state) is shown inline. */
 export async function completeBooking(id: string): Promise<BookingDto> {
-  return (await apiService.post<BookingDto>(BOOKINGS_URLS.complete(id), undefined, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<BookingDto>(BOOKINGS_URLS.complete(id), undefined, {
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 export async function markNoShow(id: string): Promise<BookingDto> {
-  return (await apiService.post<BookingDto>(BOOKINGS_URLS.noShow(id), undefined, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<BookingDto>(BOOKINGS_URLS.noShow(id), undefined, {
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 export async function setMeetingUrl(id: string, url: string): Promise<BookingDto> {
-  return (await apiService.put<BookingDto>(BOOKINGS_URLS.meetingUrl(id), { url }, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.put<BookingDto>(
+      BOOKINGS_URLS.meetingUrl(id),
+      { url },
+      { skipFeedbackInterceptor: true },
+    )
+  ).data;
 }

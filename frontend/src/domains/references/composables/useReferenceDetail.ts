@@ -15,9 +15,13 @@ export function useReferenceDetail(id: Ref<string>) {
   // The attempts are a side panel: if they fail the reference still shows.
   const attempts = useAsyncState(() => store.loadMyAttempts());
 
-  const view = computed(() => (reference.value ? toReferenceDetail(reference.value, { t, te, d }) : null));
+  const view = computed(() =>
+    reference.value ? toReferenceDetail(reference.value, { t, te, d }) : null,
+  );
   const attemptViews = computed(() =>
-    myAttempts.value.filter((attempt) => attempt.referenceId === id.value).map((attempt) => toAttemptView(attempt, { t, te, d })),
+    myAttempts.value
+      .filter((attempt) => attempt.referenceId === id.value)
+      .map((attempt) => toAttemptView(attempt, { t, te, d })),
   );
 
   function loadAll(): void {

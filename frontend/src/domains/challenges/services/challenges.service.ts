@@ -64,12 +64,20 @@ export interface PageParams {
 }
 
 export async function fetchChallenges(params: ChallengesParams): Promise<ChallengeSummaryDto[]> {
-  return (await apiService.get<ChallengeSummaryDto[]>(CHALLENGES_URLS.collection, { params: { ...params } })).data;
+  return (
+    await apiService.get<ChallengeSummaryDto[]>(CHALLENGES_URLS.collection, {
+      params: { ...params },
+    })
+  ).data;
 }
 
 /** A 404 just means there is no challenge today: the card shows that itself, so no toast. */
 export async function fetchDailyChallenge(): Promise<ChallengeDetailDto> {
-  return (await apiService.get<ChallengeDetailDto>(CHALLENGES_URLS.daily, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.get<ChallengeDetailDto>(CHALLENGES_URLS.daily, {
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 export async function fetchChallenge(id: string): Promise<ChallengeDetailDto> {
@@ -77,10 +85,20 @@ export async function fetchChallenge(id: string): Promise<ChallengeDetailDto> {
 }
 
 export async function fetchMySubmissions(params: PageParams): Promise<MySubmissionDto[]> {
-  return (await apiService.get<MySubmissionDto[]>(CHALLENGES_URLS.mySubmissions, { params: { ...params } })).data;
+  return (
+    await apiService.get<MySubmissionDto[]>(CHALLENGES_URLS.mySubmissions, {
+      params: { ...params },
+    })
+  ).data;
 }
 
 /** The form shows 403 / 409 / 422 inline, so the interceptor does not toast. */
 export async function postSubmission(id: string, photoId: string): Promise<SubmissionDto> {
-  return (await apiService.post<SubmissionDto>(CHALLENGES_URLS.submissions(id), { photoId }, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<SubmissionDto>(
+      CHALLENGES_URLS.submissions(id),
+      { photoId },
+      { skipFeedbackInterceptor: true },
+    )
+  ).data;
 }

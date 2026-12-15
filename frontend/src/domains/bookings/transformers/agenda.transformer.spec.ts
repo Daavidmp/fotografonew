@@ -51,11 +51,19 @@ describe("agenda.transformer", () => {
   it("should send no price and a null bio when the teacher left them empty", () => {
     const request = toProfileRequest({ ...emptyProfileForm(), headline: " Hola ", bio: "  " });
 
-    expect(request).toMatchObject({ headline: "Hola", bio: null, sessionPriceCents: null, sessionMinutes: 30 });
+    expect(request).toMatchObject({
+      headline: "Hola",
+      bio: null,
+      sessionPriceCents: null,
+      sessionMinutes: 30,
+    });
   });
 
   it("should require a headline and a sane price and length", () => {
-    const errors = validateProfile({ ...emptyProfileForm(), priceEuros: "x", sessionMinutes: "900" }, i18n);
+    const errors = validateProfile(
+      { ...emptyProfileForm(), priceEuros: "x", sessionMinutes: "900" },
+      i18n,
+    );
 
     expect(Object.keys(errors).sort()).toEqual(["headline", "priceEuros", "sessionMinutes"]);
   });
@@ -65,15 +73,26 @@ describe("agenda.transformer", () => {
   });
 
   it("should build the intervals of every draft in ISO UTC", () => {
-    const [interval] = toIntervals([{ key: 0, start: "2026-12-20T10:00", end: "2026-12-20T10:30" }]);
+    const [interval] = toIntervals([
+      { key: 0, start: "2026-12-20T10:00", end: "2026-12-20T10:30" },
+    ]);
 
-    expect(interval).toEqual({ startsAt: new Date(2026, 11, 20, 10, 0).toISOString(), endsAt: new Date(2026, 11, 20, 10, 30).toISOString() });
+    expect(interval).toEqual({
+      startsAt: new Date(2026, 11, 20, 10, 0).toISOString(),
+      endsAt: new Date(2026, 11, 20, 10, 30).toISOString(),
+    });
   });
 
   it("should refuse incomplete drafts and drafts that end before they start", () => {
-    expect(validateDrafts([{ key: 0, start: "", end: "" }], i18n)).toBe("bookings.agenda.slots.errors.incomplete");
-    expect(validateDrafts([{ key: 0, start: "2026-12-20T11:00", end: "2026-12-20T10:00" }], i18n)).toBe("bookings.agenda.slots.errors.order");
-    expect(validateDrafts([{ key: 0, start: "2026-12-20T10:00", end: "2026-12-20T10:30" }], i18n)).toBeNull();
+    expect(validateDrafts([{ key: 0, start: "", end: "" }], i18n)).toBe(
+      "bookings.agenda.slots.errors.incomplete",
+    );
+    expect(
+      validateDrafts([{ key: 0, start: "2026-12-20T11:00", end: "2026-12-20T10:00" }], i18n),
+    ).toBe("bookings.agenda.slots.errors.order");
+    expect(
+      validateDrafts([{ key: 0, start: "2026-12-20T10:00", end: "2026-12-20T10:30" }], i18n),
+    ).toBeNull();
   });
 
   it("should list only future, non-cancelled slots, deletable only when free", () => {
@@ -88,17 +107,32 @@ describe("agenda.transformer", () => {
     });
 
     const rows = toSlotRows(
-      [slot("past", "2026-12-14T10:00:00Z", "OPEN"), slot("gone", "2026-12-20T10:00:00Z", "CANCELLED"), slot("taken", "2026-12-21T10:00:00Z", "BOOKED"), slot("free", "2026-12-20T12:00:00Z", "OPEN")],
+      [
+        slot("past", "2026-12-14T10:00:00Z", "OPEN"),
+        slot("gone", "2026-12-20T10:00:00Z", "CANCELLED"),
+        slot("taken", "2026-12-21T10:00:00Z", "BOOKED"),
+        slot("free", "2026-12-20T12:00:00Z", "OPEN"),
+      ],
       i18n,
       now,
     );
 
-    expect(rows.map((row) => [row.id, row.canDelete])).toEqual([["free", true], ["taken", false]]);
+    expect(rows.map((row) => [row.id, row.canDelete])).toEqual([
+      ["free", true],
+      ["taken", false],
+    ]);
     expect(rows[1]!.bookingLabel).toBe("bookings.status.CONFIRMED");
   });
 
   it("should explain an overlap (409) with the agenda conflict text", () => {
-    expect(agendaErrorMessage({ response: { status: 409 } }, i18n)).toBe("bookings.agenda.errors.conflict");
-    expect(agendaErrorMessage({ response: { status: 400, data: { detail: "El hueco debe empezar en el futuro" } } }, i18n)).toBe("El hueco debe empezar en el futuro");
+    expect(agendaErrorMessage({ response: { status: 409 } }, i18n)).toBe(
+      "bookings.agenda.errors.conflict",
+    );
+    expect(
+      agendaErrorMessage(
+        { response: { status: 400, data: { detail: "El hueco debe empezar en el futuro" } } },
+        i18n,
+      ),
+    ).toBe("El hueco debe empezar en el futuro");
   });
 });

@@ -45,7 +45,11 @@ export interface BookingView {
   canEditUrl: boolean;
 }
 
-export function toBookingView(dto: BookingDto, perspective: "student" | "teacher", i18n: BookingsI18n): BookingView {
+export function toBookingView(
+  dto: BookingDto,
+  perspective: "student" | "teacher",
+  i18n: BookingsI18n,
+): BookingView {
   const date = (value: string, format: string) => (i18n.d ? i18n.d(value, format) : value);
   const open = dto.status === "PENDING_PAYMENT" || dto.status === "CONFIRMED";
   return {

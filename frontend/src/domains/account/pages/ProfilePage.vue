@@ -17,7 +17,9 @@ const authentication = useAuthenticationStore();
 const { userInfo } = storeToRefs(authentication);
 
 // Derived in a computed from the raw user so a language switch re-translates it.
-const profile = computed(() => (userInfo.value ? toProfileView(userInfo.value, { t, te, d }) : null));
+const profile = computed(() =>
+  userInfo.value ? toProfileView(userInfo.value, { t, te, d }) : null,
+);
 </script>
 
 <template>
@@ -26,11 +28,23 @@ const profile = computed(() => (userInfo.value ? toProfileView(userInfo.value, {
       <div class="flex items-center gap-4">
         <UiAvatar :name="profile.displayName" :size="64" testid-prefix="account--page--avatar" />
         <div class="flex min-w-0 flex-col gap-1">
-          <p data-testid="account--page--name-txt" class="truncate text-lg font-semibold">{{ profile.displayName }}</p>
-          <p data-testid="account--page--email-txt" class="truncate text-sm text-text-secondary">{{ profile.email }}</p>
+          <p data-testid="account--page--name-txt" class="truncate text-lg font-semibold">
+            {{ profile.displayName }}
+          </p>
+          <p data-testid="account--page--email-txt" class="truncate text-sm text-text-secondary">
+            {{ profile.email }}
+          </p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <UiBadge v-for="role in profile.roleLabels" :key="role" tone="accent" testid-prefix="account--page--role">{{ role }}</UiBadge>
-            <UiBadge v-if="profile.experienceLabel" testid-prefix="account--page--experience">{{ profile.experienceLabel }}</UiBadge>
+            <UiBadge
+              v-for="role in profile.roleLabels"
+              :key="role"
+              tone="accent"
+              testid-prefix="account--page--role"
+              >{{ role }}</UiBadge
+            >
+            <UiBadge v-if="profile.experienceLabel" testid-prefix="account--page--experience">{{
+              profile.experienceLabel
+            }}</UiBadge>
           </div>
         </div>
       </div>
@@ -40,11 +54,17 @@ const profile = computed(() => (userInfo.value ? toProfileView(userInfo.value, {
     </UiCard>
 
     <UiCard testid-prefix="account--page--settings">
-      <h2 data-testid="account--page--settings-title-txt" class="mb-4 text-base font-semibold">{{ $t("account.settings") }}</h2>
+      <h2 data-testid="account--page--settings-title-txt" class="mb-4 text-base font-semibold">
+        {{ $t("account.settings") }}
+      </h2>
       <AccountLanguageSelect />
     </UiCard>
 
-    <UiButton variant="danger" testid-prefix="account--page--logout" @click="authentication.logout()">
+    <UiButton
+      variant="danger"
+      testid-prefix="account--page--logout"
+      @click="authentication.logout()"
+    >
       <UiIcon name="log-out" :size="18" />
       {{ $t("account.logout") }}
     </UiButton>

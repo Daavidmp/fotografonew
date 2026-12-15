@@ -10,7 +10,9 @@ const { cards, isLoading, hasError, reload } = useContinueLessons();
 
 <template>
   <section class="flex flex-col gap-3" data-testid="lessons--continue--section-misc">
-    <h2 data-testid="lessons--continue--title-txt" class="text-lg font-semibold">{{ $t("lessons.continue.title") }}</h2>
+    <h2 data-testid="lessons--continue--title-txt" class="text-lg font-semibold">
+      {{ $t("lessons.continue.title") }}
+    </h2>
     <FeatureAsyncState
       :is-loading="isLoading"
       :has-error="hasError"
@@ -24,7 +26,10 @@ const { cards, isLoading, hasError, reload } = useContinueLessons();
             :data-testid="`lessons--continue--item-${lesson.id}-btn`"
             class="flex flex-col gap-2 rounded-card border border-border-subtle bg-surface-card p-3 hover:border-border-strong"
           >
-            <span :data-testid="`lessons--continue--item-${lesson.id}-title-txt`" class="truncate text-sm font-medium">
+            <span
+              :data-testid="`lessons--continue--item-${lesson.id}-title-txt`"
+              class="truncate text-sm font-medium"
+            >
               {{ lesson.title }}
             </span>
             <UiProgressBar
@@ -37,7 +42,11 @@ const { cards, isLoading, hasError, reload } = useContinueLessons();
       </ul>
       <p v-else data-testid="lessons--continue--empty-txt" class="text-sm text-text-secondary">
         {{ $t("lessons.continue.empty") }}
-        <RouterLink to="/lessons" data-testid="lessons--continue--browse-btn" class="text-accent hover:underline">
+        <RouterLink
+          to="/lessons"
+          data-testid="lessons--continue--browse-btn"
+          class="text-accent hover:underline"
+        >
           {{ $t("lessons.continue.browse") }}
         </RouterLink>
       </p>

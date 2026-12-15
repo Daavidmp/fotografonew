@@ -4,7 +4,10 @@ import { storeToRefs } from "pinia";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
 import { push } from "~/shared/infrastructure/navigation";
 import { useNotificationsStore } from "../stores/notifications.store";
-import { toNotificationView, type NotificationView } from "../transformers/notifications.transformer";
+import {
+  toNotificationView,
+  type NotificationView,
+} from "../transformers/notifications.transformer";
 
 export type InboxFilter = "all" | "unread";
 
@@ -22,6 +25,11 @@ export function useNotificationsInbox() {
   const reading = useAsyncState((id: string) => store.markRead(id));
 
   const views = computed(() => items.value.map((item) => toNotificationView(item, { t, te, d })));
+  // The counter is loaded by the bell, which may not have answered yet on a direct visit: an unread one on screen is
+  // reason enough to offer "mark all".
+  const canMarkAll = computed(
+    () => unreadCount.value > 0 || items.value.some((item) => !item.read),
+  );
 
   watch(filter, () => void first.execute());
 
@@ -35,7 +43,7 @@ export function useNotificationsInbox() {
     filter,
     views,
     hasMore,
-    unreadCount,
+    canMarkAll,
     isLoading: first.isLoading,
     isLoadingMore: more.isLoading,
     isMarkingAll: marking.isLoading,

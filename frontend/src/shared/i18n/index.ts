@@ -25,8 +25,14 @@ export const datetimeFormats = {
 } as Record<string, Record<string, Intl.DateTimeFormatOptions>>;
 
 export const numberFormats = {
-  es: { decimal: { style: "decimal", useGrouping: true }, currency: { style: "currency", currency: "EUR" } },
-  en: { decimal: { style: "decimal", useGrouping: true }, currency: { style: "currency", currency: "EUR" } },
+  es: {
+    decimal: { style: "decimal", useGrouping: true },
+    currency: { style: "currency", currency: "EUR" },
+  },
+  en: {
+    decimal: { style: "decimal", useGrouping: true },
+    currency: { style: "currency", currency: "EUR" },
+  },
 } as Record<string, Record<string, Intl.NumberFormatOptions>>;
 
 export const i18n = createI18n({

@@ -9,7 +9,9 @@ import { useUnreadCount } from "../composables/useUnreadCount";
 const { t } = useI18n({ useScope: "global" });
 const { count, label } = useUnreadCount();
 
-const accessibleName = computed(() => (count.value > 0 ? t("notifications.bellUnread", { count: count.value }) : t("notifications.bell")));
+const accessibleName = computed(() =>
+  count.value > 0 ? t("notifications.bellUnread", { count: count.value }) : t("notifications.bell"),
+);
 </script>
 
 <template>

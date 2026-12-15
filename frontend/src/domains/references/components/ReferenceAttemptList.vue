@@ -23,9 +23,14 @@ defineProps<{ attempts: AttemptView[] }>();
           :data-testid="`references--attempts--item-${attempt.id}-photo-misc`"
           class="size-full object-cover"
         />
-        <span v-else class="flex size-full items-center justify-center text-text-muted"><UiIcon name="image" :size="28" /></span>
+        <span v-else class="flex size-full items-center justify-center text-text-muted"
+          ><UiIcon name="image" :size="28"
+        /></span>
       </div>
-      <p :data-testid="`references--attempts--item-${attempt.id}-date-txt`" class="px-3 py-2 text-xs text-text-muted">
+      <p
+        :data-testid="`references--attempts--item-${attempt.id}-date-txt`"
+        class="px-3 py-2 text-xs text-text-muted"
+      >
         {{ attempt.createdLabel }}
       </p>
     </li>

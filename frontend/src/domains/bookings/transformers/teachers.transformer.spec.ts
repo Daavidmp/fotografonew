@@ -2,7 +2,12 @@
 import { describe, expect, it } from "vitest";
 import type { SlotDto, TeacherSummaryDto } from "../services/bookings.service";
 import type { BookingsI18n } from "./bookings.transformer";
-import { bookErrorMessage, groupSlotsByDay, toTeacherCardView, topicOptions } from "./teachers.transformer";
+import {
+  bookErrorMessage,
+  groupSlotsByDay,
+  toTeacherCardView,
+  topicOptions,
+} from "./teachers.transformer";
 
 const i18n: BookingsI18n = {
   t: (key, named) => (named ? `${key}:${JSON.stringify(named)}` : key),
@@ -22,7 +27,13 @@ const summary: TeacherSummaryDto = {
 };
 
 // Midday UTC keeps each slot on the same calendar day in any timezone the specs may run in.
-const slot = (id: string, startsAt: string, endsAt: string): SlotDto => ({ id, staffId: "t1", startsAt, endsAt, status: "OPEN" });
+const slot = (id: string, startsAt: string, endsAt: string): SlotDto => ({
+  id,
+  staffId: "t1",
+  startsAt,
+  endsAt,
+  status: "OPEN",
+});
 
 describe("teachers.transformer", () => {
   it("should show the price in euros and the topics translated, keeping an unknown code as is", () => {
@@ -33,11 +44,15 @@ describe("teachers.transformer", () => {
   });
 
   it("should say the price is to be defined when the teacher has none", () => {
-    expect(toTeacherCardView({ ...summary, sessionPriceCents: null }, i18n).priceLabel).toBe("bookings.teachers.priceUndefined");
+    expect(toTeacherCardView({ ...summary, sessionPriceCents: null }, i18n).priceLabel).toBe(
+      "bookings.teachers.priceUndefined",
+    );
   });
 
   it("should say there are no free slots when there is no next slot", () => {
-    expect(toTeacherCardView({ ...summary, nextSlotAt: null }, i18n).nextSlotLabel).toBe("bookings.teachers.noSlots");
+    expect(toTeacherCardView({ ...summary, nextSlotAt: null }, i18n).nextSlotLabel).toBe(
+      "bookings.teachers.noSlots",
+    );
   });
 
   it("should offer all topics first and then the catalogue", () => {
@@ -63,6 +78,11 @@ describe("teachers.transformer", () => {
 
   it("should give a taken slot its own message and defer the rest to the booking errors", () => {
     expect(bookErrorMessage({ response: { status: 409 } }, i18n)).toBe("bookings.errors.slotTaken");
-    expect(bookErrorMessage({ response: { status: 422, data: { detail: "No puedes reservar tu propio hueco" } } }, i18n)).toBe("No puedes reservar tu propio hueco");
+    expect(
+      bookErrorMessage(
+        { response: { status: 422, data: { detail: "No puedes reservar tu propio hueco" } } },
+        i18n,
+      ),
+    ).toBe("No puedes reservar tu propio hueco");
   });
 });

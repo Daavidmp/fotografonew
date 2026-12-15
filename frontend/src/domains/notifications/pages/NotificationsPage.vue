@@ -27,12 +27,16 @@ onMounted(inbox.load);
 </script>
 
 <template>
-  <LayoutPage :title="$t('notifications.title')" :subtitle="$t('notifications.subtitle')" testid-prefix="notifications--page">
+  <LayoutPage
+    :title="$t('notifications.title')"
+    :subtitle="$t('notifications.subtitle')"
+    testid-prefix="notifications--page"
+  >
     <template #actions>
       <UiButton
         variant="secondary"
         size="sm"
-        :disabled="inbox.unreadCount.value === 0"
+        :disabled="!inbox.canMarkAll.value"
         :loading="inbox.isMarkingAll.value"
         testid-prefix="notifications--page--mark-all"
         @click="inbox.markAll"
@@ -47,18 +51,33 @@ onMounted(inbox.load);
       :is-loading="inbox.isLoading.value"
       :has-error="inbox.hasError.value"
       :is-empty="inbox.views.value.length === 0"
-      :empty-title="filter === 'unread' ? $t('notifications.emptyUnread') : $t('notifications.empty')"
+      :empty-title="
+        filter === 'unread' ? $t('notifications.emptyUnread') : $t('notifications.empty')
+      "
       testid-prefix="notifications--page--state"
       @retry="inbox.load"
     >
       <UiCard :padded="false" testid-prefix="notifications--page--list">
         <ul class="divide-y divide-border-subtle">
-          <li v-for="item in inbox.views.value" :key="item.id" :data-testid="`notifications--item-${item.id}-misc`">
+          <li
+            v-for="item in inbox.views.value"
+            :key="item.id"
+            :data-testid="`notifications--item-${item.id}-misc`"
+          >
             <NotificationItem :notification="item" @open="inbox.open(item)" />
           </li>
         </ul>
-        <div v-if="inbox.hasMore.value" class="flex justify-center border-t border-border-subtle p-3">
-          <UiButton variant="secondary" size="sm" :loading="inbox.isLoadingMore.value" testid-prefix="notifications--page--more" @click="inbox.loadMore">
+        <div
+          v-if="inbox.hasMore.value"
+          class="flex justify-center border-t border-border-subtle p-3"
+        >
+          <UiButton
+            variant="secondary"
+            size="sm"
+            :loading="inbox.isLoadingMore.value"
+            testid-prefix="notifications--page--more"
+            @click="inbox.loadMore"
+          >
             {{ $t("generic.actions.loadMore") }}
           </UiButton>
         </div>

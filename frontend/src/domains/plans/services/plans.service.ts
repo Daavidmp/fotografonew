@@ -56,7 +56,11 @@ export async function fetchMySubscription(signal?: AbortSignal): Promise<Subscri
 
 /** 402 (payment not available yet) and 409 (already subscribed) are explained inline, so the interceptor does not toast. */
 export async function startSubscription(body: StartSubscriptionBody): Promise<SubscriptionDto> {
-  return (await apiService.post<SubscriptionDto>(PLANS_URLS.subscriptions, body, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<SubscriptionDto>(PLANS_URLS.subscriptions, body, {
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 export async function cancelSubscription(): Promise<SubscriptionDto> {

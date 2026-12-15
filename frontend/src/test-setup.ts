@@ -6,7 +6,10 @@ import { datetimeFormats, numberFormats } from "~/shared/i18n";
 
 // The real Spanish messages, loaded eagerly: a spec that renders `$t(key)` asserts real texts, not keys.
 const spanish: Record<string, unknown> = {};
-const modules = import.meta.glob<{ default: Record<string, unknown> }>("./shared/locales/es/*.json", { eager: true });
+const modules = import.meta.glob<{ default: Record<string, unknown> }>(
+  "./shared/locales/es/*.json",
+  { eager: true },
+);
 for (const [path, module] of Object.entries(modules)) {
   spanish[path.split("/").pop()!.replace(".json", "")] = module.default;
 }
@@ -42,4 +45,6 @@ export function mountComposable<T>(composable: () => T): { result: T; unmount: (
 
 config.global.plugins = [testI18n];
 // RouterLink is mounted in many components; specs that care about navigation install a real router themselves.
-config.global.stubs = { RouterLink: { props: ["to"], template: "<a :href=\"String(to)\"><slot /></a>" } };
+config.global.stubs = {
+  RouterLink: { props: ["to"], template: '<a :href="String(to)"><slot /></a>' },
+};

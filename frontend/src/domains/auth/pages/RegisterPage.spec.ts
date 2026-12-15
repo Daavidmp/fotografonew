@@ -18,7 +18,8 @@ function mountPage() {
   return mount(RegisterPage, { global: { plugins: [pinia] } });
 }
 
-const byId = (wrapper: ReturnType<typeof mountPage>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: ReturnType<typeof mountPage>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("RegisterPage", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -26,7 +27,11 @@ describe("RegisterPage", () => {
   it("should offer the three experience levels", () => {
     const options = mountPage().findAll('[data-testid="auth--page--register-level-select"] option');
 
-    expect(options.map((option) => option.text())).toEqual(["Estoy empezando", "Practico a menudo", "Quiero perfeccionar"]);
+    expect(options.map((option) => option.text())).toEqual([
+      "Estoy empezando",
+      "Practico a menudo",
+      "Quiero perfeccionar",
+    ]);
   });
 
   it("should refuse a short password before calling the backend", async () => {
@@ -37,14 +42,36 @@ describe("RegisterPage", () => {
     await byId(wrapper, "auth--page--register-password-input").setValue("corta");
     await wrapper.find("form").trigger("submit");
 
-    expect(byId(wrapper, "auth--page--register-password-error-txt").text()).toBe("La contraseña debe tener al menos 8 caracteres.");
+    expect(byId(wrapper, "auth--page--register-password-error-txt").text()).toBe(
+      "La contraseña debe tener al menos 8 caracteres.",
+    );
     expect(authService.register).not.toHaveBeenCalled();
   });
 
   it("should register with the chosen experience level and sign in", async () => {
-    vi.mocked(authService.register).mockResolvedValue({ id: "u", email: "", displayName: "", experienceLevel: null, roles: [], createdAt: "" });
-    vi.mocked(authService.login).mockResolvedValue({ accessToken: "a", tokenType: "Bearer", expiresAt: "", refreshToken: "r", refreshTokenExpiresAt: "" });
-    vi.mocked(authService.fetchMe).mockResolvedValue({ id: "u", email: "", displayName: "Ana", experienceLevel: null, roles: ["STUDENT"], createdAt: "" });
+    vi.mocked(authService.register).mockResolvedValue({
+      id: "u",
+      email: "",
+      displayName: "",
+      experienceLevel: null,
+      roles: [],
+      createdAt: "",
+    });
+    vi.mocked(authService.login).mockResolvedValue({
+      accessToken: "a",
+      tokenType: "Bearer",
+      expiresAt: "",
+      refreshToken: "r",
+      refreshTokenExpiresAt: "",
+    });
+    vi.mocked(authService.fetchMe).mockResolvedValue({
+      id: "u",
+      email: "",
+      displayName: "Ana",
+      experienceLevel: null,
+      roles: ["STUDENT"],
+      createdAt: "",
+    });
     const wrapper = mountPage();
 
     await byId(wrapper, "auth--page--register-name-input").setValue("  Ana ");
@@ -73,6 +100,8 @@ describe("RegisterPage", () => {
     await wrapper.find("form").trigger("submit");
     await flushPromises();
 
-    expect(byId(wrapper, "auth--page--register-error-txt").text()).toBe("Ya existe una cuenta con ese correo.");
+    expect(byId(wrapper, "auth--page--register-error-txt").text()).toBe(
+      "Ya existe una cuenta con ese correo.",
+    );
   });
 });

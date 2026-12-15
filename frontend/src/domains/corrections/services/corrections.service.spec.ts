@@ -28,8 +28,12 @@ describe("corrections.service", () => {
     await fetchMine(2, 10);
     await fetchQueue(0, 5);
 
-    expect(apiService.get).toHaveBeenNthCalledWith(1, CORRECTIONS_URLS.mine, { params: { page: 2, size: 10 } });
-    expect(apiService.get).toHaveBeenNthCalledWith(2, CORRECTIONS_URLS.queue, { params: { page: 0, size: 5 } });
+    expect(apiService.get).toHaveBeenNthCalledWith(1, CORRECTIONS_URLS.mine, {
+      params: { page: 2, size: 10 },
+    });
+    expect(apiService.get).toHaveBeenNthCalledWith(2, CORRECTIONS_URLS.queue, {
+      params: { page: 0, size: 5 },
+    });
   });
 
   it("should let only a 402 skip the toast when requesting, so the quota is explained inline", async () => {
@@ -53,7 +57,9 @@ describe("corrections.service", () => {
     await completeCorrection("c1", { suggestions: [{ title: "A" }] });
     await cancelCorrection("c1");
 
-    expect(apiService.post).toHaveBeenNthCalledWith(1, "/api/corrections/c1/complete", { suggestions: [{ title: "A" }] });
+    expect(apiService.post).toHaveBeenNthCalledWith(1, "/api/corrections/c1/complete", {
+      suggestions: [{ title: "A" }],
+    });
     expect(apiService.post).toHaveBeenNthCalledWith(2, "/api/corrections/c1/cancel");
   });
 });

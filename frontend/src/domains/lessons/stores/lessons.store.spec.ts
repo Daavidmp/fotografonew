@@ -19,7 +19,9 @@ describe("lessons store", () => {
 
   it("should replace the catalogue on page 0 and append on the next, dropping empty filters", async () => {
     const full = Array.from({ length: LESSONS_PAGE_SIZE }, (_, i) => lesson(`a${i}`));
-    vi.mocked(service.fetchCatalog).mockResolvedValueOnce(full).mockResolvedValueOnce([lesson("b")]);
+    vi.mocked(service.fetchCatalog)
+      .mockResolvedValueOnce(full)
+      .mockResolvedValueOnce([lesson("b")]);
     const store = useLessonsStore();
 
     await store.loadCatalog(filters, 0);
@@ -28,7 +30,13 @@ describe("lessons store", () => {
 
     expect(store.catalog).toHaveLength(LESSONS_PAGE_SIZE + 1);
     expect(store.catalogHasMore).toBe(false);
-    expect(service.fetchCatalog).toHaveBeenCalledWith({ topic: undefined, level: undefined, q: undefined, page: 0, size: LESSONS_PAGE_SIZE });
+    expect(service.fetchCatalog).toHaveBeenCalledWith({
+      topic: undefined,
+      level: undefined,
+      q: undefined,
+      page: 0,
+      size: LESSONS_PAGE_SIZE,
+    });
   });
 
   it("should ignore a slow response that a newer one has overtaken", async () => {
@@ -61,7 +69,10 @@ describe("lessons store", () => {
   });
 
   it("should store the returned progress on the open lesson when completing it", async () => {
-    vi.mocked(service.fetchLesson).mockResolvedValue({ id: "l1", progress: null } as LessonDetailDto);
+    vi.mocked(service.fetchLesson).mockResolvedValue({
+      id: "l1",
+      progress: null,
+    } as LessonDetailDto);
     vi.mocked(service.postComplete).mockResolvedValue({ positionSeconds: 9, completed: true });
     const store = useLessonsStore();
     await store.loadLesson("l1");

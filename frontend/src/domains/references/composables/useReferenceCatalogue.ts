@@ -3,7 +3,11 @@ import { useI18n } from "vue-i18n";
 import { storeToRefs } from "pinia";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
 import { useReferencesStore } from "../stores/references.store";
-import { toDifficultyOptions, toKindOptions, toReferenceCard } from "../transformers/references.transformer";
+import {
+  toDifficultyOptions,
+  toKindOptions,
+  toReferenceCard,
+} from "../transformers/references.transformer";
 
 /** The catalogue screen's state: tab, kind and difficulty filters, paging and the cards derived from the store. */
 export function useReferenceCatalogue() {
@@ -16,7 +20,9 @@ export function useReferenceCatalogue() {
   const page = ref(0);
 
   async function loadPage(target: number): Promise<void> {
-    await (tab.value === "favorites" ? store.loadFavorites(target) : store.loadCatalog({ ...filters }, target));
+    await (tab.value === "favorites"
+      ? store.loadFavorites(target)
+      : store.loadCatalog({ ...filters }, target));
     page.value = target;
   }
 
@@ -26,8 +32,13 @@ export function useReferenceCatalogue() {
   const i18n = { t, te, d };
   const items = computed(() => (tab.value === "favorites" ? favorites.value : catalog.value));
   const cards = computed(() => items.value.map((item) => toReferenceCard(item, i18n)));
-  const hasMore = computed(() => (tab.value === "favorites" ? favoritesHasMore.value : catalogHasMore.value));
-  const kindOptions = computed(() => [{ id: "", label: t("references.filters.allKinds") }, ...toKindOptions(i18n)]);
+  const hasMore = computed(() =>
+    tab.value === "favorites" ? favoritesHasMore.value : catalogHasMore.value,
+  );
+  const kindOptions = computed(() => [
+    { id: "", label: t("references.filters.allKinds") },
+    ...toKindOptions(i18n),
+  ]);
   const difficultyOptions = computed(() => [
     { id: "", label: t("references.filters.allDifficulties") },
     ...toDifficultyOptions(i18n),

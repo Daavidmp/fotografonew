@@ -15,7 +15,11 @@ export const useTeachersStore = defineStore("teachers", () => {
   // ── Actions ──
   /** Page 0 replaces the list, later pages append. Resolves to whether a further page may exist. */
   async function loadTeachers(topic: string, page: number): Promise<boolean> {
-    const found = await fetchTeachers({ topic: topic || undefined, page, size: TEACHERS_PAGE_SIZE });
+    const found = await fetchTeachers({
+      topic: topic || undefined,
+      page,
+      size: TEACHERS_PAGE_SIZE,
+    });
     teachers.value = page === 0 ? found : [...teachers.value, ...found];
     return found.length === TEACHERS_PAGE_SIZE;
   }

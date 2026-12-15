@@ -32,7 +32,9 @@ describe("TeachersPage", () => {
     await flushPromises();
 
     expect(wrapper.find('[data-testid="teachers--list--name-t1-txt"]').text()).toBe("Luis");
-    expect(wrapper.find('[data-testid="teachers--list--price-t1-txt"]').text()).toBe("Precio por definir");
+    expect(wrapper.find('[data-testid="teachers--list--price-t1-txt"]').text()).toBe(
+      "Precio por definir",
+    );
   });
 
   it("should reload with the chosen topic", async () => {
@@ -43,6 +45,8 @@ describe("TeachersPage", () => {
     await wrapper.find('[data-testid="teachers--page--topic-select"]').setValue("LIGHT");
     await flushPromises();
 
-    expect(service.fetchTeachers).toHaveBeenLastCalledWith(expect.objectContaining({ topic: "LIGHT", page: 0 }));
+    expect(service.fetchTeachers).toHaveBeenLastCalledWith(
+      expect.objectContaining({ topic: "LIGHT", page: 0 }),
+    );
   });
 });

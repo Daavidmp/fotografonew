@@ -10,7 +10,8 @@ vi.mock("~/shared/infrastructure/tokenStorage", () => ({
   clearRefreshToken: vi.fn(),
 }));
 
-const toOptions = (rows: string[]): OptionsCollection => rows.map((row) => ({ id: row, label: row.toUpperCase() }));
+const toOptions = (rows: string[]): OptionsCollection =>
+  rows.map((row) => ({ id: row, label: row.toUpperCase() }));
 
 describe("useCachedCatalogue", () => {
   it("should be an empty array before the first read, never undefined", () => {
@@ -47,7 +48,14 @@ describe("useCachedCatalogue", () => {
   it("should drop the cache when the session ends, because the next person may not see the same rows", async () => {
     const { result } = mountComposable(() => useCachedCatalogue(async () => ["a"], toOptions));
     const authentication = useAuthenticationStore();
-    authentication.userInfo = { id: "u", email: "", displayName: "", experienceLevel: null, roles: [], createdAt: "" };
+    authentication.userInfo = {
+      id: "u",
+      email: "",
+      displayName: "",
+      experienceLevel: null,
+      roles: [],
+      createdAt: "",
+    };
     await result.ensure();
     expect(result.get.value).toHaveLength(1);
 

@@ -11,8 +11,14 @@ const { entries } = useNavEntries();
     class="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-8 border-r border-border-subtle bg-surface-card px-4 py-6 lg:flex"
     data-testid="layout--nav--sidebar-misc"
   >
-    <RouterLink to="/" class="flex items-center gap-2 px-2 text-lg font-bold tracking-tight" data-testid="layout--nav--brand-btn">
-      <span class="flex size-8 items-center justify-center rounded-control bg-accent text-on-accent"><UiIcon name="camera" :size="18" /></span>
+    <RouterLink
+      to="/"
+      class="flex items-center gap-2 px-2 text-lg font-bold tracking-tight"
+      data-testid="layout--nav--brand-btn"
+    >
+      <span class="flex size-8 items-center justify-center rounded-control bg-accent text-on-accent"
+        ><UiIcon name="camera" :size="18"
+      /></span>
       Photography Now
     </RouterLink>
     <nav :aria-label="$t('nav.mainNavigation')" class="flex flex-col gap-1">

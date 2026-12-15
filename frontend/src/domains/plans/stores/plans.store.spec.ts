@@ -15,7 +15,9 @@ describe("plans store", () => {
 
   it("should keep the catalogue and my plan", async () => {
     vi.mocked(service.fetchPlans).mockResolvedValue([{ code: "FREE" } as service.PlanDto]);
-    vi.mocked(service.fetchMySubscription).mockResolvedValue({ planCode: "FREE" } as service.SubscriptionDto);
+    vi.mocked(service.fetchMySubscription).mockResolvedValue({
+      planCode: "FREE",
+    } as service.SubscriptionDto);
     const store = usePlansStore();
 
     await store.loadPlans();
@@ -26,12 +28,21 @@ describe("plans store", () => {
   });
 
   it("should replace my plan with what starting and cancelling answer", async () => {
-    vi.mocked(service.startSubscription).mockResolvedValue({ planCode: "PREMIUM", cancelAtPeriodEnd: false } as service.SubscriptionDto);
-    vi.mocked(service.cancelSubscription).mockResolvedValue({ planCode: "PREMIUM", cancelAtPeriodEnd: true } as service.SubscriptionDto);
+    vi.mocked(service.startSubscription).mockResolvedValue({
+      planCode: "PREMIUM",
+      cancelAtPeriodEnd: false,
+    } as service.SubscriptionDto);
+    vi.mocked(service.cancelSubscription).mockResolvedValue({
+      planCode: "PREMIUM",
+      cancelAtPeriodEnd: true,
+    } as service.SubscriptionDto);
     const store = usePlansStore();
 
     await store.start("PREMIUM", "YEAR");
-    expect(service.startSubscription).toHaveBeenCalledWith({ planCode: "PREMIUM", interval: "YEAR" });
+    expect(service.startSubscription).toHaveBeenCalledWith({
+      planCode: "PREMIUM",
+      interval: "YEAR",
+    });
     expect(store.mine?.cancelAtPeriodEnd).toBe(false);
 
     await store.cancel();

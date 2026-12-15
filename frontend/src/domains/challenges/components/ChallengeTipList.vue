@@ -13,8 +13,15 @@ defineProps<{ tips: TipView[] }>();
       :data-testid="`challenges--tips--item-${index}-misc`"
       class="rounded-card border border-border-subtle bg-surface-card p-4"
     >
-      <p :data-testid="`challenges--tips--item-${index}-title-txt`" class="text-sm font-semibold">{{ index + 1 }}. {{ tip.title }}</p>
-      <p :data-testid="`challenges--tips--item-${index}-body-txt`" class="mt-1 text-sm text-text-secondary">{{ tip.body }}</p>
+      <p :data-testid="`challenges--tips--item-${index}-title-txt`" class="text-sm font-semibold">
+        {{ index + 1 }}. {{ tip.title }}
+      </p>
+      <p
+        :data-testid="`challenges--tips--item-${index}-body-txt`"
+        class="mt-1 text-sm text-text-secondary"
+      >
+        {{ tip.body }}
+      </p>
     </li>
   </ol>
 </template>

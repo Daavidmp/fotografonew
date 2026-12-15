@@ -38,9 +38,13 @@ describe("ChallengeDailyCard", () => {
 
     const wrapper = await mountCard();
 
-    expect(wrapper.find('[data-testid="challenges--daily--challenge-title-txt"]').text()).toBe("Hora azul");
+    expect(wrapper.find('[data-testid="challenges--daily--challenge-title-txt"]').text()).toBe(
+      "Hora azul",
+    );
     expect(wrapper.find('[data-testid="challenges--daily--xp-txt"]').text()).toBe("+80 XP");
-    expect(wrapper.find('[data-testid="challenges--daily--card-misc"]').attributes("href")).toBe("/challenges/c1");
+    expect(wrapper.find('[data-testid="challenges--daily--card-misc"]').attributes("href")).toBe(
+      "/challenges/c1",
+    );
   });
 
   it("should show the empty message instead of an error when there is no challenge today", async () => {
@@ -49,6 +53,8 @@ describe("ChallengeDailyCard", () => {
     const wrapper = await mountCard();
 
     expect(wrapper.find('[data-testid="challenges--daily--empty-txt"]').exists()).toBe(true);
-    expect(wrapper.find('[data-testid="challenges--daily--state-error-misc"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testid="challenges--daily--state-error-misc"]').exists()).toBe(
+      false,
+    );
   });
 });

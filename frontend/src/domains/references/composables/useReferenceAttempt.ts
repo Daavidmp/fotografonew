@@ -10,12 +10,16 @@ export function useReferenceAttempt() {
   const store = useReferencesStore();
   const earnedXp = ref<number | null>(null);
 
-  const { execute, isLoading, error } = useAsyncState(async (referenceId: string, photoId: string) => {
-    earnedXp.value = null;
-    earnedXp.value = (await store.attempt(referenceId, photoId)).xpAwarded;
-  });
+  const { execute, isLoading, error } = useAsyncState(
+    async (referenceId: string, photoId: string) => {
+      earnedXp.value = null;
+      earnedXp.value = (await store.attempt(referenceId, photoId)).xpAwarded;
+    },
+  );
 
-  const errorMessage = computed(() => (error.value ? attemptErrorMessage(error.value, { t, te }) : null));
+  const errorMessage = computed(() =>
+    error.value ? attemptErrorMessage(error.value, { t, te }) : null,
+  );
 
   return { attempt: execute, isLoading, earnedXp, errorMessage };
 }

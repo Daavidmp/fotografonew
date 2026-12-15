@@ -35,14 +35,20 @@ async function mountPage() {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("LessonsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(service.fetchTopics).mockResolvedValue([{ code: "LIGHT", name: "Luz", sortOrder: 1 }]);
+    vi.mocked(service.fetchTopics).mockResolvedValue([
+      { code: "LIGHT", name: "Luz", sortOrder: 1 },
+    ]);
     vi.mocked(service.fetchContinue).mockResolvedValue([]);
-    vi.mocked(service.fetchCatalog).mockResolvedValue([lesson("a"), lesson("b", { locked: true, premiumOnly: true })]);
+    vi.mocked(service.fetchCatalog).mockResolvedValue([
+      lesson("a"),
+      lesson("b", { locked: true, premiumOnly: true }),
+    ]);
     vi.mocked(service.fetchFavorites).mockResolvedValue([lesson("f")]);
   });
 
@@ -60,7 +66,9 @@ describe("LessonsPage", () => {
     await byId(wrapper, "lessons--filters--topic-select").setValue("LIGHT");
     await flushPromises();
 
-    expect(service.fetchCatalog).toHaveBeenLastCalledWith(expect.objectContaining({ topic: "LIGHT", page: 0 }));
+    expect(service.fetchCatalog).toHaveBeenLastCalledWith(
+      expect.objectContaining({ topic: "LIGHT", page: 0 }),
+    );
   });
 
   it("should show the favourites when that tab is chosen", async () => {

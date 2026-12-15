@@ -13,7 +13,10 @@ export interface NotificationView {
 const MAX_SHOWN_COUNT = 9;
 
 /** The route an opened notification goes to; a missing id in `data` means no navigation rather than a broken link. */
-export function notificationTarget(type: string, data: Record<string, string> | null): string | null {
+export function notificationTarget(
+  type: string,
+  data: Record<string, string> | null,
+): string | null {
   if (type === "CORRECTION_ACCEPTED" || type === "CORRECTION_READY") {
     return data?.correctionId ? `/corrections/${data.correctionId}` : null;
   }

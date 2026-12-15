@@ -20,9 +20,13 @@ export function toUploadedPhoto(dto: PhotoDto): UploadedPhoto {
 }
 
 /** The reason a file cannot be uploaded, checked before spending the upload; `null` when it is fine. */
-export function photoFileProblem(file: { type: string; size: number }, i18n: I18nLike): string | null {
+export function photoFileProblem(
+  file: { type: string; size: number },
+  i18n: I18nLike,
+): string | null {
   if (!ACCEPTED_TYPES.includes(file.type)) return i18n.t("photos.errors.unsupported");
-  if (file.size > MAX_PHOTO_BYTES) return i18n.t("photos.errors.tooLarge", { max: MAX_PHOTO_BYTES / (1024 * 1024) });
+  if (file.size > MAX_PHOTO_BYTES)
+    return i18n.t("photos.errors.tooLarge", { max: MAX_PHOTO_BYTES / (1024 * 1024) });
   return null;
 }
 
@@ -30,6 +34,7 @@ export function photoFileProblem(file: { type: string; size: number }, i18n: I18
 export function uploadErrorMessage(error: unknown, i18n: I18nLike): string {
   const status = errorStatus(error);
   if (status === HTTP_UNSUPPORTED) return i18n.t("photos.errors.unsupported");
-  if (status === HTTP_TOO_LARGE) return i18n.t("photos.errors.tooLarge", { max: MAX_PHOTO_BYTES / (1024 * 1024) });
+  if (status === HTTP_TOO_LARGE)
+    return i18n.t("photos.errors.tooLarge", { max: MAX_PHOTO_BYTES / (1024 * 1024) });
   return i18n.t("generic.errors.unknown");
 }

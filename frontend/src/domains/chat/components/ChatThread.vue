@@ -36,8 +36,14 @@ watch(
 
 <template>
   <div class="flex h-[70dvh] min-h-0 flex-col gap-3" data-testid="chat--thread-misc">
-    <h2 data-testid="chat--thread--name-txt" class="truncate text-base font-semibold">{{ personName }}</h2>
-    <div ref="scroller" class="min-h-0 flex-1 overflow-y-auto rounded-card bg-surface-card p-3" data-testid="chat--thread-messages-misc">
+    <h2 data-testid="chat--thread--name-txt" class="truncate text-base font-semibold">
+      {{ personName }}
+    </h2>
+    <div
+      ref="scroller"
+      class="min-h-0 flex-1 overflow-y-auto rounded-card bg-surface-card p-3"
+      data-testid="chat--thread-messages-misc"
+    >
       <FeatureAsyncState
         :is-loading="isLoading && messages.length === 0"
         :has-error="error !== null"
@@ -47,7 +53,14 @@ watch(
         @retry="load"
       >
         <div class="mb-3 flex justify-center">
-          <UiButton v-if="hasOlder" variant="ghost" size="sm" :loading="isLoadingOlder" testid-prefix="chat--thread--older" @click="showOlder">
+          <UiButton
+            v-if="hasOlder"
+            variant="ghost"
+            size="sm"
+            :loading="isLoadingOlder"
+            testid-prefix="chat--thread--older"
+            @click="showOlder"
+          >
             {{ $t("chat.loadOlder") }}
           </UiButton>
         </div>

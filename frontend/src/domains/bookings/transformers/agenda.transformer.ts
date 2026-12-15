@@ -1,5 +1,10 @@
 import { errorDetail, errorStatus } from "~/shared/transformers/apiError.transformer";
-import type { MySlotDto, SlotIntervalDto, StaffProfileDto, StaffProfileRequest } from "../services/bookings.service";
+import type {
+  MySlotDto,
+  SlotIntervalDto,
+  StaffProfileDto,
+  StaffProfileRequest,
+} from "../services/bookings.service";
 import type { BookingsI18n } from "./bookings.transformer";
 
 const HTTP_BAD_REQUEST = 400;
@@ -45,7 +50,9 @@ export function toProfileForm(dto: StaffProfileDto): ProfileFormValues {
 /** Euros typed by a person (comma or dot) to cents; `null` when empty or not a number. */
 export function eurosToCents(text: string): number | null {
   const value = Number(text.trim().replace(",", "."));
-  return text.trim() === "" || !Number.isFinite(value) || value < 0 ? null : Math.round(value * 100);
+  return text.trim() === "" || !Number.isFinite(value) || value < 0
+    ? null
+    : Math.round(value * 100);
 }
 
 export function toProfileRequest(values: ProfileFormValues): StaffProfileRequest {
@@ -61,7 +68,10 @@ export function toProfileRequest(values: ProfileFormValues): StaffProfileRequest
 }
 
 /** The profile fields a person can get wrong before sending; keyed by field. */
-export function validateProfile(values: ProfileFormValues, i18n: I18nLike): Partial<Record<"headline" | "priceEuros" | "sessionMinutes", string>> {
+export function validateProfile(
+  values: ProfileFormValues,
+  i18n: I18nLike,
+): Partial<Record<"headline" | "priceEuros" | "sessionMinutes", string>> {
   const errors: Partial<Record<"headline" | "priceEuros" | "sessionMinutes", string>> = {};
   if (!values.headline.trim()) errors.headline = i18n.t("bookings.agenda.profile.errors.headline");
   if (values.priceEuros.trim() !== "" && eurosToCents(values.priceEuros) === null) {
@@ -88,7 +98,8 @@ export interface SlotDraft {
 export function validateDrafts(drafts: SlotDraft[], i18n: I18nLike): string | null {
   for (const draft of drafts) {
     if (!draft.start || !draft.end) return i18n.t("bookings.agenda.slots.errors.incomplete");
-    if (new Date(draft.end) <= new Date(draft.start)) return i18n.t("bookings.agenda.slots.errors.order");
+    if (new Date(draft.end) <= new Date(draft.start))
+      return i18n.t("bookings.agenda.slots.errors.order");
   }
   return null;
 }

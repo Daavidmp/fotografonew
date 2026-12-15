@@ -13,7 +13,11 @@ onMounted(load);
 </script>
 
 <template>
-  <LayoutPage :title="$t('corrections.title')" :subtitle="$t('corrections.subtitle')" testid-prefix="corrections--page">
+  <LayoutPage
+    :title="$t('corrections.title')"
+    :subtitle="$t('corrections.subtitle')"
+    testid-prefix="corrections--page"
+  >
     <template #actions>
       <UiButton to="/corrections/new" testid-prefix="corrections--page--new">
         <UiIcon name="plus" :size="18" />
@@ -39,7 +43,12 @@ onMounted(load);
         />
       </div>
       <div v-if="hasMore" class="flex justify-center">
-        <UiButton variant="secondary" :loading="isLoadingMore" testid-prefix="corrections--page--more" @click="loadMore">
+        <UiButton
+          variant="secondary"
+          :loading="isLoadingMore"
+          testid-prefix="corrections--page--more"
+          @click="loadMore"
+        >
           {{ $t("generic.actions.loadMore") }}
         </UiButton>
       </div>

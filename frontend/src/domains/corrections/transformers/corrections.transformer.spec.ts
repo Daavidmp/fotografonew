@@ -45,7 +45,17 @@ const noCrop: DraftCrop = { enabled: false, x: "", y: "", width: "", height: "" 
 describe("corrections.transformer", () => {
   it("should turn a summary into a translated status, tone, topics and short date", () => {
     const view = toCorrectionSummaryView(
-      { id: "c1", photoId: "p1", status: "REQUESTED", topics: ["ISO"], marks: 2, suggestions: 0, requestedAt: "2026-12-01", acceptedAt: null, completedAt: null },
+      {
+        id: "c1",
+        photoId: "p1",
+        status: "REQUESTED",
+        topics: ["ISO"],
+        marks: 2,
+        suggestions: 0,
+        requestedAt: "2026-12-01",
+        acceptedAt: null,
+        completedAt: null,
+      },
       i18n,
     );
 
@@ -74,18 +84,36 @@ describe("corrections.transformer", () => {
   });
 
   it("should let the student cancel only a pending request", () => {
-    expect(correctionAbilities({ ...dto, status: "REQUESTED", correctorId: null }, "s1").canCancel).toBe(true);
+    expect(
+      correctionAbilities({ ...dto, status: "REQUESTED", correctorId: null }, "s1").canCancel,
+    ).toBe(true);
     expect(correctionAbilities({ ...dto, status: "IN_PROGRESS" }, "s1").canCancel).toBe(false);
-    expect(correctionAbilities({ ...dto, status: "REQUESTED", correctorId: null }, "other").canCancel).toBe(false);
+    expect(
+      correctionAbilities({ ...dto, status: "REQUESTED", correctorId: null }, "other").canCancel,
+    ).toBe(false);
   });
 
   it("should offer the chat to both parties once taken and the delivery only to the assigned corrector", () => {
     const working = { ...dto, status: "IN_PROGRESS" as const };
 
-    expect(correctionAbilities(working, "s1")).toEqual({ canCancel: false, canChat: true, canDeliver: false });
-    expect(correctionAbilities(working, "k1")).toEqual({ canCancel: false, canChat: true, canDeliver: true });
-    expect(correctionAbilities(working, "x")).toEqual({ canCancel: false, canChat: false, canDeliver: false });
-    expect(correctionAbilities({ ...dto, status: "REQUESTED", correctorId: null }, "s1").canChat).toBe(false);
+    expect(correctionAbilities(working, "s1")).toEqual({
+      canCancel: false,
+      canChat: true,
+      canDeliver: false,
+    });
+    expect(correctionAbilities(working, "k1")).toEqual({
+      canCancel: false,
+      canChat: true,
+      canDeliver: true,
+    });
+    expect(correctionAbilities(working, "x")).toEqual({
+      canCancel: false,
+      canChat: false,
+      canDeliver: false,
+    });
+    expect(
+      correctionAbilities({ ...dto, status: "REQUESTED", correctorId: null }, "s1").canChat,
+    ).toBe(false);
   });
 
   it("should clamp and round a tapped point to one decimal inside 0 to 100", () => {
@@ -103,7 +131,9 @@ describe("corrections.transformer", () => {
   });
 
   it("should explain only the quota refusal inline", () => {
-    expect(requestErrorMessage({ response: { status: 402 } }, i18n)).toBe("corrections.new.quotaExceeded");
+    expect(requestErrorMessage({ response: { status: 402 } }, i18n)).toBe(
+      "corrections.new.quotaExceeded",
+    );
     expect(requestErrorMessage({ response: { status: 500 } }, i18n)).toBeNull();
   });
 
@@ -132,7 +162,10 @@ describe("corrections.transformer", () => {
 
     expect(validateDelivery(suggestions, crop, i18n)).toEqual({});
     expect(toCompletePayload(suggestions, crop)).toEqual({
-      suggestions: [{ title: "Mueve", x: 38, y: 46.5 }, { title: "Baja", detail: "ya" }],
+      suggestions: [
+        { title: "Mueve", x: 38, y: 46.5 },
+        { title: "Baja", detail: "ya" },
+      ],
       crop: { x: 44, y: 12, width: 50, height: 64 },
     });
     expect(toCompletePayload(suggestions, noCrop).crop).toBeUndefined();

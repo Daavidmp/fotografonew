@@ -51,13 +51,20 @@ export function useCorrectionRequest() {
 
   const { error, isLoading, execute } = useAsyncState(async () => {
     const created = await requestCorrection(
-      toRequestPayload({ photoId: photo.value!.id, topics: values.topics, marks: values.marks, note: values.note }),
+      toRequestPayload({
+        photoId: photo.value!.id,
+        topics: values.topics,
+        marks: values.marks,
+        note: values.note,
+      }),
     );
     await push(`/corrections/${created.id}`);
   });
 
   /** Set only for a refusal the form explains itself (the monthly quota); other failures reach the toast. */
-  const quotaMessage = computed(() => (error.value ? requestErrorMessage(error.value, i18n) : null));
+  const quotaMessage = computed(() =>
+    error.value ? requestErrorMessage(error.value, i18n) : null,
+  );
 
   async function submit(): Promise<void> {
     photoMissing.value = photo.value === null;
@@ -65,5 +72,17 @@ export function useCorrectionRequest() {
     await execute();
   }
 
-  return { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, toggleTopic, addMark, removeMark, submit };
+  return {
+    photo,
+    values,
+    topics,
+    photoMissing,
+    quotaMessage,
+    isLoading,
+    setPhoto,
+    toggleTopic,
+    addMark,
+    removeMark,
+    submit,
+  };
 }

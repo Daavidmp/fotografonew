@@ -71,11 +71,13 @@ export interface PageParams {
 }
 
 export async function fetchCatalog(params: CatalogParams): Promise<LessonItemDto[]> {
-  return (await apiService.get<LessonItemDto[]>(LESSONS_URLS.catalog, { params: { ...params } })).data;
+  return (await apiService.get<LessonItemDto[]>(LESSONS_URLS.catalog, { params: { ...params } }))
+    .data;
 }
 
 export async function fetchFavorites(params: PageParams): Promise<LessonItemDto[]> {
-  return (await apiService.get<LessonItemDto[]>(LESSONS_URLS.favorites, { params: { ...params } })).data;
+  return (await apiService.get<LessonItemDto[]>(LESSONS_URLS.favorites, { params: { ...params } }))
+    .data;
 }
 
 export async function fetchContinue(): Promise<LessonItemDto[]> {
@@ -92,7 +94,13 @@ export async function fetchLesson(id: string): Promise<LessonDetailDto> {
 
 /** Saved every few seconds while the video plays: a failure must not toast on every tick. */
 export async function putProgress(id: string, positionSeconds: number): Promise<ProgressDto> {
-  return (await apiService.put<ProgressDto>(LESSONS_URLS.progress(id), { positionSeconds }, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.put<ProgressDto>(
+      LESSONS_URLS.progress(id),
+      { positionSeconds },
+      { skipFeedbackInterceptor: true },
+    )
+  ).data;
 }
 
 export async function postComplete(id: string): Promise<ProgressDto> {

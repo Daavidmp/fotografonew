@@ -22,13 +22,25 @@ defineProps<{ message: MessageView }>();
         :data-testid="`chat--bubble--${message.id}-photo-misc`"
         class="max-h-72 rounded-control object-contain"
       />
-      <p v-else-if="message.photoRemoved" :data-testid="`chat--bubble--${message.id}-removed-txt`" class="italic opacity-80">
+      <p
+        v-else-if="message.photoRemoved"
+        :data-testid="`chat--bubble--${message.id}-removed-txt`"
+        class="italic opacity-80"
+      >
         {{ $t("chat.photoRemoved") }}
       </p>
-      <p v-if="message.text" :data-testid="`chat--bubble--${message.id}-text-txt`" class="whitespace-pre-wrap break-words">
+      <p
+        v-if="message.text"
+        :data-testid="`chat--bubble--${message.id}-text-txt`"
+        class="whitespace-pre-wrap break-words"
+      >
         {{ message.text }}
       </p>
-      <span :data-testid="`chat--bubble--${message.id}-time-txt`" class="self-end text-xs opacity-70">{{ message.time }}</span>
+      <span
+        :data-testid="`chat--bubble--${message.id}-time-txt`"
+        class="self-end text-xs opacity-70"
+        >{{ message.time }}</span
+      >
     </div>
   </li>
 </template>

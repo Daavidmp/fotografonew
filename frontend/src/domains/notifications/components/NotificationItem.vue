@@ -20,11 +20,23 @@ defineEmits<{ open: [] }>();
     />
     <span v-else class="mt-1.5 size-2 shrink-0" />
     <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span :data-testid="`notifications--item-${notification.id}-title-txt`" class="text-sm" :class="notification.read ? 'text-text-secondary' : 'font-semibold'">
+      <span
+        :data-testid="`notifications--item-${notification.id}-title-txt`"
+        class="text-sm"
+        :class="notification.read ? 'text-text-secondary' : 'font-semibold'"
+      >
         {{ notification.title }}
       </span>
-      <span :data-testid="`notifications--item-${notification.id}-body-txt`" class="text-sm text-text-secondary">{{ notification.body }}</span>
-      <span :data-testid="`notifications--item-${notification.id}-date-txt`" class="text-xs text-text-muted">{{ notification.dateLabel }}</span>
+      <span
+        :data-testid="`notifications--item-${notification.id}-body-txt`"
+        class="text-sm text-text-secondary"
+        >{{ notification.body }}</span
+      >
+      <span
+        :data-testid="`notifications--item-${notification.id}-date-txt`"
+        class="text-xs text-text-muted"
+        >{{ notification.dateLabel }}</span
+      >
     </span>
   </button>
 </template>

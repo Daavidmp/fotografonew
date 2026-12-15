@@ -19,20 +19,30 @@ export function useConversationThread(conversationId: Ref<string>) {
 
   const { isLoading, error, execute: load } = useAsyncState((id: string) => store.loadMessages(id));
   const { execute: markRead } = useAsyncState((id: string) => store.markRead(id));
-  const { isLoading: isSending, execute: sendOnce } = useAsyncState(async (id: string, payload: SendMessagePayload) => {
-    await store.send(id, payload);
-    return true;
-  });
+  const { isLoading: isSending, execute: sendOnce } = useAsyncState(
+    async (id: string, payload: SendMessagePayload) => {
+      await store.send(id, payload);
+      return true;
+    },
+  );
 
   const raw = computed(() => store.messages[conversationId.value] ?? []);
   const messages = computed(() =>
     raw.value.map((dto) =>
-      toMessageView(dto, { meId: authentication.userInfo?.id ?? null, nameOf: (id) => directory.nameOf(id), i18n: { t, te, d } }),
+      toMessageView(dto, {
+        meId: authentication.userInfo?.id ?? null,
+        nameOf: (id) => directory.nameOf(id),
+        i18n: { t, te, d },
+      }),
     ),
   );
-  const conversation = computed(() => store.conversations.find((candidate) => candidate.id === conversationId.value));
+  const conversation = computed(() =>
+    store.conversations.find((candidate) => candidate.id === conversationId.value),
+  );
   const personName = computed(() => {
-    const otherId = conversation.value?.participants.find((id) => id !== authentication.userInfo?.id);
+    const otherId = conversation.value?.participants.find(
+      (id) => id !== authentication.userInfo?.id,
+    );
     return (otherId && directory.nameOf(otherId)) || t("chat.unknownPerson");
   });
 
@@ -64,5 +74,13 @@ export function useConversationThread(conversationId: Ref<string>) {
     return (await sendOnce(conversationId.value, payload)) === true;
   }
 
-  return { messages, personName, isLoading, error, isSending, load: () => load(conversationId.value), send };
+  return {
+    messages,
+    personName,
+    isLoading,
+    error,
+    isSending,
+    load: () => load(conversationId.value),
+    send,
+  };
 }

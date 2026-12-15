@@ -44,7 +44,10 @@ export function toKindOptions(i18n: I18nLike): OptionsCollection {
 }
 
 export function toDifficultyOptions(i18n: I18nLike): OptionsCollection {
-  return DIFFICULTIES.map((difficulty) => ({ id: difficulty, label: i18n.t(`references.difficulties.${difficulty}`) }));
+  return DIFFICULTIES.map((difficulty) => ({
+    id: difficulty,
+    label: i18n.t(`references.difficulties.${difficulty}`),
+  }));
 }
 
 export function toReferenceCard(dto: ReferenceSummaryDto, i18n: I18nLike): ReferenceCardView {

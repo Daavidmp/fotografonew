@@ -10,7 +10,12 @@ vi.mock("../services/bookings.service");
 vi.mock("~/shared/services/auth.service");
 vi.mock("~/shared/services/httpClient", () => ({ isRequestCancelled: () => false }));
 vi.mock("~/shared/infrastructure/navigation", () => ({ push: vi.fn(() => Promise.resolve()) }));
-vi.mock("~/domains/chat", () => ({ ChatOpenButton: { props: ["userId"], template: '<button data-testid="chat-stub" :data-user="userId" />' } }));
+vi.mock("~/domains/chat", () => ({
+  ChatOpenButton: {
+    props: ["userId"],
+    template: '<button data-testid="chat-stub" :data-user="userId" />',
+  },
+}));
 vi.mock("vue-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("vue-router")>()),
   useRoute: () => ({ params: { id: "t1" } }),
@@ -24,7 +29,15 @@ const teacher = (overrides: Partial<TeacherDetailDto> = {}): TeacherDetailDto =>
   sessionPriceCents: 3000,
   sessionMinutes: 30,
   topics: ["LIGHT"],
-  openSlots: [{ id: "s1", staffId: "t1", startsAt: "2026-12-20T12:00:00Z", endsAt: "2026-12-20T12:30:00Z", status: "OPEN" }],
+  openSlots: [
+    {
+      id: "s1",
+      staffId: "t1",
+      startsAt: "2026-12-20T12:00:00Z",
+      endsAt: "2026-12-20T12:30:00Z",
+      status: "OPEN",
+    },
+  ],
   ...overrides,
 });
 
@@ -87,17 +100,23 @@ describe("TeacherProfilePage", () => {
 
     await pickSlotAndConfirm(wrapper);
 
-    expect(wrapper.find('[data-testid="teacher--page--book-error-txt"]').text()).toContain("Ese hueco ya se lo han llevado");
+    expect(wrapper.find('[data-testid="teacher--page--book-error-txt"]').text()).toContain(
+      "Ese hueco ya se lo han llevado",
+    );
     expect(wrapper.find('[data-testid="teacher--slots--slot-s1-btn"]').exists()).toBe(false);
     expect(push).not.toHaveBeenCalled();
   });
 
   it("should keep the modal open with the backend's reason on a 422", async () => {
     const wrapper = await mountPage();
-    vi.mocked(service.createBooking).mockRejectedValue({ response: { status: 422, data: { detail: "No puedes reservar tu propio hueco" } } });
+    vi.mocked(service.createBooking).mockRejectedValue({
+      response: { status: 422, data: { detail: "No puedes reservar tu propio hueco" } },
+    });
 
     await pickSlotAndConfirm(wrapper);
 
-    expect(find("teacher--confirm--error-txt")?.textContent).toBe("No puedes reservar tu propio hueco");
+    expect(find("teacher--confirm--error-txt")?.textContent).toBe(
+      "No puedes reservar tu propio hueco",
+    );
   });
 });

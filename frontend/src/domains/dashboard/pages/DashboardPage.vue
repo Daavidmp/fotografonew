@@ -30,12 +30,16 @@ const actions = computed(() => quickActions(isStaff.value, { t, te }));
     </div>
 
     <section class="flex flex-col gap-3" data-testid="dashboard--page--continue-misc">
-      <h2 data-testid="dashboard--page--continue-title-txt" class="text-lg font-semibold">{{ $t("dashboard.continueLearning") }}</h2>
+      <h2 data-testid="dashboard--page--continue-title-txt" class="text-lg font-semibold">
+        {{ $t("dashboard.continueLearning") }}
+      </h2>
       <LessonContinueList />
     </section>
 
     <section class="flex flex-col gap-3" data-testid="dashboard--page--recent-misc">
-      <h2 data-testid="dashboard--page--recent-title-txt" class="text-lg font-semibold">{{ $t("dashboard.recentCorrections") }}</h2>
+      <h2 data-testid="dashboard--page--recent-title-txt" class="text-lg font-semibold">
+        {{ $t("dashboard.recentCorrections") }}
+      </h2>
       <CorrectionRecentList />
     </section>
   </LayoutPage>

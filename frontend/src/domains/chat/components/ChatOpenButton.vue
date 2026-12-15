@@ -4,12 +4,15 @@ import UiIcon from "~/shared/components/display/UiIcon.vue";
 import { useOpenChat } from "../composables/useOpenChat";
 
 /** Opens the chat of a correction (`correctionId`) or a direct chat with a person (`userId`) and goes to it. */
-const props = withDefaults(defineProps<{ correctionId?: string; userId?: string; label?: string; testidPrefix?: string }>(), {
-  correctionId: undefined,
-  userId: undefined,
-  label: undefined,
-  testidPrefix: "chat--open",
-});
+const props = withDefaults(
+  defineProps<{ correctionId?: string; userId?: string; label?: string; testidPrefix?: string }>(),
+  {
+    correctionId: undefined,
+    userId: undefined,
+    label: undefined,
+    testidPrefix: "chat--open",
+  },
+);
 
 const { open, isLoading, isForbidden } = useOpenChat();
 </script>
@@ -25,7 +28,12 @@ const { open, isLoading, isForbidden } = useOpenChat();
       <UiIcon name="message-circle" :size="18" />
       {{ label ?? $t("chat.open.label") }}
     </UiButton>
-    <p v-if="isForbidden" role="alert" :data-testid="`${props.testidPrefix}--forbidden-txt`" class="text-sm text-danger">
+    <p
+      v-if="isForbidden"
+      role="alert"
+      :data-testid="`${props.testidPrefix}--forbidden-txt`"
+      class="text-sm text-danger"
+    >
       {{ $t("chat.open.forbidden") }}
     </p>
   </div>

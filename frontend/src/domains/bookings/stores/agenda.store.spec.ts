@@ -37,8 +37,13 @@ describe("agenda store", () => {
   });
 
   it("should replace a booking by what the backend returns after completing it", async () => {
-    vi.mocked(service.fetchTeachingBookings).mockResolvedValue([{ id: "b1", status: "CONFIRMED" }] as BookingDto[]);
-    vi.mocked(service.completeBooking).mockResolvedValue({ id: "b1", status: "COMPLETED" } as BookingDto);
+    vi.mocked(service.fetchTeachingBookings).mockResolvedValue([
+      { id: "b1", status: "CONFIRMED" },
+    ] as BookingDto[]);
+    vi.mocked(service.completeBooking).mockResolvedValue({
+      id: "b1",
+      status: "COMPLETED",
+    } as BookingDto);
     const store = useAgendaStore();
     await store.loadBookings();
 

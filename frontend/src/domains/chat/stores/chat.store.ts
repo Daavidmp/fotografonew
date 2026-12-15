@@ -5,7 +5,7 @@ import { useAuthenticationStore } from "~/shared/stores/authentication";
 import { useUserDirectoryStore } from "~/shared/stores/userDirectory";
 import * as chatService from "../services/chat.service";
 import type { ConversationDto, MessageDto, SendMessagePayload } from "../services/chat.service";
-import type { ChatEvent } from "../services/chatConnection";
+import type { ChatEvent } from "../services/chatConnection.service";
 import { mergeMessages } from "../transformers/chat.transformer";
 
 export const MESSAGES_PAGE_SIZE = 30;
@@ -24,7 +24,9 @@ export const useChatStore = defineStore("chat", () => {
   // ── Actions ──
   async function loadConversations(): Promise<void> {
     conversations.value = await chatService.fetchConversations();
-    await useUserDirectoryStore().ensure(conversations.value.flatMap((conversation) => conversation.participants));
+    await useUserDirectoryStore().ensure(
+      conversations.value.flatMap((conversation) => conversation.participants),
+    );
   }
 
   async function loadMessages(id: string): Promise<void> {
@@ -59,7 +61,8 @@ export const useChatStore = defineStore("chat", () => {
 
   /** `false` when the conversation is not in the list yet (a new chat): the caller reloads the list. */
   function applyEvent(event: ChatEvent): boolean {
-    if (!conversations.value.some((conversation) => conversation.id === event.conversationId)) return false;
+    if (!conversations.value.some((conversation) => conversation.id === event.conversationId))
+      return false;
     remember({ ...event.message, conversationId: event.conversationId });
     return true;
   }
@@ -70,7 +73,9 @@ export const useChatStore = defineStore("chat", () => {
     const isNew = !held?.some((candidate) => candidate.id === message.id);
     if (held) messages.value[message.conversationId] = mergeMessages(held, [message]);
 
-    const index = conversations.value.findIndex((conversation) => conversation.id === message.conversationId);
+    const index = conversations.value.findIndex(
+      (conversation) => conversation.id === message.conversationId,
+    );
     if (index < 0) return;
     const [conversation] = conversations.value.splice(index, 1);
     const wasLast = conversation!.lastMessage?.id === message.id;
@@ -97,5 +102,18 @@ export const useChatStore = defineStore("chat", () => {
 
   useSessionReset(clear);
 
-  return { conversations, messages, hasOlder, openId, loadConversations, loadMessages, loadOlder, send, markRead, open, applyEvent, resync };
+  return {
+    conversations,
+    messages,
+    hasOlder,
+    openId,
+    loadConversations,
+    loadMessages,
+    loadOlder,
+    send,
+    markRead,
+    open,
+    applyEvent,
+    resync,
+  };
 });

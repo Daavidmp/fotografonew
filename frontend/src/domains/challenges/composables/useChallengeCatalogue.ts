@@ -3,7 +3,11 @@ import { useI18n } from "vue-i18n";
 import { storeToRefs } from "pinia";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
 import { useChallengesStore } from "../stores/challenges.store";
-import { toCategoryOptions, toChallengeCard, toSubmissionView } from "../transformers/challenges.transformer";
+import {
+  toCategoryOptions,
+  toChallengeCard,
+  toSubmissionView,
+} from "../transformers/challenges.transformer";
 
 /** The catalogue screen's state: tab (catalogue or my submissions), category filter, paging and the derived cards. */
 export function useChallengeCatalogue() {
@@ -16,7 +20,9 @@ export function useChallengeCatalogue() {
   const page = ref(0);
 
   async function loadPage(target: number): Promise<void> {
-    await (tab.value === "mine" ? store.loadMySubmissions(target) : store.loadCatalog(category.value, target));
+    await (tab.value === "mine"
+      ? store.loadMySubmissions(target)
+      : store.loadCatalog(category.value, target));
     page.value = target;
   }
 
@@ -25,9 +31,16 @@ export function useChallengeCatalogue() {
 
   const i18n = { t, te, d };
   const cards = computed(() => catalog.value.map((item) => toChallengeCard(item, i18n)));
-  const submissions = computed(() => mySubmissions.value.map((item) => toSubmissionView(item, i18n)));
-  const hasMore = computed(() => (tab.value === "mine" ? submissionsHasMore.value : catalogHasMore.value));
-  const categoryOptions = computed(() => [{ id: "", label: t("challenges.filters.allCategories") }, ...toCategoryOptions(i18n)]);
+  const submissions = computed(() =>
+    mySubmissions.value.map((item) => toSubmissionView(item, i18n)),
+  );
+  const hasMore = computed(() =>
+    tab.value === "mine" ? submissionsHasMore.value : catalogHasMore.value,
+  );
+  const categoryOptions = computed(() => [
+    { id: "", label: t("challenges.filters.allCategories") },
+    ...toCategoryOptions(i18n),
+  ]);
   const tabs = computed(() => [
     { id: "all", label: t("challenges.tabs.all") },
     { id: "mine", label: t("challenges.tabs.mine") },

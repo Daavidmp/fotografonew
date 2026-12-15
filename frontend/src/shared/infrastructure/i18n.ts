@@ -15,13 +15,19 @@ export function useI18n(instance: WiredI18n): void {
   i18n = instance;
 }
 
-/** Translates `key`; before the wiring (or for an unknown key) vue-i18n hands the key back. */
+/**
+ * Translates `key`; before the wiring (or for an unknown key) vue-i18n hands the key back.
+ * @public The translation entry point for stores, services and guards (see CLAUDE.md, rule 5).
+ */
 export function t(key: string, named?: Record<string, unknown>, choice?: number): string {
   if (!i18n) return key;
   return i18n.t(key, named, choice);
 }
 
-/** Whether a translation exists for `key`. */
+/**
+ * Whether a translation exists for `key`.
+ * @public Lets a store or service fall back when a backend code has no translation.
+ */
 export function te(key: string): boolean {
   return i18n ? i18n.te(key) : false;
 }

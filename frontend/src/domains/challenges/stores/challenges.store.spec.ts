@@ -18,7 +18,9 @@ describe("challenges store", () => {
 
   it("should append the next page and know when there are no more", async () => {
     const full = Array.from({ length: CHALLENGES_PAGE_SIZE }, (_, i) => summary(`a${i}`));
-    vi.mocked(service.fetchChallenges).mockResolvedValueOnce(full).mockResolvedValueOnce([summary("z")]);
+    vi.mocked(service.fetchChallenges)
+      .mockResolvedValueOnce(full)
+      .mockResolvedValueOnce([summary("z")]);
     const store = useChallengesStore();
 
     await store.loadCatalog("", 0);
@@ -27,12 +29,20 @@ describe("challenges store", () => {
 
     expect(store.catalog).toHaveLength(CHALLENGES_PAGE_SIZE + 1);
     expect(store.catalogHasMore).toBe(false);
-    expect(service.fetchChallenges).toHaveBeenCalledWith({ category: undefined, page: 0, size: CHALLENGES_PAGE_SIZE });
+    expect(service.fetchChallenges).toHaveBeenCalledWith({
+      category: undefined,
+      page: 0,
+      size: CHALLENGES_PAGE_SIZE,
+    });
   });
 
   it("should mark the challenge as submitted in the catalogue and the open detail after submitting", async () => {
     vi.mocked(service.fetchChallenges).mockResolvedValue([summary("c1"), summary("c2")]);
-    vi.mocked(service.fetchChallenge).mockResolvedValue({ id: "c1", submitted: false, tips: [] } as unknown as ChallengeDetailDto);
+    vi.mocked(service.fetchChallenge).mockResolvedValue({
+      id: "c1",
+      submitted: false,
+      tips: [],
+    } as unknown as ChallengeDetailDto);
     vi.mocked(service.postSubmission).mockResolvedValue({ xpAwarded: 150 } as never);
     const store = useChallengesStore();
     await store.loadCatalog("", 0);

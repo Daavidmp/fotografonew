@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import type { BookingDto } from "../services/bookings.service";
-import { bookingErrorMessage, formatCountdown, remainingPaymentMs, toBookingView, type BookingsI18n } from "./bookings.transformer";
+import {
+  bookingErrorMessage,
+  formatCountdown,
+  remainingPaymentMs,
+  toBookingView,
+  type BookingsI18n,
+} from "./bookings.transformer";
 
 const i18n: BookingsI18n = {
   t: (key) => key,
@@ -44,18 +50,32 @@ describe("bookings.transformer", () => {
   });
 
   it("should map each status to its label and tone", () => {
-    expect(toBookingView({ ...booking, status: "CONFIRMED" }, "student", i18n)).toMatchObject({ statusLabel: "bookings.status.CONFIRMED", statusTone: "success" });
-    expect(toBookingView({ ...booking, status: "NO_SHOW" }, "student", i18n).statusTone).toBe("danger");
+    expect(toBookingView({ ...booking, status: "CONFIRMED" }, "student", i18n)).toMatchObject({
+      statusLabel: "bookings.status.CONFIRMED",
+      statusTone: "success",
+    });
+    expect(toBookingView({ ...booking, status: "NO_SHOW" }, "student", i18n).statusTone).toBe(
+      "danger",
+    );
   });
 
   it("should allow cancelling only while pending or confirmed", () => {
-    const can = (status: BookingDto["status"]) => toBookingView({ ...booking, status }, "student", i18n).canCancel;
+    const can = (status: BookingDto["status"]) =>
+      toBookingView({ ...booking, status }, "student", i18n).canCancel;
 
-    expect([can("PENDING_PAYMENT"), can("CONFIRMED"), can("COMPLETED"), can("CANCELLED"), can("NO_SHOW")]).toEqual([true, true, false, false, false]);
+    expect([
+      can("PENDING_PAYMENT"),
+      can("CONFIRMED"),
+      can("COMPLETED"),
+      can("CANCELLED"),
+      can("NO_SHOW"),
+    ]).toEqual([true, true, false, false, false]);
   });
 
   it("should let the teacher resolve only a confirmed booking", () => {
-    expect(toBookingView({ ...booking, status: "CONFIRMED" }, "teacher", i18n).canResolve).toBe(true);
+    expect(toBookingView({ ...booking, status: "CONFIRMED" }, "teacher", i18n).canResolve).toBe(
+      true,
+    );
     expect(toBookingView(booking, "teacher", i18n).canResolve).toBe(false);
   });
 
@@ -72,7 +92,9 @@ describe("bookings.transformer", () => {
   });
 
   it("should explain a 422 with the backend's detail and a 409 with the conflict text", () => {
-    expect(bookingErrorMessage(failure(422, "Solo puedes cancelar hasta 24 horas antes"), i18n)).toBe("Solo puedes cancelar hasta 24 horas antes");
+    expect(
+      bookingErrorMessage(failure(422, "Solo puedes cancelar hasta 24 horas antes"), i18n),
+    ).toBe("Solo puedes cancelar hasta 24 horas antes");
     expect(bookingErrorMessage(failure(409), i18n)).toBe("bookings.errors.conflict");
     expect(bookingErrorMessage(new Error("boom"), i18n)).toBe("generic.errors.unknown");
   });

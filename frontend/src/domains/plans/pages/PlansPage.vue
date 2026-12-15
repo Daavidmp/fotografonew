@@ -17,7 +17,9 @@ const { planViews, subscriptionView, isLoading, hasError, load } = usePlans();
 const actions = useSubscriptionActions();
 
 const confirmingCancel = ref(false);
-const intervalTabs = computed<OptionsCollection>(() => BILLING_INTERVALS.map((id) => ({ id, label: t(`plans.interval.${id}`) })));
+const intervalTabs = computed<OptionsCollection>(() =>
+  BILLING_INTERVALS.map((id) => ({ id, label: t(`plans.interval.${id}`) })),
+);
 const interval = computed({
   get: () => actions.interval.value,
   set: (value: string) => {
@@ -34,7 +36,11 @@ onMounted(load);
 </script>
 
 <template>
-  <LayoutPage :title="$t('plans.title')" :subtitle="$t('plans.subtitle')" testid-prefix="plans--page">
+  <LayoutPage
+    :title="$t('plans.title')"
+    :subtitle="$t('plans.subtitle')"
+    testid-prefix="plans--page"
+  >
     <FeatureAsyncState
       :is-loading="isLoading && !subscriptionView"
       :has-error="hasError && !subscriptionView"
@@ -42,22 +48,36 @@ onMounted(load);
       @retry="load"
     >
       <template v-if="subscriptionView">
-        <PlanCurrent :subscription="subscriptionView" :is-cancelling="actions.isCancelling.value" @cancel="confirmingCancel = true" />
+        <PlanCurrent
+          :subscription="subscriptionView"
+          :is-cancelling="actions.isCancelling.value"
+          @cancel="confirmingCancel = true"
+        />
 
         <p
           v-if="actions.message.value"
           data-testid="plans--page--message-txt"
           role="status"
           class="rounded-control px-4 py-3 text-sm"
-          :class="actions.message.value.tone === 'error' ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-accent'"
+          :class="
+            actions.message.value.tone === 'error'
+              ? 'bg-danger-soft text-danger'
+              : 'bg-accent-soft text-accent'
+          "
         >
           {{ actions.message.value.text }}
         </p>
 
         <section class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 data-testid="plans--page--catalogue-title-txt" class="text-lg font-semibold">{{ $t("plans.catalogue") }}</h2>
-            <FeatureTabs v-model="interval" :tabs="intervalTabs" testid-prefix="plans--page--interval" />
+            <h2 data-testid="plans--page--catalogue-title-txt" class="text-lg font-semibold">
+              {{ $t("plans.catalogue") }}
+            </h2>
+            <FeatureTabs
+              v-model="interval"
+              :tabs="intervalTabs"
+              testid-prefix="plans--page--interval"
+            />
           </div>
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <PlanCard
@@ -74,13 +94,28 @@ onMounted(load);
       </template>
     </FeatureAsyncState>
 
-    <UiModal v-if="confirmingCancel" :title="$t('plans.cancelDialog.title')" testid-prefix="plans--page--cancel" @close="confirmingCancel = false">
-      <p data-testid="plans--page--cancel-body-txt" class="text-sm text-text-secondary">{{ $t("plans.cancelDialog.body") }}</p>
+    <UiModal
+      v-if="confirmingCancel"
+      :title="$t('plans.cancelDialog.title')"
+      testid-prefix="plans--page--cancel"
+      @close="confirmingCancel = false"
+    >
+      <p data-testid="plans--page--cancel-body-txt" class="text-sm text-text-secondary">
+        {{ $t("plans.cancelDialog.body") }}
+      </p>
       <div class="mt-5 flex flex-wrap justify-end gap-2">
-        <UiButton variant="ghost" testid-prefix="plans--page--cancel-keep" @click="confirmingCancel = false">
+        <UiButton
+          variant="ghost"
+          testid-prefix="plans--page--cancel-keep"
+          @click="confirmingCancel = false"
+        >
           {{ $t("plans.actions.keep") }}
         </UiButton>
-        <UiButton variant="danger" testid-prefix="plans--page--cancel-confirm" @click="confirmCancel">
+        <UiButton
+          variant="danger"
+          testid-prefix="plans--page--cancel-confirm"
+          @click="confirmCancel"
+        >
           {{ $t("plans.actions.confirmCancel") }}
         </UiButton>
       </div>

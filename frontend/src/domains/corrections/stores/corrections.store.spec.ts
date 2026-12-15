@@ -28,7 +28,9 @@ describe("corrections stores", () => {
   });
 
   it("should append the next page and stop offering more when a short page arrives", async () => {
-    vi.mocked(service.fetchMine).mockResolvedValueOnce(fullPage()).mockResolvedValueOnce([summary("last")]);
+    vi.mocked(service.fetchMine)
+      .mockResolvedValueOnce(fullPage())
+      .mockResolvedValueOnce([summary("last")]);
     const store = useCorrectionsStore();
 
     await store.loadFirst();

@@ -4,7 +4,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { useAuthenticationStore } from "~/shared/stores/authentication";
 import * as chatService from "../services/chat.service";
 import type { ConversationDto, MessageDto } from "../services/chat.service";
-import type { ChatEvent } from "../services/chatConnection";
+import type { ChatEvent } from "../services/chatConnection.service";
 import { MESSAGES_PAGE_SIZE, useChatStore } from "./chat.store";
 
 vi.mock("../services/chat.service");
@@ -41,11 +41,18 @@ describe("chat store", () => {
     vi.clearAllMocks();
     setActivePinia(createPinia());
     useAuthenticationStore().userInfo = { id: "me" } as never;
-    vi.mocked(chatService.fetchConversations).mockResolvedValue([conversation("c1"), conversation("c2")]);
+    vi.mocked(chatService.fetchConversations).mockResolvedValue([
+      conversation("c1"),
+      conversation("c2"),
+    ]);
   });
 
   it("should load messages oldest first although the backend sends the newest first", async () => {
-    vi.mocked(chatService.fetchMessages).mockResolvedValue([message("m3", 3), message("m2", 2), message("m1", 1)]);
+    vi.mocked(chatService.fetchMessages).mockResolvedValue([
+      message("m3", 3),
+      message("m2", 2),
+      message("m1", 1),
+    ]);
     const store = useChatStore();
 
     await store.loadMessages("c1");
@@ -56,14 +63,20 @@ describe("chat store", () => {
 
   it("should page older messages with the id of the oldest one held", async () => {
     const full = Array.from({ length: MESSAGES_PAGE_SIZE }, (_, i) => message(`n${i}`, 59 - i));
-    vi.mocked(chatService.fetchMessages).mockResolvedValueOnce(full).mockResolvedValueOnce([message("old", 1)]);
+    vi.mocked(chatService.fetchMessages)
+      .mockResolvedValueOnce(full)
+      .mockResolvedValueOnce([message("old", 1)]);
     const store = useChatStore();
 
     await store.loadMessages("c1");
     expect(store.hasOlder["c1"]).toBe(true);
     await store.loadOlder("c1");
 
-    expect(chatService.fetchMessages).toHaveBeenLastCalledWith("c1", store.messages["c1"]![1]!.id, MESSAGES_PAGE_SIZE);
+    expect(chatService.fetchMessages).toHaveBeenLastCalledWith(
+      "c1",
+      store.messages["c1"]![1]!.id,
+      MESSAGES_PAGE_SIZE,
+    );
     expect(store.messages["c1"]![0]!.id).toBe("old");
     expect(store.hasOlder["c1"]).toBe(false);
   });
@@ -75,7 +88,10 @@ describe("chat store", () => {
     expect(store.applyEvent(event("m1", "c2"))).toBe(true);
 
     expect(store.conversations.map((c) => c.id)).toEqual(["c2", "c1"]);
-    expect(store.conversations[0]).toMatchObject({ unread: 1, lastMessage: { id: "m1", conversationId: "c2" } });
+    expect(store.conversations[0]).toMatchObject({
+      unread: 1,
+      lastMessage: { id: "m1", conversationId: "c2" },
+    });
   });
 
   it("should not count as unread the messages of the open thread or the ones I sent", async () => {
@@ -124,7 +140,9 @@ describe("chat store", () => {
   });
 
   it("should catch up on the list and the open thread without losing older pages", async () => {
-    vi.mocked(chatService.fetchMessages).mockResolvedValueOnce([message("m2", 2), message("m1", 1)]).mockResolvedValueOnce([message("m3", 3), message("m2", 2)]);
+    vi.mocked(chatService.fetchMessages)
+      .mockResolvedValueOnce([message("m2", 2), message("m1", 1)])
+      .mockResolvedValueOnce([message("m3", 3), message("m2", 2)]);
     const store = useChatStore();
     await store.loadMessages("c1");
     store.open("c1");

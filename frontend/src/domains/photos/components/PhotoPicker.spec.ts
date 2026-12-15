@@ -33,7 +33,9 @@ describe("PhotoPicker", () => {
     await chooseFile(wrapper, new File(["abc"], "a.png", { type: "image/png" }));
     await flushPromises();
 
-    expect(wrapper.emitted("uploaded")).toEqual([[{ id: "p1", width: 800, height: 600, contentType: "image/png" }]]);
+    expect(wrapper.emitted("uploaded")).toEqual([
+      [{ id: "p1", width: 800, height: 600, contentType: "image/png" }],
+    ]);
     expect(wrapper.find('[data-testid="photo-picker-preview-misc"]').exists()).toBe(true);
   });
 
@@ -45,7 +47,9 @@ describe("PhotoPicker", () => {
 
     expect(photosService.uploadPhoto).not.toHaveBeenCalled();
     expect(wrapper.emitted("uploaded")).toBeUndefined();
-    expect(wrapper.find('[data-testid="photo-picker-error-txt"]').text()).toBe("Solo se admiten fotos JPEG o PNG.");
+    expect(wrapper.find('[data-testid="photo-picker-error-txt"]').text()).toBe(
+      "Solo se admiten fotos JPEG o PNG.",
+    );
   });
 
   it("should show the backend's refusal inline when the upload fails", async () => {
@@ -56,6 +60,8 @@ describe("PhotoPicker", () => {
     await chooseFile(wrapper, new File(["abc"], "a.png", { type: "image/png" }));
     await flushPromises();
 
-    expect(wrapper.find('[data-testid="photo-picker-error-txt"]').text()).toBe("La foto supera los 25 MB.");
+    expect(wrapper.find('[data-testid="photo-picker-error-txt"]').text()).toBe(
+      "La foto supera los 25 MB.",
+    );
   });
 });

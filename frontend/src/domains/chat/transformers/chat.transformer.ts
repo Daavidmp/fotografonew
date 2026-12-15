@@ -1,4 +1,9 @@
-import type { ConversationDto, ConversationKind, MessageDto, MessageKind } from "../services/chat.service";
+import type {
+  ConversationDto,
+  ConversationKind,
+  MessageDto,
+  MessageKind,
+} from "../services/chat.service";
 
 export const MAX_MESSAGE_CHARS = 2000;
 
@@ -62,7 +67,10 @@ function previewOf(message: MessageDto | null, i18n: I18nLike): string {
   return message.body ?? "";
 }
 
-export function toConversationView(dto: ConversationDto, context: ChatViewContext): ConversationView {
+export function toConversationView(
+  dto: ConversationDto,
+  context: ChatViewContext,
+): ConversationView {
   const { i18n, meId } = context;
   const otherId = dto.participants.find((id) => id !== meId);
   const unread = dto.unread ?? 0;

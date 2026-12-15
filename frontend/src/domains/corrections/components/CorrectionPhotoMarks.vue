@@ -15,7 +15,14 @@ const props = withDefaults(
     ratio?: number;
     testidPrefix?: string;
   }>(),
-  { studentMarkers: () => [], correctorMarkers: () => [], crop: null, interactive: false, ratio: undefined, testidPrefix: "photo-marks" },
+  {
+    studentMarkers: () => [],
+    correctorMarkers: () => [],
+    crop: null,
+    interactive: false,
+    ratio: undefined,
+    testidPrefix: "photo-marks",
+  },
 );
 
 const emit = defineEmits<{ place: [point: { x: number; y: number }] }>();

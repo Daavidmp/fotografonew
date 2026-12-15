@@ -14,10 +14,23 @@ onMounted(load);
 </script>
 
 <template>
-  <LayoutPage :title="$t('bookings.teachers.title')" :subtitle="$t('bookings.teachers.subtitle')" testid-prefix="teachers--page">
+  <LayoutPage
+    :title="$t('bookings.teachers.title')"
+    :subtitle="$t('bookings.teachers.subtitle')"
+    testid-prefix="teachers--page"
+  >
     <div class="max-w-xs">
-      <UiField :label="$t('bookings.teachers.filter')" for="teachers-topic" testid-prefix="teachers--page--topic">
-        <UiSelect id="teachers-topic" v-model="topic" :options="topics" testid-prefix="teachers--page--topic" />
+      <UiField
+        :label="$t('bookings.teachers.filter')"
+        for="teachers-topic"
+        testid-prefix="teachers--page--topic"
+      >
+        <UiSelect
+          id="teachers-topic"
+          v-model="topic"
+          :options="topics"
+          testid-prefix="teachers--page--topic"
+        />
       </UiField>
     </div>
 
@@ -33,7 +46,12 @@ onMounted(load);
         <TeacherCard v-for="card in cards" :key="card.id" :teacher="card" />
       </div>
       <div v-if="hasMore" class="flex justify-center">
-        <UiButton variant="secondary" :loading="isLoading" testid-prefix="teachers--page--load-more" @click="loadMore">
+        <UiButton
+          variant="secondary"
+          :loading="isLoading"
+          testid-prefix="teachers--page--load-more"
+          @click="loadMore"
+        >
           {{ $t("generic.actions.loadMore") }}
         </UiButton>
       </div>

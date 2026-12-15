@@ -27,7 +27,8 @@ async function mountPage() {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("ReferencesPage", () => {
   beforeEach(() => {
@@ -50,7 +51,12 @@ describe("ReferencesPage", () => {
     await byId(wrapper, "references--page--kind-select").setValue("FILM");
     await flushPromises();
 
-    expect(service.fetchReferences).toHaveBeenLastCalledWith({ kind: "FILM", difficulty: undefined, page: 0, size: 12 });
+    expect(service.fetchReferences).toHaveBeenLastCalledWith({
+      kind: "FILM",
+      difficulty: undefined,
+      page: 0,
+      size: 12,
+    });
   });
 
   it("should show the favourites in their tab", async () => {

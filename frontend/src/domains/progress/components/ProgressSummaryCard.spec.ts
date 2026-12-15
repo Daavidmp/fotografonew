@@ -23,10 +23,20 @@ describe("ProgressSummaryCard", () => {
     const wrapper = mount(ProgressSummaryCard, { global: { plugins: [createPinia()] } });
     await flushPromises();
 
-    expect(wrapper.find('[data-testid="progress--summary-card--level-txt"]').text()).toBe("Nivel 2");
-    expect(wrapper.find('[data-testid="progress--summary-card--name-txt"]').text()).toBe("Aprendiz");
-    expect(wrapper.find('[data-testid="progress--summary-card--streak-txt"]').text()).toBe("1 día seguido");
-    expect(wrapper.find('[data-testid="progress--summary-card--next-txt"]').text()).toContain("150 XP");
-    expect(wrapper.find('[data-testid="progress--summary-card--bar-misc"]').attributes("aria-valuenow")).toBe("50");
+    expect(wrapper.find('[data-testid="progress--summary-card--level-txt"]').text()).toBe(
+      "Nivel 2",
+    );
+    expect(wrapper.find('[data-testid="progress--summary-card--name-txt"]').text()).toBe(
+      "Aprendiz",
+    );
+    expect(wrapper.find('[data-testid="progress--summary-card--streak-txt"]').text()).toBe(
+      "1 día seguido",
+    );
+    expect(wrapper.find('[data-testid="progress--summary-card--next-txt"]').text()).toContain(
+      "150 XP",
+    );
+    expect(
+      wrapper.find('[data-testid="progress--summary-card--bar-misc"]').attributes("aria-valuenow"),
+    ).toBe("50");
   });
 });

@@ -12,7 +12,9 @@ export function useChallengeDetail(id: Ref<string>) {
   const { challenge } = storeToRefs(store);
   const { execute, isLoading, error } = useAsyncState(() => store.loadChallenge(id.value));
 
-  const view = computed(() => (challenge.value ? toChallengeDetail(challenge.value, { t, te, d }) : null));
+  const view = computed(() =>
+    challenge.value ? toChallengeDetail(challenge.value, { t, te, d }) : null,
+  );
 
   onMounted(() => void execute());
   watch(id, () => void execute());

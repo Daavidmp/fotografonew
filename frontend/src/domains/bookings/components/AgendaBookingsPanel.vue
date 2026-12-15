@@ -4,7 +4,17 @@ import FeatureAsyncState from "~/shared/components/feedback/FeatureAsyncState.vu
 import { useAgendaBookings } from "../composables/useAgendaBookings";
 import AgendaBookingRow from "./AgendaBookingRow.vue";
 
-const { views, isLoading, hasError, load, actionError, clearError, complete, noShow, saveMeetingUrl } = useAgendaBookings();
+const {
+  views,
+  isLoading,
+  hasError,
+  load,
+  actionError,
+  clearError,
+  complete,
+  noShow,
+  saveMeetingUrl,
+} = useAgendaBookings();
 
 onMounted(load);
 
@@ -24,7 +34,14 @@ function run(action: () => Promise<unknown>): void {
     @retry="load"
   >
     <div class="flex flex-col gap-4" data-testid="agenda--bookings--list-misc">
-      <p v-if="actionError" role="alert" data-testid="agenda--bookings--error-txt" class="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger">{{ actionError }}</p>
+      <p
+        v-if="actionError"
+        role="alert"
+        data-testid="agenda--bookings--error-txt"
+        class="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger"
+      >
+        {{ actionError }}
+      </p>
       <AgendaBookingRow
         v-for="booking in views"
         :key="booking.id"

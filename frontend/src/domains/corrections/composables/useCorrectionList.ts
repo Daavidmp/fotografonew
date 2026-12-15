@@ -11,8 +11,12 @@ export function useCorrectionList() {
   const store = useCorrectionsStore();
   const { items, recent, hasMore } = storeToRefs(store);
 
-  const views = computed(() => items.value.map((dto) => toCorrectionSummaryView(dto, { t, te, d })));
-  const recentViews = computed(() => recent.value.map((dto) => toCorrectionSummaryView(dto, { t, te, d })));
+  const views = computed(() =>
+    items.value.map((dto) => toCorrectionSummaryView(dto, { t, te, d })),
+  );
+  const recentViews = computed(() =>
+    recent.value.map((dto) => toCorrectionSummaryView(dto, { t, te, d })),
+  );
 
   const first = useAsyncState(() => store.loadFirst());
   const more = useAsyncState(() => store.loadMore());

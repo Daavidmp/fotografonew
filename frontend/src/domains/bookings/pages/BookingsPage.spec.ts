@@ -50,24 +50,38 @@ describe("BookingsPage", () => {
   it("should warn that payment is pending, count down and say payment is not available, with no pay button", async () => {
     const wrapper = await mountPage([booking()]);
 
-    expect(wrapper.find('[data-testid="bookings--list--pending-notice-b1-txt"]').text()).toBe("Pendiente de pago: se libera en 15 minutos.");
-    expect(wrapper.find('[data-testid="bookings--list--countdown-b1-txt"]').text()).toMatch(/\d\d:\d\d/);
-    expect(wrapper.find('[data-testid="bookings--list--payment-unavailable-b1-txt"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="bookings--list--pending-notice-b1-txt"]').text()).toBe(
+      "Pendiente de pago: se libera en 15 minutos.",
+    );
+    expect(wrapper.find('[data-testid="bookings--list--countdown-b1-txt"]').text()).toMatch(
+      /\d\d:\d\d/,
+    );
+    expect(
+      wrapper.find('[data-testid="bookings--list--payment-unavailable-b1-txt"]').exists(),
+    ).toBe(true);
     expect(wrapper.find('[data-testid="bookings--list--pay-b1-btn"]').exists()).toBe(false);
   });
 
   it("should show the video call link only for a confirmed booking that has one", async () => {
-    const wrapper = await mountPage([booking({ status: "CONFIRMED", meetingUrl: "https://meet.example/x" })]);
+    const wrapper = await mountPage([
+      booking({ status: "CONFIRMED", meetingUrl: "https://meet.example/x" }),
+    ]);
 
-    expect(wrapper.find('[data-testid="bookings--list--meeting-b1-btn"]').attributes("href")).toBe("https://meet.example/x");
+    expect(wrapper.find('[data-testid="bookings--list--meeting-b1-btn"]').attributes("href")).toBe(
+      "https://meet.example/x",
+    );
     expect(wrapper.find('[data-testid="bookings--list--pending-b1-misc"]').exists()).toBe(false);
   });
 
   it("should highlight the booking named in the query", async () => {
     const wrapper = await mountPage([booking(), booking({ id: "b2" })]);
 
-    expect(wrapper.find('[data-testid="bookings--list--item-b1-misc"]').classes()).toContain("ring-2");
-    expect(wrapper.find('[data-testid="bookings--list--item-b2-misc"]').classes()).not.toContain("ring-2");
+    expect(wrapper.find('[data-testid="bookings--list--item-b1-misc"]').classes()).toContain(
+      "ring-2",
+    );
+    expect(wrapper.find('[data-testid="bookings--list--item-b2-misc"]').classes()).not.toContain(
+      "ring-2",
+    );
   });
 
   it("should ask for confirmation before cancelling and then cancel", async () => {
@@ -86,13 +100,20 @@ describe("BookingsPage", () => {
 
   it("should keep the modal open and explain inline when it is too late for a refund", async () => {
     const wrapper = await mountPage([booking({ status: "CONFIRMED" })]);
-    vi.mocked(service.cancelBooking).mockRejectedValue({ response: { status: 422, data: { detail: "Solo puedes cancelar hasta 24 horas antes del inicio" } } });
+    vi.mocked(service.cancelBooking).mockRejectedValue({
+      response: {
+        status: 422,
+        data: { detail: "Solo puedes cancelar hasta 24 horas antes del inicio" },
+      },
+    });
     vi.spyOn(console, "error").mockImplementation(() => undefined);
 
     await wrapper.find('[data-testid="bookings--list--cancel-b1-btn"]').trigger("click");
     (find("bookings--cancel--confirm-btn") as HTMLElement).click();
     await flushPromises();
 
-    expect(find("bookings--cancel--error-txt")?.textContent).toBe("Solo puedes cancelar hasta 24 horas antes del inicio");
+    expect(find("bookings--cancel--error-txt")?.textContent).toBe(
+      "Solo puedes cancelar hasta 24 horas antes del inicio",
+    );
   });
 });

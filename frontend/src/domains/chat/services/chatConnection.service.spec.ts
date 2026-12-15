@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { connectChat, disconnectChat, type ChatListener } from "./chatConnection";
+import { connectChat, disconnectChat, type ChatListener } from "./chatConnection.service";
 
 class FakeSocket {
   static instances: FakeSocket[] = [];
@@ -18,7 +18,8 @@ class FakeSocket {
 
 const fresh = () => FakeSocket.instances.at(-1)!;
 /** A JWT-shaped token whose `exp` is `seconds` from now. */
-const tokenExpiringIn = (seconds: number) => `h.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + seconds }))}.s`;
+const tokenExpiringIn = (seconds: number) =>
+  `h.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + seconds }))}.s`;
 
 function makeListener(overrides: Partial<ChatListener> = {}) {
   return {
@@ -119,7 +120,10 @@ describe("chatConnection", () => {
   });
 
   it("should stop trying when the session can no longer be renewed", async () => {
-    const listener = makeListener({ accessToken: vi.fn(() => "opaque"), refreshSession: vi.fn(async () => false) });
+    const listener = makeListener({
+      accessToken: vi.fn(() => "opaque"),
+      refreshSession: vi.fn(async () => false),
+    });
     connectChat(listener);
 
     fresh().onclose?.();

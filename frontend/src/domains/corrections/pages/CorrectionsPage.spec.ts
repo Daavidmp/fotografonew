@@ -9,7 +9,10 @@ vi.mock("../services/corrections.service", async (original) => ({
   ...(await original<typeof service>()),
   fetchMine: vi.fn(),
 }));
-vi.mock("~/domains/photos", () => ({ PhotoImage: { template: "<i />" }, PhotoPicker: { template: "<i />" } }));
+vi.mock("~/domains/photos", () => ({
+  PhotoImage: { template: "<i />" },
+  PhotoPicker: { template: "<i />" },
+}));
 vi.mock("~/shared/services/auth.service");
 
 const summary = (id: string) => ({
@@ -40,15 +43,23 @@ describe("CorrectionsPage", () => {
 
     const wrapper = await mountComponent(CorrectionsPage);
 
-    expect(wrapper.find('[data-testid="corrections--page--item-a-misc"]').attributes("href")).toBe("/corrections/a");
-    expect(wrapper.find('[data-testid="corrections--page--item-a-status-txt"]').text()).toBe("Completada");
-    expect(wrapper.find('[data-testid="corrections--page--item-a-topics-txt"]').text()).toBe("Sin tema concreto");
+    expect(wrapper.find('[data-testid="corrections--page--item-a-misc"]').attributes("href")).toBe(
+      "/corrections/a",
+    );
+    expect(wrapper.find('[data-testid="corrections--page--item-a-status-txt"]').text()).toBe(
+      "Completada",
+    );
+    expect(wrapper.find('[data-testid="corrections--page--item-a-topics-txt"]').text()).toBe(
+      "Sin tema concreto",
+    );
     expect(wrapper.find('[data-testid="corrections--page--more-btn"]').exists()).toBe(false);
   });
 
   it("should load the next page when asked for more", async () => {
     const page = Array.from({ length: 10 }, (_, i) => summary(`c${i}`));
-    vi.mocked(service.fetchMine).mockResolvedValueOnce(page).mockResolvedValueOnce([summary("last")]);
+    vi.mocked(service.fetchMine)
+      .mockResolvedValueOnce(page)
+      .mockResolvedValueOnce([summary("last")]);
     const wrapper = await mountComponent(CorrectionsPage);
 
     await wrapper.find('[data-testid="corrections--page--more-btn"]').trigger("click");
@@ -64,8 +75,12 @@ describe("CorrectionsPage", () => {
 
     const wrapper = await mountComponent(CorrectionsPage);
 
-    expect(wrapper.find('[data-testid="corrections--page--state-empty-title-txt"]').text()).toBe("Todavía no tienes correcciones");
-    expect(wrapper.find('[data-testid="corrections--page--new-btn"]').attributes("href")).toBe("/corrections/new");
+    expect(wrapper.find('[data-testid="corrections--page--state-empty-title-txt"]').text()).toBe(
+      "Todavía no tienes correcciones",
+    );
+    expect(wrapper.find('[data-testid="corrections--page--new-btn"]').attributes("href")).toBe(
+      "/corrections/new",
+    );
   });
 });
 
@@ -78,7 +93,9 @@ describe("CorrectionRecentList", () => {
     const wrapper = await mountComponent(CorrectionRecentList);
 
     expect(service.fetchMine).toHaveBeenCalledWith(0, 3);
-    expect(wrapper.find('[data-testid="corrections--recent--item-b-misc"]').attributes("href")).toBe("/corrections/b");
+    expect(
+      wrapper.find('[data-testid="corrections--recent--item-b-misc"]').attributes("href"),
+    ).toBe("/corrections/b");
   });
 
   it("should link to the request form when there is nothing yet", async () => {
@@ -86,6 +103,8 @@ describe("CorrectionRecentList", () => {
 
     const wrapper = await mountComponent(CorrectionRecentList);
 
-    expect(wrapper.find('[data-testid="corrections--recent--new-btn"]').attributes("href")).toBe("/corrections/new");
+    expect(wrapper.find('[data-testid="corrections--recent--new-btn"]').attributes("href")).toBe(
+      "/corrections/new",
+    );
   });
 });

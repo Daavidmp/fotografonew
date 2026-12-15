@@ -50,5 +50,8 @@ export function authErrorMessage(error: unknown, i18n: I18nLike): string {
 }
 
 export function experienceOptions(i18n: I18nLike): OptionsCollection {
-  return EXPERIENCE_LEVELS.map((level) => ({ id: level, label: i18n.t(`auth.experience.${level}`) }));
+  return EXPERIENCE_LEVELS.map((level) => ({
+    id: level,
+    label: i18n.t(`auth.experience.${level}`),
+  }));
 }

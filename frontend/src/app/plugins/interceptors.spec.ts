@@ -4,9 +4,17 @@ import { createPinia, setActivePinia } from "pinia";
 import * as feedbackService from "~/shared/infrastructure/feedback";
 import { apiService, type ApiError } from "~/shared/services/httpClient";
 import { useAuthenticationStore } from "~/shared/stores/authentication";
-import { createAuthHeaderInterceptor, createAuthRefreshInterceptor, createErrorInterceptor } from "./interceptors";
+import {
+  createAuthHeaderInterceptor,
+  createAuthRefreshInterceptor,
+  createErrorInterceptor,
+} from "./interceptors";
 
-vi.mock("~/shared/infrastructure/feedback", () => ({ error: vi.fn(), ok: vi.fn(), warning: vi.fn() }));
+vi.mock("~/shared/infrastructure/feedback", () => ({
+  error: vi.fn(),
+  ok: vi.fn(),
+  warning: vi.fn(),
+}));
 vi.mock("~/shared/services/auth.service");
 vi.mock("~/shared/infrastructure/navigation", () => ({ push: vi.fn(() => Promise.resolve()) }));
 vi.mock("~/shared/infrastructure/tokenStorage", () => ({
@@ -15,7 +23,11 @@ vi.mock("~/shared/infrastructure/tokenStorage", () => ({
   clearRefreshToken: vi.fn(),
 }));
 
-function failure(status: number, url = "/api/things", extra: Partial<ApiError["config"]> = {}): ApiError {
+function failure(
+  status: number,
+  url = "/api/things",
+  extra: Partial<ApiError["config"]> = {},
+): ApiError {
   const config = { url, ...extra };
   const error: ApiError = new Error(`status ${status}`);
   error.config = config;
@@ -60,7 +72,9 @@ describe("interceptors", () => {
       const result = await createAuthRefreshInterceptor().onRecover!(failure(401));
 
       expect(result).toBe(replayed);
-      expect(request).toHaveBeenCalledWith(expect.objectContaining({ url: "/api/things", retryNumber: 1 }));
+      expect(request).toHaveBeenCalledWith(
+        expect.objectContaining({ url: "/api/things", retryNumber: 1 }),
+      );
     });
 
     it("should not try again when the request was already replayed, so a persistent 401 cannot loop", async () => {
@@ -68,7 +82,11 @@ describe("interceptors", () => {
       store.accessToken = "old";
       const refresh = vi.spyOn(store, "refreshToken");
 
-      expect(await createAuthRefreshInterceptor().onRecover!(failure(401, "/api/things", { retryNumber: 1 }))).toBeUndefined();
+      expect(
+        await createAuthRefreshInterceptor().onRecover!(
+          failure(401, "/api/things", { retryNumber: 1 }),
+        ),
+      ).toBeUndefined();
       expect(refresh).not.toHaveBeenCalled();
     });
 
@@ -148,7 +166,11 @@ describe("interceptors", () => {
       const interceptor = createErrorInterceptor();
 
       await interceptor.onError!(failure(409, "/api/things", { skipFeedbackInterceptor: true }));
-      await interceptor.onError!(failure(409, "/api/things", { skipFeedbackInterceptor: (error) => error.response?.status === 409 }));
+      await interceptor.onError!(
+        failure(409, "/api/things", {
+          skipFeedbackInterceptor: (error) => error.response?.status === 409,
+        }),
+      );
 
       expect(feedbackService.error).not.toHaveBeenCalled();
     });

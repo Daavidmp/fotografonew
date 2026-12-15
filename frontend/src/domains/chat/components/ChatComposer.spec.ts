@@ -4,7 +4,9 @@ import ChatComposer from "./ChatComposer.vue";
 
 // The web component needs a real browser; the wrapper only listens for its `emoji-click`.
 vi.mock("emoji-picker-element", () => ({}));
-vi.mock("~/domains/photos", () => ({ PhotoPicker: { template: '<div data-testid="photo-picker-stub" />' } }));
+vi.mock("~/domains/photos", () => ({
+  PhotoPicker: { template: '<div data-testid="photo-picker-stub" />' },
+}));
 
 const TEXT = '[data-testid="chat--composer-input"]';
 const SEND = '[data-testid="chat--composer--send-btn"]';
@@ -89,7 +91,9 @@ describe("ChatComposer", () => {
 
     await wrapper.find('[data-testid="chat--composer--attach-btn"]').trigger("click");
 
-    expect(document.body.querySelector('[data-testid="chat--composer--attach-modal-modal"]')).not.toBeNull();
+    expect(
+      document.body.querySelector('[data-testid="chat--composer--attach-modal-modal"]'),
+    ).not.toBeNull();
     expect(send).not.toHaveBeenCalled();
   });
 });

@@ -21,14 +21,19 @@ describe("notifications.service", () => {
   it("should list with the filter and the page", async () => {
     await fetchNotifications(true, 1, 20);
 
-    expect(apiService.get).toHaveBeenCalledWith(NOTIFICATIONS_URLS.collection, { params: { unreadOnly: true, page: 1, size: 20 } });
+    expect(apiService.get).toHaveBeenCalledWith(NOTIFICATIONS_URLS.collection, {
+      params: { unreadOnly: true, page: 1, size: 20 },
+    });
   });
 
   it("should unwrap the unread counter and not toast a failed poll", async () => {
     vi.mocked(apiService.get).mockResolvedValue({ data: { count: 4 } } as never);
 
     expect(await fetchUnreadCount()).toBe(4);
-    expect(apiService.get).toHaveBeenCalledWith(NOTIFICATIONS_URLS.unreadCount, { signal: undefined, skipFeedbackInterceptor: true });
+    expect(apiService.get).toHaveBeenCalledWith(NOTIFICATIONS_URLS.unreadCount, {
+      signal: undefined,
+      skipFeedbackInterceptor: true,
+    });
   });
 
   it("should post the read marks to their endpoints", async () => {

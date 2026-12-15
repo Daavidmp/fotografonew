@@ -36,11 +36,15 @@ export interface SubscriptionView {
 
 /** A price is only formatted when there is one; `null` is "to be defined". */
 function priceLabel(cents: number | null, perKey: string, i18n: PlansI18n): string {
-  return cents === null ? i18n.t("plans.priceTbd") : i18n.t(perKey, { price: i18n.n(cents / CENTS, "currency") });
+  return cents === null
+    ? i18n.t("plans.priceTbd")
+    : i18n.t(perKey, { price: i18n.n(cents / CENTS, "currency") });
 }
 
 function quotaLabel(quota: number | null, i18n: I18nLike): string {
-  return quota === null ? i18n.t("plans.unlimited") : i18n.t("plans.quota", { count: quota }, quota);
+  return quota === null
+    ? i18n.t("plans.unlimited")
+    : i18n.t("plans.quota", { count: quota }, quota);
 }
 
 export function toPlanView(dto: PlanDto, i18n: PlansI18n): PlanView {
@@ -63,8 +67,10 @@ export function toSubscriptionView(dto: SubscriptionDto, i18n: I18nLike): Subscr
   const isFree = dto.id === null;
   const date = (value: string) => (i18n.d ? i18n.d(value, "long") : value);
   let periodLabel = "";
-  if (dto.status === "TRIALING" && dto.trialEndsAt) periodLabel = i18n.t("plans.current.trialEnds", { date: date(dto.trialEndsAt) });
-  else if (dto.currentPeriodEnd) periodLabel = i18n.t("plans.current.periodEnd", { date: date(dto.currentPeriodEnd) });
+  if (dto.status === "TRIALING" && dto.trialEndsAt)
+    periodLabel = i18n.t("plans.current.trialEnds", { date: date(dto.trialEndsAt) });
+  else if (dto.currentPeriodEnd)
+    periodLabel = i18n.t("plans.current.periodEnd", { date: date(dto.currentPeriodEnd) });
   const live = dto.status === "TRIALING" || dto.status === "ACTIVE" || dto.status === "PAST_DUE";
   return {
     planName: isFree ? i18n.t("plans.current.free") : dto.planName,
@@ -87,8 +93,10 @@ export interface InlineMessage {
 /** Why starting the trial did not work: 402 and 409 are explained, anything else is a generic failure. */
 export function startErrorMessage(error: unknown, i18n: I18nLike): InlineMessage {
   const status = errorStatus(error);
-  if (status === HTTP_PAYMENT_REQUIRED) return { tone: "info", text: i18n.t("plans.messages.paymentUnavailable") };
-  if (status === HTTP_CONFLICT) return { tone: "info", text: i18n.t("plans.messages.alreadySubscribed") };
+  if (status === HTTP_PAYMENT_REQUIRED)
+    return { tone: "info", text: i18n.t("plans.messages.paymentUnavailable") };
+  if (status === HTTP_CONFLICT)
+    return { tone: "info", text: i18n.t("plans.messages.alreadySubscribed") };
   return { tone: "error", text: i18n.t("plans.messages.failed") };
 }
 

@@ -9,7 +9,11 @@ const props = defineProps<{ reference: ReferenceCardView; testidPrefix: string }
 </script>
 
 <template>
-  <UiCard :to="`/references/${props.reference.id}`" :padded="false" :testid-prefix="props.testidPrefix">
+  <UiCard
+    :to="`/references/${props.reference.id}`"
+    :padded="false"
+    :testid-prefix="props.testidPrefix"
+  >
     <div class="relative aspect-[4/3] overflow-hidden rounded-t-card bg-surface-overlay">
       <img
         :src="props.reference.imageUrl"
@@ -29,11 +33,23 @@ const props = defineProps<{ reference: ReferenceCardView; testidPrefix: string }
     </div>
     <div class="flex flex-col gap-2 p-4">
       <div class="flex flex-wrap gap-2">
-        <UiBadge tone="accent" :testid-prefix="`${props.testidPrefix}-kind`">{{ props.reference.kindLabel }}</UiBadge>
-        <UiBadge :testid-prefix="`${props.testidPrefix}-difficulty`">{{ props.reference.difficultyLabel }}</UiBadge>
+        <UiBadge tone="accent" :testid-prefix="`${props.testidPrefix}-kind`">{{
+          props.reference.kindLabel
+        }}</UiBadge>
+        <UiBadge :testid-prefix="`${props.testidPrefix}-difficulty`">{{
+          props.reference.difficultyLabel
+        }}</UiBadge>
       </div>
-      <h3 :data-testid="`${props.testidPrefix}-title-txt`" class="line-clamp-2 text-base font-semibold">{{ props.reference.title }}</h3>
-      <p :data-testid="`${props.testidPrefix}-description-txt`" class="line-clamp-2 text-sm text-text-secondary">
+      <h3
+        :data-testid="`${props.testidPrefix}-title-txt`"
+        class="line-clamp-2 text-base font-semibold"
+      >
+        {{ props.reference.title }}
+      </h3>
+      <p
+        :data-testid="`${props.testidPrefix}-description-txt`"
+        class="line-clamp-2 text-sm text-text-secondary"
+      >
         {{ props.reference.description }}
       </p>
     </div>

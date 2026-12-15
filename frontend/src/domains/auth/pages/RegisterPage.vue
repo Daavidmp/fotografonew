@@ -39,7 +39,12 @@ const experiences = computed(() => experienceOptions({ t, te }));
           testid-prefix="auth--page--register-name"
         />
       </UiField>
-      <UiField for="register-email" :label="$t('auth.fields.email')" :error="fieldErrors.email" testid-prefix="auth--page--register-email">
+      <UiField
+        for="register-email"
+        :label="$t('auth.fields.email')"
+        :error="fieldErrors.email"
+        testid-prefix="auth--page--register-email"
+      >
         <UiInput
           id="register-email"
           v-model="values.email"
@@ -65,15 +70,35 @@ const experiences = computed(() => experienceOptions({ t, te }));
           testid-prefix="auth--page--register-password"
         />
       </UiField>
-      <UiField for="register-level" :label="$t('auth.fields.experience')" testid-prefix="auth--page--register-level">
-        <UiSelect id="register-level" v-model="values.experienceLevel" :options="experiences" testid-prefix="auth--page--register-level" />
+      <UiField
+        for="register-level"
+        :label="$t('auth.fields.experience')"
+        testid-prefix="auth--page--register-level"
+      >
+        <UiSelect
+          id="register-level"
+          v-model="values.experienceLevel"
+          :options="experiences"
+          testid-prefix="auth--page--register-level"
+        />
       </UiField>
 
-      <p v-if="submitError" role="alert" data-testid="auth--page--register-error-txt" class="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger">
+      <p
+        v-if="submitError"
+        role="alert"
+        data-testid="auth--page--register-error-txt"
+        class="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger"
+      >
         {{ submitError }}
       </p>
 
-      <UiButton type="submit" size="lg" block :loading="isLoading" testid-prefix="auth--page--register-submit">
+      <UiButton
+        type="submit"
+        size="lg"
+        block
+        :loading="isLoading"
+        testid-prefix="auth--page--register-submit"
+      >
         {{ $t("auth.register.submit") }}
       </UiButton>
     </form>

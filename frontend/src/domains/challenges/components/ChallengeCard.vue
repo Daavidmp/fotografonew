@@ -20,15 +20,28 @@ const props = defineProps<{ challenge: ChallengeCardView; testidPrefix: string }
         class="aspect-video w-full rounded-control object-cover"
       />
       <div class="flex flex-wrap items-center gap-2">
-        <UiBadge tone="accent" :testid-prefix="`${props.testidPrefix}-category`">{{ props.challenge.categoryLabel }}</UiBadge>
-        <UiBadge tone="warning" :testid-prefix="`${props.testidPrefix}-xp`">{{ props.challenge.xpLabel }}</UiBadge>
-        <UiBadge v-if="props.challenge.submitted" tone="success" :testid-prefix="`${props.testidPrefix}-submitted`">
+        <UiBadge tone="accent" :testid-prefix="`${props.testidPrefix}-category`">{{
+          props.challenge.categoryLabel
+        }}</UiBadge>
+        <UiBadge tone="warning" :testid-prefix="`${props.testidPrefix}-xp`">{{
+          props.challenge.xpLabel
+        }}</UiBadge>
+        <UiBadge
+          v-if="props.challenge.submitted"
+          tone="success"
+          :testid-prefix="`${props.testidPrefix}-submitted`"
+        >
           <UiIcon name="check" :size="12" />
           {{ $t("challenges.submitted") }}
         </UiBadge>
       </div>
-      <h3 :data-testid="`${props.testidPrefix}-title-txt`" class="text-base font-semibold">{{ props.challenge.title }}</h3>
-      <p :data-testid="`${props.testidPrefix}-description-txt`" class="line-clamp-3 text-sm text-text-secondary">
+      <h3 :data-testid="`${props.testidPrefix}-title-txt`" class="text-base font-semibold">
+        {{ props.challenge.title }}
+      </h3>
+      <p
+        :data-testid="`${props.testidPrefix}-description-txt`"
+        class="line-clamp-3 text-sm text-text-secondary"
+      >
         {{ props.challenge.description }}
       </p>
       <p

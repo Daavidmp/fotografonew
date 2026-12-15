@@ -21,6 +21,8 @@ withDefaults(
     :data-testid="`${testidPrefix}-select`"
     class="h-11 w-full rounded-control border border-border-strong bg-surface-card px-3 text-sm text-text-primary focus:border-accent focus:outline-none disabled:opacity-50"
   >
-    <option v-for="option in options" :key="option.id" :value="option.id">{{ option.label }}</option>
+    <option v-for="option in options" :key="option.id" :value="option.id">
+      {{ option.label }}
+    </option>
   </select>
 </template>

@@ -1,7 +1,7 @@
 import { onBeforeUnmount, onMounted } from "vue";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
 import { useAuthenticationStore } from "~/shared/stores/authentication";
-import { connectChat, disconnectChat } from "../services/chatConnection";
+import { connectChat, disconnectChat } from "../services/chatConnection.service";
 import { useChatStore } from "../stores/chat.store";
 
 /**

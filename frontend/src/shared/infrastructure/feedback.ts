@@ -23,10 +23,12 @@ export function useDispatcher(fn: FeedbackDispatch): void {
   dispatch = fn;
 }
 
+/** @public The success toast of the feedback API (see CLAUDE.md, rule 6). */
 export function ok(text: string, params?: Record<string, unknown>): void {
   dispatch?.({ text, status: FEEDBACK.OK, params });
 }
 
+/** @public The warning toast of the feedback API (see CLAUDE.md, rule 6). */
 export function warning(text: string, params?: Record<string, unknown>): void {
   dispatch?.({ text, status: FEEDBACK.ALERT, params });
 }

@@ -3,7 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiService, type ApiError } from "./httpClient";
 
 function jsonResponse(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
 }
 
 describe("ApiService", () => {
@@ -21,7 +24,9 @@ describe("ApiService", () => {
   it("should repeat the key for an array param and skip empty values when building the query", async () => {
     fetchMock.mockResolvedValue(jsonResponse({}));
 
-    await api.get("/api/things", { params: { topic: ["A", "B"], q: undefined, page: 0, empty: null } });
+    await api.get("/api/things", {
+      params: { topic: ["A", "B"], q: undefined, page: 0, empty: null },
+    });
 
     expect(fetchMock.mock.calls[0]![0]).toBe("/api/things?topic=A&topic=B&page=0");
   });
@@ -81,14 +86,18 @@ describe("ApiService", () => {
       throw init.signal?.reason ?? new DOMException("aborted", "AbortError");
     });
 
-    const error = await api.get("/api/things", { signal: controller.signal }).catch((e: unknown) => e);
+    const error = await api
+      .get("/api/things", { signal: controller.signal })
+      .catch((e: unknown) => e);
 
     expect(api.isCancel(error)).toBe(true);
   });
 
   it("should let onRequest change the config before sending", async () => {
     fetchMock.mockResolvedValue(jsonResponse({}));
-    api.subscribe({ onRequest: (config) => ({ ...config, headers: { ...config.headers, "X-Test": "1" } }) });
+    api.subscribe({
+      onRequest: (config) => ({ ...config, headers: { ...config.headers, "X-Test": "1" } }),
+    });
 
     await api.get("/api/things");
 

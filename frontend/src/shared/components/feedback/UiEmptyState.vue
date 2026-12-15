@@ -21,7 +21,11 @@ withDefaults(
       <UiIcon :name="icon" :size="24" />
     </span>
     <p :data-testid="`${testidPrefix}-title-txt`" class="text-base font-semibold">{{ title }}</p>
-    <p v-if="description" :data-testid="`${testidPrefix}-description-txt`" class="max-w-sm text-sm text-text-secondary">
+    <p
+      v-if="description"
+      :data-testid="`${testidPrefix}-description-txt`"
+      class="max-w-sm text-sm text-text-secondary"
+    >
       {{ description }}
     </p>
     <slot />

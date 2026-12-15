@@ -1,7 +1,11 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { loadLocaleMessages } from "~/shared/i18n";
-import { AVAILABLE_LOCALES, persistLocale, type SupportedLocale } from "~/shared/i18n/localePreference";
+import {
+  AVAILABLE_LOCALES,
+  persistLocale,
+  type SupportedLocale,
+} from "~/shared/i18n/localePreference";
 import * as i18nService from "~/shared/infrastructure/i18n";
 
 /** The language choices and the switch: load the messages, apply the locale, remember it for the next visit. */

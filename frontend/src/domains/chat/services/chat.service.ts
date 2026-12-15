@@ -48,7 +48,9 @@ export interface SendMessagePayload {
 }
 
 export async function fetchConversations(page = 0, size = 50): Promise<ConversationDto[]> {
-  return (await apiService.get<ConversationDto[]>(CHAT_URLS.conversations, { params: { page, size } })).data;
+  return (
+    await apiService.get<ConversationDto[]>(CHAT_URLS.conversations, { params: { page, size } })
+  ).data;
 }
 
 /**
@@ -65,13 +67,20 @@ export async function openDirectConversation(userId: string): Promise<Conversati
   ).data;
 }
 
-export async function fetchConversationByCorrection(correctionId: string): Promise<ConversationDto> {
+export async function fetchConversationByCorrection(
+  correctionId: string,
+): Promise<ConversationDto> {
   return (await apiService.get<ConversationDto>(CHAT_URLS.byCorrection(correctionId))).data;
 }
 
 /** Newest first; `before` is the id of the oldest message already held. */
-export async function fetchMessages(id: string, before?: string, size?: number): Promise<MessageDto[]> {
-  return (await apiService.get<MessageDto[]>(CHAT_URLS.messages(id), { params: { before, size } })).data;
+export async function fetchMessages(
+  id: string,
+  before?: string,
+  size?: number,
+): Promise<MessageDto[]> {
+  return (await apiService.get<MessageDto[]>(CHAT_URLS.messages(id), { params: { before, size } }))
+    .data;
 }
 
 export async function sendMessage(id: string, payload: SendMessagePayload): Promise<MessageDto> {

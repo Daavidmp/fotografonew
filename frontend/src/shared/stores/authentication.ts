@@ -1,7 +1,11 @@
 import { computed, ref } from "vue";
 import { defineStore } from "pinia";
 import { ROLE } from "~/shared/constants/constants";
-import { clearRefreshToken, readRefreshToken, saveRefreshToken } from "~/shared/infrastructure/tokenStorage";
+import {
+  clearRefreshToken,
+  readRefreshToken,
+  saveRefreshToken,
+} from "~/shared/infrastructure/tokenStorage";
 import { push } from "~/shared/infrastructure/navigation";
 import * as authService from "~/shared/services/auth.service";
 import type { RegisterPayload, SessionDto, UserDto } from "~/shared/services/auth.service";
@@ -21,7 +25,9 @@ export const useAuthenticationStore = defineStore("authentication", () => {
 
   // ── Getters ──
   const isAuthenticated = computed(() => accessToken.value !== null);
-  const isStaff = computed(() => userInfo.value?.roles.some((role) => STAFF_ROLES.includes(role)) ?? false);
+  const isStaff = computed(
+    () => userInfo.value?.roles.some((role) => STAFF_ROLES.includes(role)) ?? false,
+  );
   const isAdmin = computed(() => userInfo.value?.roles.includes(ROLE.ADMIN) ?? false);
 
   // ── Actions ──
@@ -87,5 +93,16 @@ export const useAuthenticationStore = defineStore("authentication", () => {
     await push("/login");
   }
 
-  return { accessToken, userInfo, isAuthenticated, isStaff, isAdmin, login, register, refreshToken, verify, logout };
+  return {
+    accessToken,
+    userInfo,
+    isAuthenticated,
+    isStaff,
+    isAdmin,
+    login,
+    register,
+    refreshToken,
+    verify,
+    logout,
+  };
 });

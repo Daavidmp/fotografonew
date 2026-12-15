@@ -25,7 +25,12 @@ export interface PhotoWithUrlDto extends PhotoDto {
 export async function uploadPhoto(file: File, signal?: AbortSignal): Promise<PhotoDto> {
   const body = new FormData();
   body.append("file", file);
-  return (await apiService.post<PhotoDto>(PHOTOS_URLS.collection, body, { signal, skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<PhotoDto>(PHOTOS_URLS.collection, body, {
+      signal,
+      skipFeedbackInterceptor: true,
+    })
+  ).data;
 }
 
 export async function fetchPhoto(id: string): Promise<PhotoWithUrlDto> {

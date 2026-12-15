@@ -11,11 +11,26 @@ import ChallengeSubmissionCard from "../components/ChallengeSubmissionCard.vue";
 import { useChallengeCatalogue } from "../composables/useChallengeCatalogue";
 
 const catalogue = useChallengeCatalogue();
-const { tab, tabs, category, categoryOptions, cards, submissions, hasMore, isLoading, hasError, isLoadingMore } = catalogue;
+const {
+  tab,
+  tabs,
+  category,
+  categoryOptions,
+  cards,
+  submissions,
+  hasMore,
+  isLoading,
+  hasError,
+  isLoadingMore,
+} = catalogue;
 </script>
 
 <template>
-  <LayoutPage :title="$t('challenges.title')" :subtitle="$t('challenges.subtitle')" testid-prefix="challenges--page">
+  <LayoutPage
+    :title="$t('challenges.title')"
+    :subtitle="$t('challenges.subtitle')"
+    testid-prefix="challenges--page"
+  >
     <ChallengeDailyCard v-if="tab === 'all'" />
 
     <FeatureTabs v-model="tab" :tabs="tabs" testid-prefix="challenges--page--tabs" />
@@ -26,7 +41,12 @@ const { tab, tabs, category, categoryOptions, cards, submissions, hasMore, isLoa
       for="challenges-filter-category"
       testid-prefix="challenges--page--category-field"
     >
-      <UiSelect id="challenges-filter-category" v-model="category" :options="categoryOptions" testid-prefix="challenges--page--category" />
+      <UiSelect
+        id="challenges-filter-category"
+        v-model="category"
+        :options="categoryOptions"
+        testid-prefix="challenges--page--category"
+      />
     </UiField>
 
     <FeatureAsyncState
@@ -37,18 +57,37 @@ const { tab, tabs, category, categoryOptions, cards, submissions, hasMore, isLoa
       testid-prefix="challenges--page--state"
       @retry="catalogue.reload()"
     >
-      <ul v-if="tab === 'mine'" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="challenges--page--submissions-misc">
+      <ul
+        v-if="tab === 'mine'"
+        class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        data-testid="challenges--page--submissions-misc"
+      >
         <li v-for="submission in submissions" :key="submission.id">
-          <ChallengeSubmissionCard :submission="submission" :testid-prefix="`challenges--page--submission-${submission.id}`" />
+          <ChallengeSubmissionCard
+            :submission="submission"
+            :testid-prefix="`challenges--page--submission-${submission.id}`"
+          />
         </li>
       </ul>
-      <ul v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="challenges--page--grid-misc">
+      <ul
+        v-else
+        class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        data-testid="challenges--page--grid-misc"
+      >
         <li v-for="challenge in cards" :key="challenge.id">
-          <ChallengeCard :challenge="challenge" :testid-prefix="`challenges--page--item-${challenge.id}`" />
+          <ChallengeCard
+            :challenge="challenge"
+            :testid-prefix="`challenges--page--item-${challenge.id}`"
+          />
         </li>
       </ul>
       <div v-if="hasMore" class="flex justify-center">
-        <UiButton variant="secondary" :loading="isLoadingMore" testid-prefix="challenges--page--load-more" @click="catalogue.loadMore()">
+        <UiButton
+          variant="secondary"
+          :loading="isLoadingMore"
+          testid-prefix="challenges--page--load-more"
+          @click="catalogue.loadMore()"
+        >
           {{ $t("generic.actions.loadMore") }}
         </UiButton>
       </div>

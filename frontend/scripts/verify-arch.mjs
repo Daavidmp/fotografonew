@@ -37,12 +37,21 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "
 const SRC = join(ROOT, "src");
 const DOMAINS = join(SRC, "domains");
 
-const KIND_FOLDERS = ["components", "composables", "pages", "services", "stores", "transformers", "lib"];
+const KIND_FOLDERS = [
+  "components",
+  "composables",
+  "pages",
+  "services",
+  "stores",
+  "transformers",
+  "lib",
+];
 const KEBAB_CASE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/;
 
 const problems = [];
-const report = (rule, file, message) => problems.push(`[${rule}] ${relative(ROOT, file).split(sep).join("/")}: ${message}`);
+const report = (rule, file, message) =>
+  problems.push(`[${rule}] ${relative(ROOT, file).split(sep).join("/")}: ${message}`);
 
 function walk(dir) {
   if (!existsSync(dir)) return [];
@@ -56,7 +65,11 @@ const isSpec = (file) => file.endsWith(".spec.ts");
 const rel = (file) => relative(SRC, file).split(sep).join("/");
 const files = walk(SRC);
 const source = (file) => readFileSync(file, "utf8");
-const pascal = (kebab) => kebab.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
+const pascal = (kebab) =>
+  kebab
+    .split("-")
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join("");
 
 const domains = existsSync(DOMAINS)
   ? readdirSync(DOMAINS).filter((entry) => statSync(join(DOMAINS, entry)).isDirectory())
@@ -66,16 +79,30 @@ const domains = existsSync(DOMAINS)
 for (const domain of domains) {
   const dir = join(DOMAINS, domain);
   if (!KEBAB_CASE.test(domain)) report("naming", dir, "domain folders are kebab-case");
-  if (!existsSync(join(dir, "index.ts"))) report("index", dir, "a domain exposes a public-API barrel index.ts");
+  if (!existsSync(join(dir, "index.ts")))
+    report("index", dir, "a domain exposes a public-API barrel index.ts");
 
-  const rootFiles = [`index.ts`, `${domain}.routes.ts`, `${domain}.routes.spec.ts`, `${domain}.arch.json`];
+  const rootFiles = [
+    `index.ts`,
+    `${domain}.routes.ts`,
+    `${domain}.routes.spec.ts`,
+    `${domain}.arch.json`,
+  ];
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
     const isDir = statSync(full).isDirectory();
     if (isDir && !KIND_FOLDERS.includes(entry)) {
-      report("domain-root", full, `unknown folder; a domain splits into ${KIND_FOLDERS.join(", ")}`);
+      report(
+        "domain-root",
+        full,
+        `unknown folder; a domain splits into ${KIND_FOLDERS.join(", ")}`,
+      );
     } else if (!isDir && !rootFiles.includes(entry) && !entry.endsWith(".routes.ts")) {
-      report("domain-root", full, "a domain root holds only index.ts, <domain>.routes.ts and <domain>.arch.json");
+      report(
+        "domain-root",
+        full,
+        "a domain root holds only index.ts, <domain>.routes.ts and <domain>.arch.json",
+      );
     }
   }
 }
@@ -95,7 +122,8 @@ for (const file of files.filter((f) => f.startsWith(DOMAINS) && !isSpec(f))) {
   if (shape && rest.length > 0 && !shape.test(basename(file))) {
     report("folder-kind", file, `${kind}/ holds ${shape.expected}`);
   }
-  if (kind === "components" && /Page\.vue$/.test(file)) report("folder-kind", file, "a page belongs in pages/");
+  if (kind === "components" && /Page\.vue$/.test(file))
+    report("folder-kind", file, "a page belongs in pages/");
 }
 
 // ── Naming and prefixes ──────────────────────────────────────────────────────────────────────────
@@ -104,7 +132,11 @@ for (const file of files.filter((f) => f.endsWith(".vue"))) {
   if (!PASCAL_CASE.test(name)) report("naming", file, ".vue files are PascalCase");
 
   if (name.startsWith("The") && !rel(file).startsWith("app/components/")) {
-    report("the-prefix", file, "The* is single-instance app chrome, allowed only in src/app/components");
+    report(
+      "the-prefix",
+      file,
+      "The* is single-instance app chrome, allowed only in src/app/components",
+    );
   }
   if (rel(file).startsWith("shared/components/") && !/^(Ui|Layout|Feature)[A-Z]/.test(name)) {
     report("shared-prefix", file, "kernel components are Ui*, Layout* or Feature*");
@@ -112,15 +144,25 @@ for (const file of files.filter((f) => f.endsWith(".vue"))) {
   if (file.startsWith(DOMAINS)) {
     const domain = rel(file).split("/")[1];
     if (/^(Ui|Layout|Feature)[A-Z]/.test(name)) {
-      report("agnostic-prefix", file, "Ui*/Layout*/Feature* name the agnostic layer; a domain component knows the product");
+      report(
+        "agnostic-prefix",
+        file,
+        "Ui*/Layout*/Feature* name the agnostic layer; a domain component knows the product",
+      );
     }
     if (!/Page$/.test(name)) {
       const archFile = join(DOMAINS, domain, `${domain}.arch.json`);
-      const subsystems = existsSync(archFile) ? Object.keys(JSON.parse(source(archFile)).subsystems ?? {}) : [];
+      const subsystems = existsSync(archFile)
+        ? Object.keys(JSON.parse(source(archFile)).subsystems ?? {})
+        : [];
       const stem = pascal(domain);
       const groups = [stem, stem.replace(/ies$/, "y"), stem.replace(/s$/, ""), ...subsystems];
       if (!groups.some((group) => name.startsWith(group))) {
-        report("group-prefix", file, `start the name with ${groups[0]} (or a subsystem declared in ${domain}.arch.json)`);
+        report(
+          "group-prefix",
+          file,
+          `start the name with ${groups[0]} (or a subsystem declared in ${domain}.arch.json)`,
+        );
       }
     }
   }
@@ -131,27 +173,42 @@ for (const file of files.filter((f) => /\.(ts|vue)$/.test(f))) {
   const text = source(file);
   const where = rel(file);
 
-  if (/export\s+\*\s+from/.test(text)) report("no-star-export", file, "a barrel enumerates what it publishes");
+  if (/export\s+\*\s+from/.test(text))
+    report("no-star-export", file, "a barrel enumerates what it publishes");
 
   if (!isSpec(file)) {
     if (/console\.log\(/.test(text)) report("no-console-log", file, "remove the debug log");
-    if (/defineStore\(\s*["'][^"']+["']\s*,\s*\{/.test(text)) report("store-setup", file, "use the setup-store shape");
+    if (/defineStore\(\s*["'][^"']+["']\s*,\s*\{/.test(text))
+      report("store-setup", file, "use the setup-store shape");
     if (/#[0-9a-fA-F]{6}\b/.test(text) && !where.endsWith("styles/colors.css")) {
       report("palette", file, "a hex colour lives only in shared/styles/colors.css");
     }
   }
 
-  const importsHttpClient = [...text.matchAll(/import\s+(?:type\s+)?([^;]*?)\s+from\s+["']~\/shared\/services\/httpClient["']/g)];
+  const importsHttpClient = [
+    ...text.matchAll(
+      /import\s+(?:type\s+)?([^;]*?)\s+from\s+["']~\/shared\/services\/httpClient["']/g,
+    ),
+  ];
   for (const [, specifier] of importsHttpClient) {
     const onlyCancellation = specifier.replace(/\s/g, "") === "{isRequestCancelled}";
     const isTypeOnly = /^type\s|^\{\s*type\s/.test(specifier.trim());
     const allowed =
-      /(^|\/)services\//.test(where) || where === "app/plugins/interceptors.ts" || isSpec(file) || onlyCancellation || isTypeOnly;
+      /(^|\/)services\//.test(where) ||
+      where === "app/plugins/interceptors.ts" ||
+      isSpec(file) ||
+      onlyCancellation ||
+      isTypeOnly;
     if (!allowed) report("http-via-service", file, "only a service module imports the HTTP client");
   }
 
   const isServiceModule = /(^|\/)services\//.test(where);
-  if (!isSpec(file) && !isServiceModule && /["'`]\/api\//.test(text) && where !== "app/plugins/interceptors.ts") {
+  if (
+    !isSpec(file) &&
+    !isServiceModule &&
+    /["'`]\/api\//.test(text) &&
+    where !== "app/plugins/interceptors.ts"
+  ) {
     report("endpoint-private", file, "an endpoint path lives only in its service module");
   }
 
@@ -165,8 +222,14 @@ for (const file of files.filter((f) => /\.(ts|vue)$/.test(f))) {
 // ── Locales: es and en carry the same namespaces and the same keys ──────────────────────────────
 const localeDir = join(SRC, "shared", "locales");
 const flatten = (value, prefix = "") =>
-  Object.entries(value).flatMap(([key, v]) => (v && typeof v === "object" ? flatten(v, `${prefix}${key}.`) : [`${prefix}${key}`]));
-const namespaces = new Set(["es", "en"].flatMap((lang) => (existsSync(join(localeDir, lang)) ? readdirSync(join(localeDir, lang)) : [])));
+  Object.entries(value).flatMap(([key, v]) =>
+    v && typeof v === "object" ? flatten(v, `${prefix}${key}.`) : [`${prefix}${key}`],
+  );
+const namespaces = new Set(
+  ["es", "en"].flatMap((lang) =>
+    existsSync(join(localeDir, lang)) ? readdirSync(join(localeDir, lang)) : [],
+  ),
+);
 for (const namespace of namespaces) {
   const [es, en] = ["es", "en"].map((lang) => join(localeDir, lang, namespace));
   if (!existsSync(es) || !existsSync(en)) {
@@ -184,7 +247,8 @@ const navigation = join(SRC, "app", "navigation.ts");
 if (existsSync(navigation)) {
   const ids = [...source(navigation).matchAll(/\bid:\s*"([^"]+)"/g)].map((m) => m[1]);
   const duplicated = ids.filter((id, index) => ids.indexOf(id) !== index);
-  for (const id of new Set(duplicated)) report("unique-nav-id", navigation, `duplicate navigation id "${id}"`);
+  for (const id of new Set(duplicated))
+    report("unique-nav-id", navigation, `duplicate navigation id "${id}"`);
 }
 
 if (problems.length > 0) {

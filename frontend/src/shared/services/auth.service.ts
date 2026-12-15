@@ -45,7 +45,8 @@ export async function login(payload: { email: string; password: string }): Promi
 }
 
 export async function refresh(refreshToken: string): Promise<SessionDto> {
-  return (await apiService.post<SessionDto>(AUTH_URLS.refresh, { refreshToken }, INLINE_ERRORS)).data;
+  return (await apiService.post<SessionDto>(AUTH_URLS.refresh, { refreshToken }, INLINE_ERRORS))
+    .data;
 }
 
 export async function logout(refreshToken: string): Promise<void> {

@@ -20,12 +20,23 @@ export function useTeachers() {
     page.value = nextPage;
   });
 
-  const cards = computed(() => teachers.value.map((dto) => toTeacherCardView(dto, { t, te, d, n })));
+  const cards = computed(() =>
+    teachers.value.map((dto) => toTeacherCardView(dto, { t, te, d, n })),
+  );
   const topics = computed(() => topicOptions({ t, te }));
 
   const load = () => execute(0);
   const loadMore = () => execute(page.value + 1);
   watch(topic, load);
 
-  return { topic, topics, cards, hasMore, isLoading, hasError: computed(() => error.value !== null), load, loadMore };
+  return {
+    topic,
+    topics,
+    cards,
+    hasMore,
+    isLoading,
+    hasError: computed(() => error.value !== null),
+    load,
+    loadMore,
+  };
 }

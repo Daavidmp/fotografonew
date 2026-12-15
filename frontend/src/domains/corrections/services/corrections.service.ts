@@ -104,11 +104,15 @@ export async function requestCorrection(payload: RequestCorrectionPayload): Prom
 }
 
 export async function fetchMine(page: number, size: number): Promise<CorrectionSummaryDto[]> {
-  return (await apiService.get<CorrectionSummaryDto[]>(CORRECTIONS_URLS.mine, { params: { page, size } })).data;
+  return (
+    await apiService.get<CorrectionSummaryDto[]>(CORRECTIONS_URLS.mine, { params: { page, size } })
+  ).data;
 }
 
 export async function fetchQueue(page: number, size: number): Promise<CorrectionSummaryDto[]> {
-  return (await apiService.get<CorrectionSummaryDto[]>(CORRECTIONS_URLS.queue, { params: { page, size } })).data;
+  return (
+    await apiService.get<CorrectionSummaryDto[]>(CORRECTIONS_URLS.queue, { params: { page, size } })
+  ).data;
 }
 
 export async function fetchCorrection(id: string): Promise<CorrectionDto> {
@@ -124,7 +128,10 @@ export async function acceptCorrection(id: string): Promise<CorrectionDto> {
   ).data;
 }
 
-export async function completeCorrection(id: string, payload: CompleteCorrectionPayload): Promise<CorrectionDto> {
+export async function completeCorrection(
+  id: string,
+  payload: CompleteCorrectionPayload,
+): Promise<CorrectionDto> {
   return (await apiService.post<CorrectionDto>(CORRECTIONS_URLS.complete(id), payload)).data;
 }
 

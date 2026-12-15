@@ -22,7 +22,9 @@ export function useAgendaProfile() {
   const { profile } = storeToRefs(store);
 
   const values = reactive<ProfileFormValues>(emptyProfileForm());
-  const fieldErrors = ref<Partial<Record<"headline" | "priceEuros" | "sessionMinutes", string>>>({});
+  const fieldErrors = ref<Partial<Record<"headline" | "priceEuros" | "sessionMinutes", string>>>(
+    {},
+  );
   const saved = ref(false);
 
   watch(profile, (dto) => {
@@ -35,8 +37,12 @@ export function useAgendaProfile() {
     saved.value = true;
   });
 
-  const hasError = computed(() => load.error.value !== null && errorStatus(load.error.value) !== HTTP_NOT_FOUND);
-  const saveError = computed(() => (save.error.value ? agendaErrorMessage(save.error.value, { t, te }) : null));
+  const hasError = computed(
+    () => load.error.value !== null && errorStatus(load.error.value) !== HTTP_NOT_FOUND,
+  );
+  const saveError = computed(() =>
+    save.error.value ? agendaErrorMessage(save.error.value, { t, te }) : null,
+  );
 
   async function submit(): Promise<void> {
     saved.value = false;
@@ -46,8 +52,21 @@ export function useAgendaProfile() {
   }
 
   function toggleTopic(code: string): void {
-    values.topics = values.topics.includes(code) ? values.topics.filter((topic) => topic !== code) : [...values.topics, code];
+    values.topics = values.topics.includes(code)
+      ? values.topics.filter((topic) => topic !== code)
+      : [...values.topics, code];
   }
 
-  return { values, fieldErrors, saved, isLoading: load.isLoading, hasError, load: load.execute, isSaving: save.isLoading, saveError, submit, toggleTopic };
+  return {
+    values,
+    fieldErrors,
+    saved,
+    isLoading: load.isLoading,
+    hasError,
+    load: load.execute,
+    isSaving: save.isLoading,
+    saveError,
+    submit,
+    toggleTopic,
+  };
 }

@@ -17,7 +17,11 @@ export function useConversationList() {
 
   const conversations = computed(() =>
     store.conversations.map((dto) =>
-      toConversationView(dto, { meId: authentication.userInfo?.id ?? null, nameOf: (id) => directory.nameOf(id), i18n: { t, te, d } }),
+      toConversationView(dto, {
+        meId: authentication.userInfo?.id ?? null,
+        nameOf: (id) => directory.nameOf(id),
+        i18n: { t, te, d },
+      }),
     ),
   );
 

@@ -3,7 +3,13 @@ import { useI18n } from "vue-i18n";
 import { storeToRefs } from "pinia";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
 import { useAgendaStore } from "../stores/agenda.store";
-import { agendaErrorMessage, toIntervals, toSlotRows, validateDrafts, type SlotDraft } from "../transformers/agenda.transformer";
+import {
+  agendaErrorMessage,
+  toIntervals,
+  toSlotRows,
+  validateDrafts,
+  type SlotDraft,
+} from "../transformers/agenda.transformer";
 
 /** Publishing one or several slots (rows of start/end), listing the future ones and deleting the free ones. */
 export function useAgendaSlots() {

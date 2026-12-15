@@ -22,7 +22,9 @@ export function useTeacherProfile(teacherId: () => string) {
   const bookings = useBookingsStore();
   const { teacher } = storeToRefs(teachers);
 
-  const profile = computed(() => (teacher.value ? toTeacherProfileView(teacher.value, { t, te, d, n }) : null));
+  const profile = computed(() =>
+    teacher.value ? toTeacherProfileView(teacher.value, { t, te, d, n }) : null,
+  );
 
   const load = useAsyncState(() => teachers.loadTeacher(teacherId()));
   const refresh = useAsyncState(() => teachers.refreshTeacher(teacherId()));
@@ -34,7 +36,9 @@ export function useTeacherProfile(teacherId: () => string) {
     const created = await bookings.book(selected.value!.id, note.value.trim() || null);
     await push({ path: "/bookings", query: { highlight: created.id } });
   });
-  const bookError = computed(() => (booking.error.value ? bookErrorMessage(booking.error.value, { t, te }) : null));
+  const bookError = computed(() =>
+    booking.error.value ? bookErrorMessage(booking.error.value, { t, te }) : null,
+  );
 
   function select(slot: SelectedSlot): void {
     booking.error.value = null;

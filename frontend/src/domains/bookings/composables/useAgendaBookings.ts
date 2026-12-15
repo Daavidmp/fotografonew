@@ -12,7 +12,9 @@ export function useAgendaBookings() {
   const store = useAgendaStore();
   const { bookings } = storeToRefs(store);
 
-  const views = computed(() => bookings.value.map((dto) => toBookingView(dto, "teacher", { t, te, d, n })));
+  const views = computed(() =>
+    bookings.value.map((dto) => toBookingView(dto, "teacher", { t, te, d, n })),
+  );
 
   const load = useAsyncState(() => store.loadBookings());
   const complete = useAsyncState((id: string) => store.complete(id));

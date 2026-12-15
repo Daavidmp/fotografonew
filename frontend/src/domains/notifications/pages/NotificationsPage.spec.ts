@@ -10,7 +10,10 @@ vi.mock("~/shared/services/httpClient", () => ({ isRequestCancelled: () => false
 vi.mock("~/shared/services/auth.service");
 vi.mock("~/shared/infrastructure/navigation", () => ({ push: vi.fn(() => Promise.resolve()) }));
 
-const notification = (id: string, over: Partial<service.NotificationDto> = {}): service.NotificationDto => ({
+const notification = (
+  id: string,
+  over: Partial<service.NotificationDto> = {},
+): service.NotificationDto => ({
   id,
   type: "CORRECTION_READY",
   title: `Título ${id}`,
@@ -32,13 +35,18 @@ describe("NotificationsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(service.fetchUnreadCount).mockResolvedValue(2);
-    vi.mocked(service.fetchNotifications).mockResolvedValue([notification("n1"), notification("n2", { read: true })]);
+    vi.mocked(service.fetchNotifications).mockResolvedValue([
+      notification("n1"),
+      notification("n2", { read: true }),
+    ]);
   });
 
   it("should list the notifications and tell unread from read", async () => {
     const wrapper = await mountPage();
 
-    expect(wrapper.find('[data-testid="notifications--item-n1-title-txt"]').text()).toBe("Título n1");
+    expect(wrapper.find('[data-testid="notifications--item-n1-title-txt"]').text()).toBe(
+      "Título n1",
+    );
     expect(wrapper.find('[data-testid="notifications--item-n1-unread-misc"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="notifications--item-n2-unread-misc"]').exists()).toBe(false);
   });
@@ -54,7 +62,9 @@ describe("NotificationsPage", () => {
   });
 
   it("should not call the backend again for one already read, and not navigate when there is no target", async () => {
-    vi.mocked(service.fetchNotifications).mockResolvedValue([notification("n3", { read: true, type: "OTHER", data: null })]);
+    vi.mocked(service.fetchNotifications).mockResolvedValue([
+      notification("n3", { read: true, type: "OTHER", data: null }),
+    ]);
     const wrapper = await mountPage();
 
     await wrapper.find('[data-testid="notifications--item-n3-btn"]').trigger("click");

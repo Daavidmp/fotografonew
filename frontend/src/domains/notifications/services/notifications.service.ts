@@ -21,13 +21,26 @@ export interface NotificationDto {
   createdAt: string;
 }
 
-export async function fetchNotifications(unreadOnly: boolean, page: number, size: number): Promise<NotificationDto[]> {
-  return (await apiService.get<NotificationDto[]>(NOTIFICATIONS_URLS.collection, { params: { unreadOnly, page, size } })).data;
+export async function fetchNotifications(
+  unreadOnly: boolean,
+  page: number,
+  size: number,
+): Promise<NotificationDto[]> {
+  return (
+    await apiService.get<NotificationDto[]>(NOTIFICATIONS_URLS.collection, {
+      params: { unreadOnly, page, size },
+    })
+  ).data;
 }
 
 /** The bell polls this; a failed poll must not toast every minute. */
 export async function fetchUnreadCount(signal?: AbortSignal): Promise<number> {
-  return (await apiService.get<{ count: number }>(NOTIFICATIONS_URLS.unreadCount, { signal, skipFeedbackInterceptor: true })).data.count;
+  return (
+    await apiService.get<{ count: number }>(NOTIFICATIONS_URLS.unreadCount, {
+      signal,
+      skipFeedbackInterceptor: true,
+    })
+  ).data.count;
 }
 
 export async function markNotificationRead(id: string): Promise<void> {

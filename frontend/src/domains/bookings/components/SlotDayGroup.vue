@@ -9,7 +9,10 @@ const emit = defineEmits<{ select: [slot: { id: string; label: string }] }>();
 
 <template>
   <div class="flex flex-col gap-2" :data-testid="`teacher--slots--day-${props.day.key}-misc`">
-    <h3 :data-testid="`teacher--slots--day-${props.day.key}-title-txt`" class="text-sm font-semibold capitalize text-text-secondary">
+    <h3
+      :data-testid="`teacher--slots--day-${props.day.key}-title-txt`"
+      class="text-sm font-semibold capitalize text-text-secondary"
+    >
       {{ props.day.label }}
     </h3>
     <div class="flex flex-wrap gap-2">

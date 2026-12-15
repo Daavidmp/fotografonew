@@ -9,7 +9,18 @@ import BookingCard from "../components/BookingCard.vue";
 import { useMyBookings } from "../composables/useMyBookings";
 
 const route = useRoute();
-const { views, isLoading, hasError, load, cancelTarget, askCancel, dismissCancel, confirmCancel, isCancelling, cancelError } = useMyBookings();
+const {
+  views,
+  isLoading,
+  hasError,
+  load,
+  cancelTarget,
+  askCancel,
+  dismissCancel,
+  confirmCancel,
+  isCancelling,
+  cancelError,
+} = useMyBookings();
 
 onMounted(load);
 </script>
@@ -17,7 +28,12 @@ onMounted(load);
 <template>
   <LayoutPage :title="$t('bookings.list.title')" testid-prefix="bookings--page">
     <template #actions>
-      <UiButton variant="secondary" size="sm" :to="{ name: 'teachers' }" testid-prefix="bookings--page--find-teacher">
+      <UiButton
+        variant="secondary"
+        size="sm"
+        :to="{ name: 'teachers' }"
+        testid-prefix="bookings--page--find-teacher"
+      >
         {{ $t("bookings.list.findTeacher") }}
       </UiButton>
     </template>
@@ -31,7 +47,13 @@ onMounted(load);
       @retry="load"
     >
       <div class="flex flex-col gap-4" data-testid="bookings--page--list-misc">
-        <BookingCard v-for="booking in views" :key="booking.id" :booking="booking" :highlighted="route.query.highlight === booking.id" @cancel="askCancel" />
+        <BookingCard
+          v-for="booking in views"
+          :key="booking.id"
+          :booking="booking"
+          :highlighted="route.query.highlight === booking.id"
+          @cancel="askCancel"
+        />
       </div>
     </FeatureAsyncState>
 

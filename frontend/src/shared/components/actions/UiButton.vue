@@ -32,7 +32,8 @@ const props = withDefaults(
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-hover",
-  secondary: "bg-surface-raised text-text-primary border border-border-strong hover:bg-surface-overlay",
+  secondary:
+    "bg-surface-raised text-text-primary border border-border-strong hover:bg-surface-overlay",
   ghost: "text-text-secondary hover:bg-surface-raised hover:text-text-primary",
   danger: "bg-danger-soft text-danger border border-danger/40 hover:bg-danger/20",
 };

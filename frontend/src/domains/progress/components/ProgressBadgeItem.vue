@@ -16,11 +16,20 @@ defineProps<{ badge: BadgeView }>();
         <UiIcon :name="badge.icon" :size="20" />
       </span>
       <div class="min-w-0">
-        <p :data-testid="`progress--badge-${badge.code}-name-txt`" class="text-sm font-semibold">{{ badge.name }}</p>
-        <p :data-testid="`progress--badge-${badge.code}-description-txt`" class="text-xs text-text-secondary">
+        <p :data-testid="`progress--badge-${badge.code}-name-txt`" class="text-sm font-semibold">
+          {{ badge.name }}
+        </p>
+        <p
+          :data-testid="`progress--badge-${badge.code}-description-txt`"
+          class="text-xs text-text-secondary"
+        >
           {{ badge.description }}
         </p>
-        <p v-if="badge.earned" :data-testid="`progress--badge-${badge.code}-date-txt`" class="mt-1 text-xs text-text-muted">
+        <p
+          v-if="badge.earned"
+          :data-testid="`progress--badge-${badge.code}-date-txt`"
+          class="mt-1 text-xs text-text-muted"
+        >
           {{ badge.earnedLabel }}
         </p>
       </div>

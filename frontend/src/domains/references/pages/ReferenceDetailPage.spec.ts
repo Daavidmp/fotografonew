@@ -37,7 +37,8 @@ async function mountPage() {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("ReferenceDetailPage", () => {
   beforeEach(() => {
@@ -55,7 +56,10 @@ describe("ReferenceDetailPage", () => {
         { aspect: "LIGHT", body: "Contraluz" },
       ],
     });
-    vi.mocked(service.fetchMyAttempts).mockResolvedValue([attempt("a1", "r1"), attempt("a2", "other")]);
+    vi.mocked(service.fetchMyAttempts).mockResolvedValue([
+      attempt("a1", "r1"),
+      attempt("a2", "other"),
+    ]);
   });
 
   it("should group the guides by aspect and list only my attempts at this reference", async () => {
@@ -78,19 +82,29 @@ describe("ReferenceDetailPage", () => {
   });
 
   it("should send the attempt, show the XP earned and reload my attempts", async () => {
-    vi.mocked(service.postAttempt).mockResolvedValue({ id: "n", referenceId: "r1", photoId: "p1", xpAwarded: 50, createdAt: "" });
+    vi.mocked(service.postAttempt).mockResolvedValue({
+      id: "n",
+      referenceId: "r1",
+      photoId: "p1",
+      xpAwarded: 50,
+      createdAt: "",
+    });
     const wrapper = await mountPage();
 
     await byId(wrapper, "picker-stub").trigger("click");
     await flushPromises();
 
     expect(service.postAttempt).toHaveBeenCalledWith("r1", "p1");
-    expect(byId(wrapper, "references--attempt--xp-txt").text()).toBe("¡Intento enviado! Has ganado 50 XP.");
+    expect(byId(wrapper, "references--attempt--xp-txt").text()).toBe(
+      "¡Intento enviado! Has ganado 50 XP.",
+    );
     expect(service.fetchMyAttempts).toHaveBeenCalledTimes(2);
   });
 
   it("should show the backend's reason inline when the attempt is refused", async () => {
-    vi.mocked(service.postAttempt).mockRejectedValue({ response: { status: 422, data: { detail: "Foto no válida" } } });
+    vi.mocked(service.postAttempt).mockRejectedValue({
+      response: { status: 422, data: { detail: "Foto no válida" } },
+    });
     const wrapper = await mountPage();
 
     await byId(wrapper, "picker-stub").trigger("click");

@@ -8,7 +8,13 @@ vi.mock("../services/progress.service");
 vi.mock("~/shared/services/httpClient", () => ({ isRequestCancelled: () => false }));
 vi.mock("~/shared/services/auth.service");
 
-const entry = (id: number) => ({ id, amount: 10, sourceType: "CHALLENGE", sourceId: null, createdAt: "2026-12-01T10:00:00Z" });
+const entry = (id: number) => ({
+  id,
+  amount: 10,
+  sourceType: "CHALLENGE",
+  sourceId: null,
+  createdAt: "2026-12-01T10:00:00Z",
+});
 
 describe("ProgressPage", () => {
   beforeEach(() => {
@@ -18,8 +24,18 @@ describe("ProgressPage", () => {
       level: { number: 1, name: "Novato", minXp: 0, nextLevelMinXp: 100 },
       xpToNextLevel: 80,
       streakDays: 0,
-      badges: [{ code: "FIRST", name: "Primera foto", description: "d", icon: "camera", awardedAt: "2026-12-01T00:00:00Z" }],
-      availableBadges: [{ code: "STREAK_7", name: "Constante", description: "d", icon: "flame", awardedAt: null }],
+      badges: [
+        {
+          code: "FIRST",
+          name: "Primera foto",
+          description: "d",
+          icon: "camera",
+          awardedAt: "2026-12-01T00:00:00Z",
+        },
+      ],
+      availableBadges: [
+        { code: "STREAK_7", name: "Constante", description: "d", icon: "flame", awardedAt: null },
+      ],
     });
   });
 
@@ -29,7 +45,9 @@ describe("ProgressPage", () => {
     await flushPromises();
 
     expect(wrapper.find('[data-testid="progress--page--level-name-txt"]').text()).toBe("Novato");
-    expect(wrapper.find('[data-testid="progress--badge-FIRST-name-txt"]').text()).toBe("Primera foto");
+    expect(wrapper.find('[data-testid="progress--badge-FIRST-name-txt"]').text()).toBe(
+      "Primera foto",
+    );
     expect(wrapper.find('[data-testid="progress--badge-STREAK_7-date-txt"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="progress--xp-entry-1-source-txt"]').text()).toBe("Reto");
     expect(wrapper.find('[data-testid="progress--xp-list--more-btn"]').exists()).toBe(false);

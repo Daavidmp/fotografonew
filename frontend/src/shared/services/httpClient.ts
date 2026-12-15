@@ -68,7 +68,11 @@ export class ApiService {
     return this.request<T>({ ...config, url, method: "GET" });
   }
 
-  post<T>(url: string, data?: unknown, config: Omit<RequestConfig, "url" | "method" | "data"> = {}) {
+  post<T>(
+    url: string,
+    data?: unknown,
+    config: Omit<RequestConfig, "url" | "method" | "data"> = {},
+  ) {
     return this.request<T>({ ...config, url, method: "POST", data });
   }
 
@@ -76,7 +80,11 @@ export class ApiService {
     return this.request<T>({ ...config, url, method: "PUT", data });
   }
 
-  patch<T>(url: string, data?: unknown, config: Omit<RequestConfig, "url" | "method" | "data"> = {}) {
+  patch<T>(
+    url: string,
+    data?: unknown,
+    config: Omit<RequestConfig, "url" | "method" | "data"> = {},
+  ) {
     return this.request<T>({ ...config, url, method: "PATCH", data });
   }
 
@@ -144,7 +152,11 @@ export class ApiService {
       response = await fetch(buildUrl(config.url, config.params), {
         method: config.method ?? "GET",
         headers,
-        body: hasJsonBody ? JSON.stringify(config.data) : isForm ? (config.data as FormData) : undefined,
+        body: hasJsonBody
+          ? JSON.stringify(config.data)
+          : isForm
+            ? (config.data as FormData)
+            : undefined,
         signal,
       });
     } catch (cause) {
@@ -154,7 +166,7 @@ export class ApiService {
     }
 
     const result: ApiResponse<T> = {
-      data: await parseBody(response) as T,
+      data: (await parseBody(response)) as T,
       status: response.status,
       headers: Object.fromEntries(response.headers.entries()),
       config,

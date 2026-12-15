@@ -14,7 +14,9 @@ export function useContinueLessons() {
   const { continueList } = storeToRefs(store);
   const { execute, isLoading, error } = useAsyncState(() => store.loadContinue());
 
-  const cards = computed(() => continueList.value.slice(0, MAX_CONTINUE).map((item) => toLessonCard(item, { t, te, d })));
+  const cards = computed(() =>
+    continueList.value.slice(0, MAX_CONTINUE).map((item) => toLessonCard(item, { t, te, d })),
+  );
 
   onMounted(() => void execute());
 

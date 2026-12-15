@@ -10,18 +10,35 @@ defineEmits<{ cancel: [] }>();
 
 <template>
   <UiCard testid-prefix="plans--current">
-    <h2 data-testid="plans--current--title-txt" class="text-sm text-text-secondary">{{ $t("plans.current.title") }}</h2>
+    <h2 data-testid="plans--current--title-txt" class="text-sm text-text-secondary">
+      {{ $t("plans.current.title") }}
+    </h2>
     <div class="mt-1 flex flex-wrap items-center gap-2">
-      <p data-testid="plans--current--name-txt" class="text-xl font-bold">{{ subscription.planName }}</p>
-      <UiBadge v-if="subscription.statusLabel" tone="accent" testid-prefix="plans--current--status">{{ subscription.statusLabel }}</UiBadge>
+      <p data-testid="plans--current--name-txt" class="text-xl font-bold">
+        {{ subscription.planName }}
+      </p>
+      <UiBadge
+        v-if="subscription.statusLabel"
+        tone="accent"
+        testid-prefix="plans--current--status"
+        >{{ subscription.statusLabel }}</UiBadge
+      >
     </div>
     <p data-testid="plans--current--quota-txt" class="mt-2 text-sm text-text-secondary">
       {{ $t("plans.corrections") }}: {{ subscription.quotaLabel }}
     </p>
-    <p v-if="subscription.periodLabel" data-testid="plans--current--period-txt" class="text-sm text-text-secondary">
+    <p
+      v-if="subscription.periodLabel"
+      data-testid="plans--current--period-txt"
+      class="text-sm text-text-secondary"
+    >
       {{ subscription.periodLabel }}
     </p>
-    <p v-if="subscription.isCancelling" data-testid="plans--current--cancelling-txt" class="mt-2 text-sm text-warning">
+    <p
+      v-if="subscription.isCancelling"
+      data-testid="plans--current--cancelling-txt"
+      class="mt-2 text-sm text-warning"
+    >
       {{ $t("plans.current.cancelling") }}
     </p>
     <UiButton

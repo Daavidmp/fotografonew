@@ -4,7 +4,10 @@ import * as chatService from "../services/chat.service";
 import ChatOpenButton from "./ChatOpenButton.vue";
 
 const push = vi.fn(() => Promise.resolve());
-vi.mock("vue-router", async (importOriginal) => ({ ...(await importOriginal<typeof import("vue-router")>()), useRouter: () => ({ push }) }));
+vi.mock("vue-router", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("vue-router")>()),
+  useRouter: () => ({ push }),
+}));
 vi.mock("../services/chat.service");
 vi.mock("~/shared/services/httpClient", () => ({ isRequestCancelled: () => false }));
 
@@ -41,12 +44,16 @@ describe("ChatOpenButton", () => {
 
   it("should warn inline and stay put when a direct chat is forbidden", async () => {
     vi.mocked(chatService.openDirectConversation).mockRejectedValue({ response: { status: 403 } });
-    const wrapper = mount(ChatOpenButton, { props: { userId: "u2", testidPrefix: "bookings--card--chat" } });
+    const wrapper = mount(ChatOpenButton, {
+      props: { userId: "u2", testidPrefix: "bookings--card--chat" },
+    });
 
     await wrapper.find('[data-testid="bookings--card--chat-btn"]').trigger("click");
     await flushPromises();
 
-    expect(wrapper.find('[data-testid="bookings--card--chat--forbidden-txt"]').text()).toContain("equipo");
+    expect(wrapper.find('[data-testid="bookings--card--chat--forbidden-txt"]').text()).toContain(
+      "equipo",
+    );
     expect(push).not.toHaveBeenCalled();
   });
 });

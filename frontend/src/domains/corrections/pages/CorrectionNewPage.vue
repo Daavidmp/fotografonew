@@ -9,8 +9,19 @@ import CorrectionPhotoMarks from "../components/CorrectionPhotoMarks.vue";
 import { useCorrectionRequest } from "../composables/useCorrectionRequest";
 import { MAX_MARKS, MAX_NOTE_LENGTH } from "../transformers/corrections.transformer";
 
-const { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, toggleTopic, addMark, removeMark, submit } =
-  useCorrectionRequest();
+const {
+  photo,
+  values,
+  topics,
+  photoMissing,
+  quotaMessage,
+  isLoading,
+  setPhoto,
+  toggleTopic,
+  addMark,
+  removeMark,
+  submit,
+} = useCorrectionRequest();
 </script>
 
 <template>
@@ -22,12 +33,16 @@ const { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, 
   >
     <form class="flex flex-col gap-6" novalidate @submit.prevent="submit">
       <UiCard testid-prefix="corrections--new--photo">
-        <h2 data-testid="corrections--new--photo-title-txt" class="mb-3 text-base font-semibold">{{ $t("corrections.new.photo") }}</h2>
+        <h2 data-testid="corrections--new--photo-title-txt" class="mb-3 text-base font-semibold">
+          {{ $t("corrections.new.photo") }}
+        </h2>
         <CorrectionPhotoMarks
           v-if="photo"
           interactive
           :ratio="photo.width / photo.height"
-          :student-markers="values.marks.map((mark, index) => ({ label: String(index + 1), ...mark }))"
+          :student-markers="
+            values.marks.map((mark, index) => ({ label: String(index + 1), ...mark }))
+          "
           class="mb-3 max-h-[70vh] max-w-2xl"
           testid-prefix="corrections--new--marks"
           @place="addMark($event.x, $event.y)"
@@ -39,13 +54,20 @@ const { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, 
           testid-prefix="corrections--new--picker"
           @uploaded="setPhoto"
         />
-        <p v-if="photoMissing" role="alert" data-testid="corrections--new--photo-error-txt" class="mt-2 text-sm text-danger">
+        <p
+          v-if="photoMissing"
+          role="alert"
+          data-testid="corrections--new--photo-error-txt"
+          class="mt-2 text-sm text-danger"
+        >
           {{ $t("corrections.new.photoRequired") }}
         </p>
       </UiCard>
 
       <UiCard v-if="photo" testid-prefix="corrections--new--marks-card">
-        <h2 data-testid="corrections--new--marks-title-txt" class="text-base font-semibold">{{ $t("corrections.new.marks") }}</h2>
+        <h2 data-testid="corrections--new--marks-title-txt" class="text-base font-semibold">
+          {{ $t("corrections.new.marks") }}
+        </h2>
         <p data-testid="corrections--new--marks-hint-txt" class="mt-1 text-sm text-text-secondary">
           {{ $t("corrections.new.marksHint", { max: MAX_MARKS }) }}
         </p>
@@ -64,9 +86,17 @@ const { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, 
       </UiCard>
 
       <UiCard testid-prefix="corrections--new--topics-card">
-        <h2 data-testid="corrections--new--topics-title-txt" class="text-base font-semibold">{{ $t("corrections.new.topics") }}</h2>
-        <p data-testid="corrections--new--topics-hint-txt" class="mt-1 text-sm text-text-secondary">{{ $t("corrections.new.topicsHint") }}</p>
-        <div class="mt-3 flex flex-wrap gap-2" data-testid="corrections--new--topics-tags" role="group">
+        <h2 data-testid="corrections--new--topics-title-txt" class="text-base font-semibold">
+          {{ $t("corrections.new.topics") }}
+        </h2>
+        <p data-testid="corrections--new--topics-hint-txt" class="mt-1 text-sm text-text-secondary">
+          {{ $t("corrections.new.topicsHint") }}
+        </p>
+        <div
+          class="mt-3 flex flex-wrap gap-2"
+          data-testid="corrections--new--topics-tags"
+          role="group"
+        >
           <button
             v-for="topic in topics"
             :key="topic.id"
@@ -87,8 +117,18 @@ const { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, 
       </UiCard>
 
       <UiCard testid-prefix="corrections--new--note-card">
-        <UiField for="correction-note" :label="$t('corrections.new.note')" :hint="$t('corrections.new.noteHint', { max: MAX_NOTE_LENGTH })" testid-prefix="corrections--new--note">
-          <UiTextarea id="correction-note" v-model="values.note" :maxlength="MAX_NOTE_LENGTH" testid-prefix="corrections--new--note" />
+        <UiField
+          for="correction-note"
+          :label="$t('corrections.new.note')"
+          :hint="$t('corrections.new.noteHint', { max: MAX_NOTE_LENGTH })"
+          testid-prefix="corrections--new--note"
+        >
+          <UiTextarea
+            id="correction-note"
+            v-model="values.note"
+            :maxlength="MAX_NOTE_LENGTH"
+            testid-prefix="corrections--new--note"
+          />
         </UiField>
       </UiCard>
 
@@ -99,10 +139,18 @@ const { photo, values, topics, photoMissing, quotaMessage, isLoading, setPhoto, 
         class="flex flex-col gap-2 rounded-card bg-warning-soft px-4 py-3 text-sm text-warning sm:flex-row sm:items-center sm:justify-between"
       >
         <p data-testid="corrections--new--quota-txt">{{ quotaMessage }}</p>
-        <UiButton to="/plans" size="sm" testid-prefix="corrections--new--quota-plans">{{ $t("corrections.new.seePlans") }}</UiButton>
+        <UiButton to="/plans" size="sm" testid-prefix="corrections--new--quota-plans">{{
+          $t("corrections.new.seePlans")
+        }}</UiButton>
       </div>
 
-      <UiButton type="submit" size="lg" block :loading="isLoading" testid-prefix="corrections--new--submit">
+      <UiButton
+        type="submit"
+        size="lg"
+        block
+        :loading="isLoading"
+        testid-prefix="corrections--new--submit"
+      >
         {{ $t("corrections.new.submit") }}
       </UiButton>
     </form>

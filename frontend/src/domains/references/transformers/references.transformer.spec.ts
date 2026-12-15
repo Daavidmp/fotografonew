@@ -1,9 +1,20 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import type { ReferenceDetailDto } from "../services/references.service";
-import { attemptErrorMessage, toAttemptView, toDifficultyOptions, toKindOptions, toReferenceCard, toReferenceDetail } from "./references.transformer";
+import {
+  attemptErrorMessage,
+  toAttemptView,
+  toDifficultyOptions,
+  toKindOptions,
+  toReferenceCard,
+  toReferenceDetail,
+} from "./references.transformer";
 
-const i18n: I18nLike = { t: (key) => key, te: () => true, d: (value, format) => `${String(value)}|${format}` };
+const i18n: I18nLike = {
+  t: (key) => key,
+  te: () => true,
+  d: (value, format) => `${String(value)}|${format}`,
+};
 
 const dto: ReferenceDetailDto = {
   id: "r1",
@@ -39,17 +50,38 @@ describe("references transformer", () => {
 
   it("should format the date of an attempt and keep a missing photo as null", () => {
     expect(
-      toAttemptView({ id: "a", referenceId: "r1", referenceTitle: "T", photoId: "p", photoUrl: null, photoUrlExpiresAt: null, createdAt: "2026-12-01" }, i18n),
+      toAttemptView(
+        {
+          id: "a",
+          referenceId: "r1",
+          referenceTitle: "T",
+          photoId: "p",
+          photoUrl: null,
+          photoUrlExpiresAt: null,
+          createdAt: "2026-12-01",
+        },
+        i18n,
+      ),
     ).toEqual({ id: "a", photoUrl: null, createdLabel: "2026-12-01|dateTime" });
   });
 
   it("should offer the three kinds and three difficulties", () => {
-    expect(toKindOptions(i18n).map((option) => option.id)).toEqual(["FILM", "PAINTING", "PHOTOGRAPHER"]);
-    expect(toDifficultyOptions(i18n).map((option) => option.id)).toEqual(["BEGINNER", "INTERMEDIATE", "ADVANCED"]);
+    expect(toKindOptions(i18n).map((option) => option.id)).toEqual([
+      "FILM",
+      "PAINTING",
+      "PHOTOGRAPHER",
+    ]);
+    expect(toDifficultyOptions(i18n).map((option) => option.id)).toEqual([
+      "BEGINNER",
+      "INTERMEDIATE",
+      "ADVANCED",
+    ]);
   });
 
   it("should prefer the backend's explanation for a refused attempt", () => {
-    expect(attemptErrorMessage({ response: { status: 422, data: { detail: "Foto no válida" } } }, i18n)).toBe("Foto no válida");
+    expect(
+      attemptErrorMessage({ response: { status: 422, data: { detail: "Foto no válida" } } }, i18n),
+    ).toBe("Foto no válida");
     expect(attemptErrorMessage(new Error("x"), i18n)).toBe("references.errors.attempt");
   });
 });

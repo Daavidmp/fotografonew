@@ -65,11 +65,19 @@ export interface PageParams {
 }
 
 export async function fetchReferences(params: ReferencesParams): Promise<ReferenceSummaryDto[]> {
-  return (await apiService.get<ReferenceSummaryDto[]>(REFERENCES_URLS.collection, { params: { ...params } })).data;
+  return (
+    await apiService.get<ReferenceSummaryDto[]>(REFERENCES_URLS.collection, {
+      params: { ...params },
+    })
+  ).data;
 }
 
 export async function fetchFavoriteReferences(params: PageParams): Promise<ReferenceSummaryDto[]> {
-  return (await apiService.get<ReferenceSummaryDto[]>(REFERENCES_URLS.favorites, { params: { ...params } })).data;
+  return (
+    await apiService.get<ReferenceSummaryDto[]>(REFERENCES_URLS.favorites, {
+      params: { ...params },
+    })
+  ).data;
 }
 
 export async function fetchReference(id: string): Promise<ReferenceDetailDto> {
@@ -77,7 +85,9 @@ export async function fetchReference(id: string): Promise<ReferenceDetailDto> {
 }
 
 export async function fetchMyAttempts(params: PageParams): Promise<MyAttemptDto[]> {
-  return (await apiService.get<MyAttemptDto[]>(REFERENCES_URLS.myAttempts, { params: { ...params } })).data;
+  return (
+    await apiService.get<MyAttemptDto[]>(REFERENCES_URLS.myAttempts, { params: { ...params } })
+  ).data;
 }
 
 export async function putReferenceFavorite(id: string): Promise<void> {
@@ -90,5 +100,11 @@ export async function deleteReferenceFavorite(id: string): Promise<void> {
 
 /** The form shows the refusal (invalid photo, unknown reference) inline, so the interceptor does not toast. */
 export async function postAttempt(id: string, photoId: string): Promise<AttemptDto> {
-  return (await apiService.post<AttemptDto>(REFERENCES_URLS.attempts(id), { photoId }, { skipFeedbackInterceptor: true })).data;
+  return (
+    await apiService.post<AttemptDto>(
+      REFERENCES_URLS.attempts(id),
+      { photoId },
+      { skipFeedbackInterceptor: true },
+    )
+  ).data;
 }

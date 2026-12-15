@@ -4,7 +4,8 @@ import type { PlanDto, SubscriptionDto } from "../services/plans.service";
 import { startErrorMessage, toPlanView, toSubscriptionView } from "./plans.transformer";
 
 const i18n = {
-  t: (key: string, named?: Record<string, unknown>) => (named ? `${key}:${JSON.stringify(named)}` : key),
+  t: (key: string, named?: Record<string, unknown>) =>
+    named ? `${key}:${JSON.stringify(named)}` : key,
   te: () => true,
   d: (value: Date | number | string, format?: string) => `${format}(${String(value)})`,
   n: (value: number, format: string) => `${format}(${value})`,
@@ -49,7 +50,9 @@ describe("plans.transformer", () => {
 
   it("should call a null quota unlimited and a number a monthly allowance", () => {
     expect(toPlanView(plan(), i18n).quotaLabel).toBe("plans.unlimited");
-    expect(toPlanView(plan({ monthlyCorrectionQuota: 1 }), i18n).quotaLabel).toBe('plans.quota:{"count":1}');
+    expect(toPlanView(plan({ monthlyCorrectionQuota: 1 }), i18n).quotaLabel).toBe(
+      'plans.quota:{"count":1}',
+    );
   });
 
   it("should let only a paid plan with a trial be tried", () => {
@@ -58,9 +61,26 @@ describe("plans.transformer", () => {
   });
 
   it("should treat a subscription without id as the effective free plan with nothing to cancel", () => {
-    const view = toSubscriptionView(subscription({ id: null, planCode: "FREE", status: null, trialEndsAt: null, currentPeriodEnd: null, premium: false }), i18n);
+    const view = toSubscriptionView(
+      subscription({
+        id: null,
+        planCode: "FREE",
+        status: null,
+        trialEndsAt: null,
+        currentPeriodEnd: null,
+        premium: false,
+      }),
+      i18n,
+    );
 
-    expect(view).toMatchObject({ isFree: true, planName: "plans.current.free", statusLabel: "", periodLabel: "", canCancel: false, hasLiveSubscription: false });
+    expect(view).toMatchObject({
+      isFree: true,
+      planName: "plans.current.free",
+      statusLabel: "",
+      periodLabel: "",
+      canCancel: false,
+      hasLiveSubscription: false,
+    });
   });
 
   it("should show the trial end while trialing and allow cancelling once", () => {
@@ -68,7 +88,10 @@ describe("plans.transformer", () => {
 
     expect(view.periodLabel).toContain("long(2026-12-22");
     expect(view.canCancel).toBe(true);
-    expect(toSubscriptionView(subscription({ cancelAtPeriodEnd: true }), i18n)).toMatchObject({ canCancel: false, isCancelling: true });
+    expect(toSubscriptionView(subscription({ cancelAtPeriodEnd: true }), i18n)).toMatchObject({
+      canCancel: false,
+      isCancelling: true,
+    });
   });
 
   it.each([

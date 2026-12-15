@@ -16,10 +16,15 @@ vi.mock("vue-router", async (original) => ({
   useRoute: () => ({ params: { id: "c1" } }),
 }));
 vi.mock("~/domains/chat", () => ({
-  ChatOpenButton: { props: ["correctionId"], template: `<button data-testid="chat-stub">{{ correctionId }}</button>` },
+  ChatOpenButton: {
+    props: ["correctionId"],
+    template: `<button data-testid="chat-stub">{{ correctionId }}</button>`,
+  },
 }));
 vi.mock("~/shared/services/users.service", () => ({
-  fetchPublicProfiles: vi.fn(async (ids: string[]) => ids.map((id) => ({ id, displayName: `Nombre ${id}`, staff: false, active: true }))),
+  fetchPublicProfiles: vi.fn(async (ids: string[]) =>
+    ids.map((id) => ({ id, displayName: `Nombre ${id}`, staff: false, active: true })),
+  ),
 }));
 vi.mock("~/shared/services/auth.service");
 vi.mock("~/shared/infrastructure/navigation", () => ({ push: vi.fn(() => Promise.resolve()) }));
@@ -47,13 +52,21 @@ async function mountAs(userId: string, dto: service.CorrectionDto) {
   setActivePinia(pinia);
   const authentication = useAuthenticationStore();
   authentication.accessToken = "a";
-  authentication.userInfo = { id: userId, email: "", displayName: "Yo", experienceLevel: null, roles: ["STUDENT"], createdAt: "" };
+  authentication.userInfo = {
+    id: userId,
+    email: "",
+    displayName: "Yo",
+    experienceLevel: null,
+    roles: ["STUDENT"],
+    createdAt: "",
+  };
   const wrapper = mount(CorrectionDetailPage, { global: { plugins: [pinia] } });
   await flushPromises();
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountAs>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountAs>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("CorrectionDetailPage", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -61,7 +74,9 @@ describe("CorrectionDetailPage", () => {
   it("should show the photo, marks, topics, note and status of a pending request", async () => {
     const wrapper = await mountAs("s1", base);
 
-    expect(byId(wrapper, "corrections--detail--photo-misc").attributes("src")).toBe("https://files/p1");
+    expect(byId(wrapper, "corrections--detail--photo-misc").attributes("src")).toBe(
+      "https://files/p1",
+    );
     expect(byId(wrapper, "corrections--detail--marks-student-1-misc").exists()).toBe(true);
     expect(byId(wrapper, "corrections--detail--topics-txt").text()).toBe("Luz");
     expect(byId(wrapper, "corrections--detail--note-txt").text()).toBe("Más cielo");
@@ -95,12 +110,16 @@ describe("CorrectionDetailPage", () => {
       status: "COMPLETED",
       correctorId: "k1",
       completedAt: "2026-12-03T10:00:00Z",
-      suggestions: [{ position: 1, title: "Mueve el encuadre", detail: "A la derecha", x: 30, y: 40 }],
+      suggestions: [
+        { position: 1, title: "Mueve el encuadre", detail: "A la derecha", x: 30, y: 40 },
+      ],
       crop: { x: 1, y: 2, width: 50, height: 50 },
     });
 
     expect(byId(wrapper, "chat-stub").text()).toBe("c1");
-    expect(byId(wrapper, "corrections--detail--suggestion-1-title-txt").text()).toBe("Mueve el encuadre");
+    expect(byId(wrapper, "corrections--detail--suggestion-1-title-txt").text()).toBe(
+      "Mueve el encuadre",
+    );
     expect(byId(wrapper, "corrections--detail--marks-corrector-1-misc").exists()).toBe(true);
     expect(byId(wrapper, "corrections--detail--marks-crop-misc").exists()).toBe(true);
     expect(byId(wrapper, "corrections--detail--cancel-btn").exists()).toBe(false);
@@ -112,14 +131,20 @@ describe("CorrectionDetailPage", () => {
     const form = wrapper.find("form");
 
     await form.trigger("submit");
-    expect(byId(wrapper, "corrections--detail--deliver-item-0-title-error-txt").exists()).toBe(true);
+    expect(byId(wrapper, "corrections--detail--deliver-item-0-title-error-txt").exists()).toBe(
+      true,
+    );
     expect(service.completeCorrection).not.toHaveBeenCalled();
 
-    await byId(wrapper, "corrections--detail--deliver-item-0-title-input").setValue("Baja la exposición");
+    await byId(wrapper, "corrections--detail--deliver-item-0-title-input").setValue(
+      "Baja la exposición",
+    );
     await form.trigger("submit");
     await flushPromises();
 
-    expect(service.completeCorrection).toHaveBeenCalledWith("c1", { suggestions: [{ title: "Baja la exposición" }] });
+    expect(service.completeCorrection).toHaveBeenCalledWith("c1", {
+      suggestions: [{ title: "Baja la exposición" }],
+    });
   });
 
   it("should not show the delivery form to someone who is not the assigned corrector", async () => {

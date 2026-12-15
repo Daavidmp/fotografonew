@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import type { ChallengeSummaryDto } from "../services/challenges.service";
-import { submitErrorMessage, toCategoryOptions, toChallengeCard, toChallengeDetail, toSubmissionView } from "./challenges.transformer";
+import {
+  submitErrorMessage,
+  toCategoryOptions,
+  toChallengeCard,
+  toChallengeDetail,
+  toSubmissionView,
+} from "./challenges.transformer";
 
 const i18n: I18nLike = {
   t: (key, named) => (named ? `${key}:${JSON.stringify(named)}` : key),
@@ -45,7 +51,13 @@ describe("challenges transformer", () => {
 
   it("should keep the tips in the order received", () => {
     const view = toChallengeDetail(
-      { ...dto, tips: [{ topicCode: null, title: "1", body: "a" }, { topicCode: "LIGHT", title: "2", body: "b" }] },
+      {
+        ...dto,
+        tips: [
+          { topicCode: null, title: "1", body: "a" },
+          { topicCode: "LIGHT", title: "2", body: "b" },
+        ],
+      },
       i18n,
     );
 
@@ -54,7 +66,17 @@ describe("challenges transformer", () => {
 
   it("should translate the status and format the date of a submission", () => {
     const view = toSubmissionView(
-      { id: "s1", challengeId: "c1", challengeTitle: "T", photoId: "p", photoUrl: null, photoUrlExpiresAt: null, status: "REVIEWED", xpAwarded: 50, submittedAt: "2026-12-01" },
+      {
+        id: "s1",
+        challengeId: "c1",
+        challengeTitle: "T",
+        photoId: "p",
+        photoUrl: null,
+        photoUrlExpiresAt: null,
+        status: "REVIEWED",
+        xpAwarded: 50,
+        submittedAt: "2026-12-01",
+      },
       i18n,
     );
 
@@ -63,7 +85,14 @@ describe("challenges transformer", () => {
   });
 
   it("should list the six categories", () => {
-    expect(toCategoryOptions(i18n).map((option) => option.id)).toEqual(["PORTRAIT", "LANDSCAPE", "STREET", "NIGHT", "MACRO", "FREE"]);
+    expect(toCategoryOptions(i18n).map((option) => option.id)).toEqual([
+      "PORTRAIT",
+      "LANDSCAPE",
+      "STREET",
+      "NIGHT",
+      "MACRO",
+      "FREE",
+    ]);
   });
 
   it("should explain a refused submission by status", () => {

@@ -48,6 +48,11 @@ export async function fetchProgress(signal?: AbortSignal): Promise<ProgressDto> 
 }
 
 /** One page of the XP ledger, newest first; zero-based page. */
-export async function fetchXpEntries(page: number, size: number, signal?: AbortSignal): Promise<XpEntryDto[]> {
-  return (await apiService.get<XpEntryDto[]>(PROGRESS_URLS.xp, { params: { page, size }, signal })).data;
+export async function fetchXpEntries(
+  page: number,
+  size: number,
+  signal?: AbortSignal,
+): Promise<XpEntryDto[]> {
+  return (await apiService.get<XpEntryDto[]>(PROGRESS_URLS.xp, { params: { page, size }, signal }))
+    .data;
 }

@@ -22,7 +22,13 @@ describe("useLessonPlayer", () => {
   afterEach(() => vi.useRealTimers());
 
   function setup(video: HTMLVideoElement, resumeAt = 0) {
-    return mountComposable(() => useLessonPlayer(ref(video), () => "l1", () => resumeAt));
+    return mountComposable(() =>
+      useLessonPlayer(
+        ref(video),
+        () => "l1",
+        () => resumeAt,
+      ),
+    );
   }
 
   it("should save the position every 15 seconds while playing", async () => {

@@ -72,9 +72,11 @@ export interface CorrectionAbilities {
   canDeliver: boolean;
 }
 
-const formatDate = (value: string, i18n: I18nLike): string => (i18n.d ? i18n.d(value, "short") : value);
+const formatDate = (value: string, i18n: I18nLike): string =>
+  i18n.d ? i18n.d(value, "short") : value;
 
-const statusLabel = (status: CorrectionStatus, i18n: I18nLike): string => i18n.t(`corrections.status.${status}`);
+const statusLabel = (status: CorrectionStatus, i18n: I18nLike): string =>
+  i18n.t(`corrections.status.${status}`);
 
 const topicLabel = (topic: Topic, i18n: I18nLike): string => i18n.t(`corrections.topics.${topic}`);
 
@@ -82,7 +84,10 @@ const topicLabel = (topic: Topic, i18n: I18nLike): string => i18n.t(`corrections
 export const topicOptions = (i18n: I18nLike): { id: Topic; label: string }[] =>
   TOPICS.map((topic) => ({ id: topic, label: topicLabel(topic, i18n) }));
 
-export function toCorrectionSummaryView(dto: CorrectionSummaryDto, i18n: I18nLike): CorrectionSummaryView {
+export function toCorrectionSummaryView(
+  dto: CorrectionSummaryDto,
+  i18n: I18nLike,
+): CorrectionSummaryView {
   return {
     id: dto.id,
     photoId: dto.photoId,
@@ -122,7 +127,10 @@ export function toCorrectionDetailView(dto: CorrectionDto, i18n: I18nLike): Corr
 }
 
 /** What the signed-in person may do with a correction; the backend checks it again, this only decides what to show. */
-export function correctionAbilities(dto: CorrectionDto, userId: string | null): CorrectionAbilities {
+export function correctionAbilities(
+  dto: CorrectionDto,
+  userId: string | null,
+): CorrectionAbilities {
   const isStudent = userId !== null && dto.studentId === userId;
   const isCorrector = userId !== null && dto.correctorId === userId;
   const taken = dto.status === "IN_PROGRESS" || dto.status === "COMPLETED";
@@ -133,7 +141,8 @@ export function correctionAbilities(dto: CorrectionDto, userId: string | null): 
   };
 }
 
-export const roundPercent = (value: number): number => Math.round(Math.min(100, Math.max(0, value)) * 10) / 10;
+export const roundPercent = (value: number): number =>
+  Math.round(Math.min(100, Math.max(0, value)) * 10) / 10;
 
 export function toRequestPayload(values: {
   photoId: string;
@@ -189,7 +198,9 @@ export function validateDelivery(
   suggestions.forEach((suggestion, index) => {
     const title = suggestion.title.trim();
     if (!title || title.length > MAX_TITLE_LENGTH) {
-      (errors.titles ??= {})[index] = i18n.t("corrections.deliver.errors.title", { max: MAX_TITLE_LENGTH });
+      (errors.titles ??= {})[index] = i18n.t("corrections.deliver.errors.title", {
+        max: MAX_TITLE_LENGTH,
+      });
     }
   });
   if (crop.enabled && !parseCrop(crop)) errors.crop = i18n.t("corrections.deliver.errors.crop");
@@ -202,11 +213,15 @@ function parseCrop(crop: DraftCrop): CropDto | null {
     field.trim() === "" ? Number.NaN : Number(field),
   );
   if ([x, y, width, height].some((value) => !Number.isFinite(value))) return null;
-  if (x! < 0 || y! < 0 || width! <= 0 || height! <= 0 || x! + width! > 100 || y! + height! > 100) return null;
+  if (x! < 0 || y! < 0 || width! <= 0 || height! <= 0 || x! + width! > 100 || y! + height! > 100)
+    return null;
   return { x: x!, y: y!, width: width!, height: height! };
 }
 
-export function toCompletePayload(suggestions: DraftSuggestion[], crop: DraftCrop): CompleteCorrectionPayload {
+export function toCompletePayload(
+  suggestions: DraftSuggestion[],
+  crop: DraftCrop,
+): CompleteCorrectionPayload {
   const parsedCrop = crop.enabled ? parseCrop(crop) : null;
   return {
     suggestions: suggestions.map((suggestion) => {
@@ -214,7 +229,9 @@ export function toCompletePayload(suggestions: DraftSuggestion[], crop: DraftCro
       return {
         title: suggestion.title.trim(),
         ...(detail ? { detail } : {}),
-        ...(suggestion.x !== null && suggestion.y !== null ? { x: suggestion.x, y: suggestion.y } : {}),
+        ...(suggestion.x !== null && suggestion.y !== null
+          ? { x: suggestion.x, y: suggestion.y }
+          : {}),
       };
     }),
     ...(parsedCrop ? { crop: parsedCrop } : {}),

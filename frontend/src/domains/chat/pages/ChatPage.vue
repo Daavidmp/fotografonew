@@ -12,7 +12,11 @@ useChatConnection();
     <div class="grid gap-6 lg:grid-cols-[22rem_1fr]">
       <ChatConversationList />
       <div class="hidden lg:block">
-        <UiEmptyState icon="message-circle" :title="$t('chat.selectConversation')" testid-prefix="chat--page--select" />
+        <UiEmptyState
+          icon="message-circle"
+          :title="$t('chat.selectConversation')"
+          testid-prefix="chat--page--select"
+        />
       </div>
     </div>
   </LayoutPage>

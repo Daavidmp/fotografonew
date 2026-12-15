@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import type { LessonDetailDto, LessonItemDto } from "../services/lessons.service";
-import { formatDuration, toLessonCard, toLessonDetail, toLevelOptions, toTopicOptions } from "./lessons.transformer";
+import {
+  formatDuration,
+  toLessonCard,
+  toLessonDetail,
+  toLevelOptions,
+  toTopicOptions,
+} from "./lessons.transformer";
 
 const i18n: I18nLike = {
   t: (key) => key,
@@ -60,7 +66,10 @@ describe("lessons transformer", () => {
   });
 
   it("should show 100% when completed and 0% when never watched", () => {
-    expect(toLessonCard({ ...item, progress: { positionSeconds: 600, completed: true } }, i18n).progressPercent).toBe(100);
+    expect(
+      toLessonCard({ ...item, progress: { positionSeconds: 600, completed: true } }, i18n)
+        .progressPercent,
+    ).toBe(100);
     expect(toLessonCard({ ...item, progress: null }, i18n).progressPercent).toBe(0);
   });
 
@@ -74,11 +83,18 @@ describe("lessons transformer", () => {
   });
 
   it("should not resume a completed lesson", () => {
-    expect(toLessonDetail({ ...detail, progress: { positionSeconds: 600, completed: true } }, i18n).resumeSeconds).toBe(0);
+    expect(
+      toLessonDetail({ ...detail, progress: { positionSeconds: 600, completed: true } }, i18n)
+        .resumeSeconds,
+    ).toBe(0);
   });
 
   it("should build the level and topic options in order", () => {
-    expect(toLevelOptions(i18n).map((option) => option.id)).toEqual(["BEGINNER", "INTERMEDIATE", "ADVANCED"]);
+    expect(toLevelOptions(i18n).map((option) => option.id)).toEqual([
+      "BEGINNER",
+      "INTERMEDIATE",
+      "ADVANCED",
+    ]);
     expect(
       toTopicOptions([
         { code: "B", name: "Beta", sortOrder: 2 },

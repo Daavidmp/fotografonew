@@ -14,7 +14,16 @@ const selected = computed({
 </script>
 
 <template>
-  <UiField for="account-language" :label="$t('account.language')" testid-prefix="account--page--language">
-    <UiSelect id="account-language" v-model="selected" :options="options" testid-prefix="account--page--language" />
+  <UiField
+    for="account-language"
+    :label="$t('account.language')"
+    testid-prefix="account--page--language"
+  >
+    <UiSelect
+      id="account-language"
+      v-model="selected"
+      :options="options"
+      testid-prefix="account--page--language"
+    />
   </UiField>
 </template>

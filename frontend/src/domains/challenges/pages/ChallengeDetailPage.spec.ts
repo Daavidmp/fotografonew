@@ -45,7 +45,8 @@ async function mountPage(dto: ChallengeDetailDto) {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("ChallengeDetailPage", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -59,14 +60,23 @@ describe("ChallengeDetailPage", () => {
   });
 
   it("should show the XP earned after sending the photo", async () => {
-    vi.mocked(service.postSubmission).mockResolvedValue({ id: "s", challengeId: "c1", photoId: "p1", status: "SUBMITTED", xpAwarded: 150, submittedAt: "" });
+    vi.mocked(service.postSubmission).mockResolvedValue({
+      id: "s",
+      challengeId: "c1",
+      photoId: "p1",
+      status: "SUBMITTED",
+      xpAwarded: 150,
+      submittedAt: "",
+    });
     const wrapper = await mountPage(challenge());
 
     await byId(wrapper, "picker-stub").trigger("click");
     await flushPromises();
 
     expect(service.postSubmission).toHaveBeenCalledWith("c1", "p1");
-    expect(byId(wrapper, "challenges--submit--xp-txt").text()).toBe("¡Reto enviado! Has ganado 150 XP.");
+    expect(byId(wrapper, "challenges--submit--xp-txt").text()).toBe(
+      "¡Reto enviado! Has ganado 150 XP.",
+    );
   });
 
   it("should show the already-submitted message inline when the backend answers 409", async () => {

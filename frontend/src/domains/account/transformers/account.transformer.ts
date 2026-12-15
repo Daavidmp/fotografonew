@@ -16,7 +16,9 @@ export function toProfileView(user: UserDto, i18n: I18nLike): ProfileView {
   return {
     displayName: user.displayName,
     email: user.email,
-    roleLabels: user.roles.filter((role) => role !== STUDENT_ROLE).map((role) => i18n.t(`account.roles.${role}`)),
+    roleLabels: user.roles
+      .filter((role) => role !== STUDENT_ROLE)
+      .map((role) => i18n.t(`account.roles.${role}`)),
     experienceLabel: user.experienceLevel ? i18n.t(`auth.experience.${user.experienceLevel}`) : "",
     memberSince: i18n.d ? i18n.d(user.createdAt, "long") : user.createdAt,
   };

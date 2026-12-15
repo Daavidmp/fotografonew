@@ -10,7 +10,10 @@ vi.mock("../services/corrections.service", async (original) => ({
   fetchQueue: vi.fn(),
   acceptCorrection: vi.fn(),
 }));
-vi.mock("~/domains/photos", () => ({ PhotoImage: { template: "<i />" }, PhotoPicker: { template: "<i />" } }));
+vi.mock("~/domains/photos", () => ({
+  PhotoImage: { template: "<i />" },
+  PhotoPicker: { template: "<i />" },
+}));
 vi.mock("~/shared/infrastructure/navigation", () => ({ push: vi.fn(() => Promise.resolve()) }));
 vi.mock("~/shared/services/auth.service");
 
@@ -34,7 +37,8 @@ async function mountPage() {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("CorrectorQueuePage", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -52,7 +56,9 @@ describe("CorrectorQueuePage", () => {
 
     const wrapper = await mountPage();
 
-    expect(byId(wrapper, "corrections--queue--state-empty-title-txt").text()).toBe("No hay peticiones pendientes");
+    expect(byId(wrapper, "corrections--queue--state-empty-title-txt").text()).toBe(
+      "No hay peticiones pendientes",
+    );
   });
 
   it("should take a request and open it", async () => {
@@ -69,14 +75,18 @@ describe("CorrectorQueuePage", () => {
 
   it("should refresh the list and warn inline when another corrector took it first", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    vi.mocked(service.fetchQueue).mockResolvedValueOnce([summary("a"), summary("b")]).mockResolvedValueOnce([summary("b")]);
+    vi.mocked(service.fetchQueue)
+      .mockResolvedValueOnce([summary("a"), summary("b")])
+      .mockResolvedValueOnce([summary("b")]);
     vi.mocked(service.acceptCorrection).mockRejectedValue({ response: { status: 409 } });
     const wrapper = await mountPage();
 
     await byId(wrapper, "corrections--queue--item-a-accept-btn").trigger("click");
     await flushPromises();
 
-    expect(byId(wrapper, "corrections--queue--conflict-txt").text()).toBe("Otro corrector se te adelantó. Hemos actualizado la lista.");
+    expect(byId(wrapper, "corrections--queue--conflict-txt").text()).toBe(
+      "Otro corrector se te adelantó. Hemos actualizado la lista.",
+    );
     expect(byId(wrapper, "corrections--queue--item-a-accept-btn").exists()).toBe(false);
     expect(navigation.push).not.toHaveBeenCalled();
   });

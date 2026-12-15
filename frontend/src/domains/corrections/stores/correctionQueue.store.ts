@@ -1,7 +1,11 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 import { useSessionReset } from "~/shared/composables/useSessionReset";
-import { acceptCorrection, fetchQueue, type CorrectionSummaryDto } from "../services/corrections.service";
+import {
+  acceptCorrection,
+  fetchQueue,
+  type CorrectionSummaryDto,
+} from "../services/corrections.service";
 import { PAGE_SIZE } from "./corrections.store";
 
 /** Requests nobody has taken yet, oldest first, for correctors. */

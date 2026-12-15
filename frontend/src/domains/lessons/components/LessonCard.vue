@@ -40,17 +40,41 @@ const props = defineProps<{ lesson: LessonCardView; testidPrefix: string }>();
     </div>
     <div class="flex flex-col gap-2 p-4">
       <div class="flex flex-wrap items-center gap-2">
-        <UiBadge tone="accent" :testid-prefix="`${props.testidPrefix}-level`">{{ props.lesson.levelLabel }}</UiBadge>
-        <UiBadge v-if="props.lesson.premium" tone="warning" :testid-prefix="`${props.testidPrefix}-premium`">
+        <UiBadge tone="accent" :testid-prefix="`${props.testidPrefix}-level`">{{
+          props.lesson.levelLabel
+        }}</UiBadge>
+        <UiBadge
+          v-if="props.lesson.premium"
+          tone="warning"
+          :testid-prefix="`${props.testidPrefix}-premium`"
+        >
           {{ $t("lessons.premium") }}
         </UiBadge>
-        <UiBadge v-if="props.lesson.completed" tone="success" :testid-prefix="`${props.testidPrefix}-completed`">
+        <UiBadge
+          v-if="props.lesson.completed"
+          tone="success"
+          :testid-prefix="`${props.testidPrefix}-completed`"
+        >
           {{ $t("lessons.completed") }}
         </UiBadge>
-        <UiIcon v-if="props.lesson.favorite" name="heart" :size="16" filled class="ml-auto text-danger" />
+        <UiIcon
+          v-if="props.lesson.favorite"
+          name="heart"
+          :size="16"
+          filled
+          class="ml-auto text-danger"
+        />
       </div>
-      <h3 :data-testid="`${props.testidPrefix}-title-txt`" class="line-clamp-2 text-base font-semibold">{{ props.lesson.title }}</h3>
-      <p :data-testid="`${props.testidPrefix}-description-txt`" class="line-clamp-2 text-sm text-text-secondary">
+      <h3
+        :data-testid="`${props.testidPrefix}-title-txt`"
+        class="line-clamp-2 text-base font-semibold"
+      >
+        {{ props.lesson.title }}
+      </h3>
+      <p
+        :data-testid="`${props.testidPrefix}-description-txt`"
+        class="line-clamp-2 text-sm text-text-secondary"
+      >
         {{ props.lesson.description }}
       </p>
       <UiProgressBar

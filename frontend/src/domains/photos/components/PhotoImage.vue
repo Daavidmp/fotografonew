@@ -3,10 +3,13 @@ import { onMounted, ref, watch } from "vue";
 import { usePhotoUrlsStore } from "../stores/photoUrls.store";
 
 /** A photo known only by its id: asks for its temporary link (cached) and paints it. */
-const props = withDefaults(defineProps<{ photoId: string; alt?: string; testidPrefix?: string }>(), {
-  alt: "",
-  testidPrefix: "photo-image",
-});
+const props = withDefaults(
+  defineProps<{ photoId: string; alt?: string; testidPrefix?: string }>(),
+  {
+    alt: "",
+    testidPrefix: "photo-image",
+  },
+);
 
 const photoUrls = usePhotoUrlsStore();
 const src = ref<string | null>(null);

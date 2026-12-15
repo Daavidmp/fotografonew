@@ -45,10 +45,12 @@ Escrito por mi, a la espera de lo anterior: dashboard (pantalla de inicio que co
 
 3. QUE QUEDA
 ------------
-  [ ] Esperar a que terminen los agentes de los dominios del frontend.
-  [ ] Cablear la app: registrar las rutas de cada dominio en src/app/router/index.ts y poner la campana de
+  [x] Esperar a que terminen los agentes de los dominios del frontend (todo su trabajo esta en el repo).
+  [x] Cablear la app: registrar las rutas de cada dominio en src/app/router/index.ts y poner la campana de
       notificaciones en la barra superior.
-  [ ] Pasar todas las puertas del frontend (pnpm gates) y arreglar lo que falle.
+  [x] Pasar todas las puertas del frontend (pnpm gates): 8 en verde, 87 archivos y 395 tests (2026-12-15).
+      Arreglado: params de bookings.service, chatConnection -> chatConnection.service, testid duplicado en el
+      perfil de la agenda, "marcar todo" sin depender de la campana, formato a 100 columnas y LF (.gitattributes).
   [ ] Prueba conectada de verdad: backend real + frontend, recorriendo registro, correccion, chat en vivo, etc.
   [ ] Repasar el uso en movil (375 px) y escritorio.
   [ ] Pasar de nuevo la suite completa del backend (mvn verify).

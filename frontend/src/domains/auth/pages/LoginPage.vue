@@ -18,7 +18,12 @@ const { values, fieldErrors, submitError, isLoading, submit } = useAuthForm("log
     testid-prefix="auth--page--login"
   >
     <form class="flex flex-col gap-5" novalidate @submit.prevent="submit">
-      <UiField for="login-email" :label="$t('auth.fields.email')" :error="fieldErrors.email" testid-prefix="auth--page--login-email">
+      <UiField
+        for="login-email"
+        :label="$t('auth.fields.email')"
+        :error="fieldErrors.email"
+        testid-prefix="auth--page--login-email"
+      >
         <UiInput
           id="login-email"
           v-model="values.email"
@@ -44,11 +49,22 @@ const { values, fieldErrors, submitError, isLoading, submit } = useAuthForm("log
         />
       </UiField>
 
-      <p v-if="submitError" role="alert" data-testid="auth--page--login-error-txt" class="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger">
+      <p
+        v-if="submitError"
+        role="alert"
+        data-testid="auth--page--login-error-txt"
+        class="rounded-control bg-danger-soft px-3 py-2 text-sm text-danger"
+      >
         {{ submitError }}
       </p>
 
-      <UiButton type="submit" size="lg" block :loading="isLoading" testid-prefix="auth--page--login-submit">
+      <UiButton
+        type="submit"
+        size="lg"
+        block
+        :loading="isLoading"
+        testid-prefix="auth--page--login-submit"
+      >
         {{ $t("auth.login.submit") }}
       </UiButton>
     </form>

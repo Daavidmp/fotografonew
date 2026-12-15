@@ -20,7 +20,8 @@ function mountPage() {
   return mount(LoginPage, { global: { plugins: [pinia] } });
 }
 
-const byId = (wrapper: ReturnType<typeof mountPage>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: ReturnType<typeof mountPage>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("LoginPage", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -31,8 +32,12 @@ describe("LoginPage", () => {
     await byId(wrapper, "auth--page--login-submit-btn").trigger("submit");
     await wrapper.find("form").trigger("submit");
 
-    expect(byId(wrapper, "auth--page--login-email-error-txt").text()).toBe("Escribe un correo válido.");
-    expect(byId(wrapper, "auth--page--login-password-error-txt").text()).toBe("Escribe tu contraseña.");
+    expect(byId(wrapper, "auth--page--login-email-error-txt").text()).toBe(
+      "Escribe un correo válido.",
+    );
+    expect(byId(wrapper, "auth--page--login-password-error-txt").text()).toBe(
+      "Escribe tu contraseña.",
+    );
     expect(authService.login).not.toHaveBeenCalled();
   });
 
@@ -59,7 +64,10 @@ describe("LoginPage", () => {
     await wrapper.find("form").trigger("submit");
     await flushPromises();
 
-    expect(authService.login).toHaveBeenCalledWith({ email: "ana@mail.com", password: "clave-segura-1" });
+    expect(authService.login).toHaveBeenCalledWith({
+      email: "ana@mail.com",
+      password: "clave-segura-1",
+    });
     expect(useAuthenticationStore().isAuthenticated).toBe(true);
     expect(navigation.push).toHaveBeenCalledWith("/");
   });
@@ -74,11 +82,15 @@ describe("LoginPage", () => {
     await wrapper.find("form").trigger("submit");
     await flushPromises();
 
-    expect(byId(wrapper, "auth--page--login-error-txt").text()).toBe("Correo o contraseña incorrectos.");
+    expect(byId(wrapper, "auth--page--login-error-txt").text()).toBe(
+      "Correo o contraseña incorrectos.",
+    );
     expect(navigation.push).not.toHaveBeenCalled();
   });
 
   it("should link to the register screen", () => {
-    expect(byId(mountPage(), "auth--page--login-alternative-btn").attributes("href")).toBe("/register");
+    expect(byId(mountPage(), "auth--page--login-alternative-btn").attributes("href")).toBe(
+      "/register",
+    );
   });
 });

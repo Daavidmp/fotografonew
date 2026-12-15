@@ -14,7 +14,9 @@ export function useXpHistory() {
   const first = useAsyncState(() => store.loadXp());
   const more = useAsyncState(() => store.loadMoreXp());
 
-  const entries = computed(() => xpEntries.value.map((entry) => toXpEntryView(entry, { t, te, d })));
+  const entries = computed(() =>
+    xpEntries.value.map((entry) => toXpEntryView(entry, { t, te, d })),
+  );
 
   return {
     entries,

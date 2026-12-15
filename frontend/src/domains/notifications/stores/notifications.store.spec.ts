@@ -35,7 +35,9 @@ describe("notifications store", () => {
 
   it("should keep the chosen filter when loading more pages", async () => {
     const full = Array.from({ length: 20 }, (_, i) => notification(`n${i}`));
-    vi.mocked(service.fetchNotifications).mockResolvedValueOnce(full).mockResolvedValueOnce([notification("last")]);
+    vi.mocked(service.fetchNotifications)
+      .mockResolvedValueOnce(full)
+      .mockResolvedValueOnce([notification("last")]);
     const store = useNotificationsStore();
 
     await store.load(true);

@@ -9,7 +9,10 @@ vi.mock("../services/challenges.service");
 vi.mock("~/shared/services/auth.service");
 vi.mock("~/shared/services/httpClient", () => ({ isRequestCancelled: () => false }));
 
-const challenge = (id: string, overrides: Partial<ChallengeSummaryDto> = {}): ChallengeSummaryDto => ({
+const challenge = (
+  id: string,
+  overrides: Partial<ChallengeSummaryDto> = {},
+): ChallengeSummaryDto => ({
   id,
   title: `Reto ${id}`,
   description: "d",
@@ -32,7 +35,8 @@ async function mountPage() {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("ChallengesPage", () => {
   beforeEach(() => {
@@ -43,7 +47,17 @@ describe("ChallengesPage", () => {
       challenge("b", { locked: true, minLevel: 4 }),
     ]);
     vi.mocked(service.fetchMySubmissions).mockResolvedValue([
-      { id: "s1", challengeId: "a", challengeTitle: "Reto a", photoId: "p", photoUrl: "https://img/1", photoUrlExpiresAt: null, status: "SUBMITTED", xpAwarded: 50, submittedAt: "2026-12-01T10:00:00Z" },
+      {
+        id: "s1",
+        challengeId: "a",
+        challengeTitle: "Reto a",
+        photoId: "p",
+        photoUrl: "https://img/1",
+        photoUrlExpiresAt: null,
+        status: "SUBMITTED",
+        xpAwarded: 50,
+        submittedAt: "2026-12-01T10:00:00Z",
+      },
     ]);
   });
 
@@ -60,7 +74,11 @@ describe("ChallengesPage", () => {
     await byId(wrapper, "challenges--page--category-select").setValue("NIGHT");
     await flushPromises();
 
-    expect(service.fetchChallenges).toHaveBeenLastCalledWith({ category: "NIGHT", page: 0, size: 12 });
+    expect(service.fetchChallenges).toHaveBeenLastCalledWith({
+      category: "NIGHT",
+      page: 0,
+      size: 12,
+    });
   });
 
   it("should list my submissions in their tab", async () => {
@@ -70,6 +88,8 @@ describe("ChallengesPage", () => {
     await flushPromises();
 
     expect(byId(wrapper, "challenges--page--submission-s1-title-txt").text()).toBe("Reto a");
-    expect(byId(wrapper, "challenges--page--submission-s1-photo-misc").attributes("src")).toBe("https://img/1");
+    expect(byId(wrapper, "challenges--page--submission-s1-photo-misc").attributes("src")).toBe(
+      "https://img/1",
+    );
   });
 });

@@ -8,11 +8,9 @@
       "entry": ["src/domains/*/index.ts"],
       "project": ["src/**/*.{ts,vue,css}"],
       // Specs are NOT consumers: an export read only by its own spec is dead surface.
-      "vitest": { "entry": [] }
-    }
+      "vitest": { "entry": [] },
+    },
   },
   "includeEntryExports": true,
   "ignoreExportsUsedInFile": true,
-  // Pulled in by `@import "tailwindcss"` in the stylesheet; no source file imports it.
-  "ignoreDependencies": ["tailwindcss"]
 }

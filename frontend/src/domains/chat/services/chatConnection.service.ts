@@ -43,7 +43,9 @@ function socketUrl(): string {
 /** The access token's own `exp` (the server closes the socket when it passes); unreadable counts as expired. */
 function isExpired(token: string): boolean {
   try {
-    const payload = JSON.parse(atob(token.split(".")[1]!.replace(/-/g, "+").replace(/_/g, "/"))) as { exp?: number };
+    const payload = JSON.parse(
+      atob(token.split(".")[1]!.replace(/-/g, "+").replace(/_/g, "/")),
+    ) as { exp?: number };
     return payload.exp === undefined || payload.exp * 1000 - TOKEN_MARGIN_MS <= Date.now();
   } catch {
     return true;

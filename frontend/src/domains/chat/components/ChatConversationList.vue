@@ -19,7 +19,12 @@ const { conversations, isLoading, error, load } = useConversationList();
     @retry="load"
   >
     <ul class="flex flex-col gap-1" data-testid="chat--list-table">
-      <ChatConversationItem v-for="conversation in conversations" :key="conversation.id" :conversation="conversation" :active="conversation.id === activeId" />
+      <ChatConversationItem
+        v-for="conversation in conversations"
+        :key="conversation.id"
+        :conversation="conversation"
+        :active="conversation.id === activeId"
+      />
     </ul>
   </FeatureAsyncState>
 </template>

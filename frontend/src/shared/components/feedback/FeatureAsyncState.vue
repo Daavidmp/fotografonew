@@ -16,14 +16,24 @@ withDefaults(
     emptyDescription?: string;
     testidPrefix?: string;
   }>(),
-  { hasError: false, isEmpty: false, emptyTitle: undefined, emptyDescription: undefined, testidPrefix: "async-state" },
+  {
+    hasError: false,
+    isEmpty: false,
+    emptyTitle: undefined,
+    emptyDescription: undefined,
+    testidPrefix: "async-state",
+  },
 );
 
 defineEmits<{ retry: [] }>();
 </script>
 
 <template>
-  <div v-if="isLoading" class="flex justify-center py-16" :data-testid="`${testidPrefix}-loading-misc`">
+  <div
+    v-if="isLoading"
+    class="flex justify-center py-16"
+    :data-testid="`${testidPrefix}-loading-misc`"
+  >
     <UiSpinner :testid-prefix="`${testidPrefix}-loading`" />
   </div>
   <div
@@ -31,8 +41,15 @@ defineEmits<{ retry: [] }>();
     :data-testid="`${testidPrefix}-error-misc`"
     class="flex flex-col items-center gap-4 rounded-card bg-danger-soft px-6 py-10 text-center"
   >
-    <p :data-testid="`${testidPrefix}-error-txt`" class="text-sm text-danger">{{ $t("generic.states.error") }}</p>
-    <UiButton variant="secondary" size="sm" :testid-prefix="`${testidPrefix}-retry`" @click="$emit('retry')">
+    <p :data-testid="`${testidPrefix}-error-txt`" class="text-sm text-danger">
+      {{ $t("generic.states.error") }}
+    </p>
+    <UiButton
+      variant="secondary"
+      size="sm"
+      :testid-prefix="`${testidPrefix}-retry`"
+      @click="$emit('retry')"
+    >
       {{ $t("generic.actions.retry") }}
     </UiButton>
   </div>

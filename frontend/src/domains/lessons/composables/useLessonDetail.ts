@@ -16,10 +16,17 @@ export function useLessonDetail(id: Ref<string>) {
   });
 
   const topicNames = computed(() => toTopicNames(topicOptions.value));
-  const view = computed(() => (lesson.value ? toLessonDetail(lesson.value, { t, te, d }, topicNames.value) : null));
+  const view = computed(() =>
+    lesson.value ? toLessonDetail(lesson.value, { t, te, d }, topicNames.value) : null,
+  );
 
   onMounted(() => void load.execute());
   watch(id, () => void load.execute());
 
-  return { view, isLoading: load.isLoading, hasError: computed(() => load.error.value !== null), reload: load.execute };
+  return {
+    view,
+    isLoading: load.isLoading,
+    hasError: computed(() => load.error.value !== null),
+    reload: load.execute,
+  };
 }

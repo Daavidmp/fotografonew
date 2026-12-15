@@ -3,7 +3,11 @@ import { useI18n } from "vue-i18n";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
 import { useAuthenticationStore } from "~/shared/stores/authentication";
 import { useUserDirectoryStore } from "~/shared/stores/userDirectory";
-import { cancelCorrection, completeCorrection, fetchCorrection } from "../services/corrections.service";
+import {
+  cancelCorrection,
+  completeCorrection,
+  fetchCorrection,
+} from "../services/corrections.service";
 import {
   correctionAbilities,
   MAX_SUGGESTIONS,
@@ -31,13 +35,17 @@ export function useCorrectionDetail(id: Ref<string>) {
     return dto;
   });
 
-  const view = computed(() => (load.data.value ? toCorrectionDetailView(load.data.value, i18n) : null));
+  const view = computed(() =>
+    load.data.value ? toCorrectionDetailView(load.data.value, i18n) : null,
+  );
   const abilities = computed(() =>
     load.data.value
       ? correctionAbilities(load.data.value, authentication.userInfo?.id ?? null)
       : { canCancel: false, canChat: false, canDeliver: false },
   );
-  const studentName = computed(() => (load.data.value ? directory.nameOf(load.data.value.studentId) : ""));
+  const studentName = computed(() =>
+    load.data.value ? directory.nameOf(load.data.value.studentId) : "",
+  );
   const correctorName = computed(() =>
     load.data.value?.correctorId ? directory.nameOf(load.data.value.correctorId) : "",
   );

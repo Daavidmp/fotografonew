@@ -18,7 +18,9 @@ export function useLessonCatalogue() {
   const page = ref(0);
 
   async function loadPage(target: number): Promise<void> {
-    await (tab.value === "favorites" ? store.loadFavorites(target) : store.loadCatalog({ ...filters }, target));
+    await (tab.value === "favorites"
+      ? store.loadFavorites(target)
+      : store.loadCatalog({ ...filters }, target));
     page.value = target;
   }
 
@@ -27,22 +29,35 @@ export function useLessonCatalogue() {
   const topics = useAsyncState(() => store.ensureTopics());
 
   const items = computed(() => (tab.value === "favorites" ? favorites.value : catalog.value));
-  const hasMore = computed(() => (tab.value === "favorites" ? favoritesHasMore.value : catalogHasMore.value));
+  const hasMore = computed(() =>
+    tab.value === "favorites" ? favoritesHasMore.value : catalogHasMore.value,
+  );
 
   const topicNames = computed(() => toTopicNames(topicOptions.value));
-  const cards = computed(() => items.value.map((item) => toLessonCard(item, { t, te, d }, topicNames.value)));
-  const topicSelect = computed(() => [{ id: "", label: t("lessons.filters.allTopics") }, ...topicOptions.value]);
-  const levelSelect = computed(() => [{ id: "", label: t("lessons.filters.allLevels") }, ...toLevelOptions({ t, te })]);
+  const cards = computed(() =>
+    items.value.map((item) => toLessonCard(item, { t, te, d }, topicNames.value)),
+  );
+  const topicSelect = computed(() => [
+    { id: "", label: t("lessons.filters.allTopics") },
+    ...topicOptions.value,
+  ]);
+  const levelSelect = computed(() => [
+    { id: "", label: t("lessons.filters.allLevels") },
+    ...toLevelOptions({ t, te }),
+  ]);
   const tabs = computed(() => [
     { id: "all", label: t("lessons.tabs.all") },
     { id: "favorites", label: t("lessons.tabs.favorites") },
   ]);
 
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
-  watch(() => filters.q, () => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => void first.execute(), SEARCH_DEBOUNCE_MS);
-  });
+  watch(
+    () => filters.q,
+    () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => void first.execute(), SEARCH_DEBOUNCE_MS);
+    },
+  );
   watch([tab, () => filters.topic, () => filters.level], () => void first.execute());
 
   onMounted(() => {

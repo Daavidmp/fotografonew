@@ -6,7 +6,14 @@ import type {
   MySubmissionDto,
 } from "../services/challenges.service";
 
-const CATEGORIES: ChallengeCategory[] = ["PORTRAIT", "LANDSCAPE", "STREET", "NIGHT", "MACRO", "FREE"];
+const CATEGORIES: ChallengeCategory[] = [
+  "PORTRAIT",
+  "LANDSCAPE",
+  "STREET",
+  "NIGHT",
+  "MACRO",
+  "FREE",
+];
 
 const HTTP_FORBIDDEN = 403;
 const HTTP_CONFLICT = 409;
@@ -48,7 +55,10 @@ export interface SubmissionView {
 }
 
 export function toCategoryOptions(i18n: I18nLike): OptionsCollection {
-  return CATEGORIES.map((category) => ({ id: category, label: i18n.t(`challenges.categories.${category}`) }));
+  return CATEGORIES.map((category) => ({
+    id: category,
+    label: i18n.t(`challenges.categories.${category}`),
+  }));
 }
 
 const xpLabel = (xp: number, i18n: I18nLike) => i18n.t("challenges.xp", { xp });
@@ -60,17 +70,24 @@ export function toChallengeCard(dto: ChallengeSummaryDto, i18n: I18nLike): Chall
     description: dto.description,
     categoryLabel: i18n.t(`challenges.categories.${dto.category}`),
     xpLabel: xpLabel(dto.xpReward, i18n),
-    minutesLabel: dto.estimatedMinutes ? i18n.t("challenges.minutes", { minutes: dto.estimatedMinutes }) : "",
+    minutesLabel: dto.estimatedMinutes
+      ? i18n.t("challenges.minutes", { minutes: dto.estimatedMinutes })
+      : "",
     thumbnailUrl: dto.thumbnailUrl,
     lessonId: dto.lessonId,
     locked: dto.locked,
-    requiredLevelLabel: dto.locked ? i18n.t("challenges.requiredLevel", { level: dto.minLevel }) : "",
+    requiredLevelLabel: dto.locked
+      ? i18n.t("challenges.requiredLevel", { level: dto.minLevel })
+      : "",
     submitted: dto.submitted,
   };
 }
 
 export function toChallengeDetail(dto: ChallengeDetailDto, i18n: I18nLike): ChallengeDetailView {
-  return { ...toChallengeCard(dto, i18n), tips: dto.tips.map((tip) => ({ title: tip.title, body: tip.body })) };
+  return {
+    ...toChallengeCard(dto, i18n),
+    tips: dto.tips.map((tip) => ({ title: tip.title, body: tip.body })),
+  };
 }
 
 export function toSubmissionView(dto: MySubmissionDto, i18n: I18nLike): SubmissionView {

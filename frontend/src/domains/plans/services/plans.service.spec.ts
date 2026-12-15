@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiService } from "~/shared/services/httpClient";
-import { cancelSubscription, fetchMySubscription, fetchPlans, PLANS_URLS, startSubscription } from "./plans.service";
+import {
+  cancelSubscription,
+  fetchMySubscription,
+  fetchPlans,
+  PLANS_URLS,
+  startSubscription,
+} from "./plans.service";
 
 vi.mock("~/shared/services/httpClient", () => ({ apiService: { get: vi.fn(), post: vi.fn() } }));
 
@@ -23,7 +29,11 @@ describe("plans.service", () => {
   it("should start a subscription without the error toast, because 402 and 409 are explained inline", async () => {
     await startSubscription({ planCode: "PREMIUM", interval: "MONTH" });
 
-    expect(apiService.post).toHaveBeenCalledWith(PLANS_URLS.subscriptions, { planCode: "PREMIUM", interval: "MONTH" }, { skipFeedbackInterceptor: true });
+    expect(apiService.post).toHaveBeenCalledWith(
+      PLANS_URLS.subscriptions,
+      { planCode: "PREMIUM", interval: "MONTH" },
+      { skipFeedbackInterceptor: true },
+    );
   });
 
   it("should cancel through its own endpoint", async () => {

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { flushPromises, mount } from "@vue/test-utils";
+import { enableAutoUnmount, flushPromises, mount } from "@vue/test-utils";
 import { createPinia } from "pinia";
 import * as service from "../services/notifications.service";
 import NotificationsBell from "./NotificationsBell.vue";
@@ -7,6 +7,9 @@ import NotificationsBell from "./NotificationsBell.vue";
 vi.mock("../services/notifications.service");
 vi.mock("~/shared/services/httpClient", () => ({ isRequestCancelled: () => false }));
 vi.mock("~/shared/services/auth.service");
+
+// A bell left mounted keeps listening on `document` and would answer the next test's visibility event.
+enableAutoUnmount(afterEach);
 
 async function mountBell(count: number) {
   vi.mocked(service.fetchUnreadCount).mockResolvedValue(count);
@@ -25,7 +28,9 @@ describe("NotificationsBell", () => {
   it("should link to the inbox with no counter when everything is read", async () => {
     const wrapper = await mountBell(0);
 
-    expect(wrapper.find('[data-testid="notifications--bell-btn"]').attributes("href")).toBe("/notifications");
+    expect(wrapper.find('[data-testid="notifications--bell-btn"]').attributes("href")).toBe(
+      "/notifications",
+    );
     expect(wrapper.find('[data-testid="notifications--bell-count-txt"]').exists()).toBe(false);
   });
 

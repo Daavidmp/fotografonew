@@ -7,7 +7,10 @@ import { staffOnly } from "~/app/router/guards/staffOnly";
  * The only `beforeEach`. Order: the anonymous-only bounce, then "needs a session", then the per-view permission.
  * Each guard returns the redirect path or `undefined`; none calls `router.push()`.
  */
-export async function guardChain(to: RouteLocationNormalized, from: RouteLocationNormalized): Promise<string | undefined> {
+export async function guardChain(
+  to: RouteLocationNormalized,
+  from: RouteLocationNormalized,
+): Promise<string | undefined> {
   if (to.meta.requiresUnauth) return notAuthenticated(to, from);
 
   if (to.meta.requiresAuth) {

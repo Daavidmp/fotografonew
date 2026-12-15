@@ -20,6 +20,9 @@ describe("progress.service", () => {
 
     await fetchXpEntries(2, 20);
 
-    expect(apiService.get).toHaveBeenCalledWith(PROGRESS_URLS.xp, { params: { page: 2, size: 20 }, signal: undefined });
+    expect(apiService.get).toHaveBeenCalledWith(PROGRESS_URLS.xp, {
+      params: { page: 2, size: 20 },
+      signal: undefined,
+    });
   });
 });

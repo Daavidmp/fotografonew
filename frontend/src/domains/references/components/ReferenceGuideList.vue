@@ -13,7 +13,10 @@ defineProps<{ groups: GuideGroupView[] }>();
       :data-testid="`references--guides--group-${group.aspect}-misc`"
       class="rounded-card border border-border-subtle bg-surface-card p-4"
     >
-      <h3 :data-testid="`references--guides--group-${group.aspect}-title-txt`" class="mb-2 text-sm font-semibold text-accent">
+      <h3
+        :data-testid="`references--guides--group-${group.aspect}-title-txt`"
+        class="mb-2 text-sm font-semibold text-accent"
+      >
         {{ group.label }}
       </h3>
       <ul class="flex flex-col gap-2">

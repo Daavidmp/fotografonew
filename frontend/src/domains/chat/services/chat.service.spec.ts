@@ -22,12 +22,16 @@ describe("chat.service", () => {
 
   it("should list conversations page by page", async () => {
     expect(await fetchConversations(1, 20)).toBe("dto");
-    expect(apiService.get).toHaveBeenCalledWith(CHAT_URLS.conversations, { params: { page: 1, size: 20 } });
+    expect(apiService.get).toHaveBeenCalledWith(CHAT_URLS.conversations, {
+      params: { page: 1, size: 20 },
+    });
   });
 
   it("should page messages with the id of the oldest one held", async () => {
     await fetchMessages("c1", "m9", 30);
-    expect(apiService.get).toHaveBeenCalledWith("/api/conversations/c1/messages", { params: { before: "m9", size: 30 } });
+    expect(apiService.get).toHaveBeenCalledWith("/api/conversations/c1/messages", {
+      params: { before: "m9", size: 30 },
+    });
   });
 
   it("should find the chat of a correction", async () => {
@@ -39,7 +43,10 @@ describe("chat.service", () => {
     await sendMessage("c1", { photoId: "p1", body: "mira" });
     await markConversationRead("c1");
 
-    expect(apiService.post).toHaveBeenNthCalledWith(1, "/api/conversations/c1/messages", { photoId: "p1", body: "mira" });
+    expect(apiService.post).toHaveBeenNthCalledWith(1, "/api/conversations/c1/messages", {
+      photoId: "p1",
+      body: "mira",
+    });
     expect(apiService.post).toHaveBeenNthCalledWith(2, "/api/conversations/c1/read");
   });
 
@@ -48,7 +55,11 @@ describe("chat.service", () => {
 
     const config = vi.mocked(apiService.post).mock.calls[0]![2]!;
     const skip = config.skipFeedbackInterceptor as (error: unknown) => boolean;
-    expect(apiService.post).toHaveBeenCalledWith(CHAT_URLS.conversations, { userId: "u2" }, expect.anything());
+    expect(apiService.post).toHaveBeenCalledWith(
+      CHAT_URLS.conversations,
+      { userId: "u2" },
+      expect.anything(),
+    );
     expect(skip({ response: { status: 403 } })).toBe(true);
     expect(skip({ response: { status: 500 } })).toBe(false);
   });

@@ -20,7 +20,10 @@ describe("useSubscriptionActions", () => {
 
     await result.startTrial("PREMIUM");
 
-    expect(service.startSubscription).toHaveBeenCalledWith({ planCode: "PREMIUM", interval: "YEAR" });
+    expect(service.startSubscription).toHaveBeenCalledWith({
+      planCode: "PREMIUM",
+      interval: "YEAR",
+    });
     expect(result.message.value).toEqual({ tone: "info", text: "Tu prueba ha empezado." });
   });
 

@@ -17,7 +17,12 @@ const { view, isLoading, hasError, reload } = useChallengeDetail(challengeId);
 
 <template>
   <LayoutPage :title="view?.title ?? ''" back-to="/challenges" testid-prefix="challenges--detail">
-    <FeatureAsyncState :is-loading="isLoading" :has-error="hasError" testid-prefix="challenges--detail--state" @retry="reload()">
+    <FeatureAsyncState
+      :is-loading="isLoading"
+      :has-error="hasError"
+      testid-prefix="challenges--detail--state"
+      @retry="reload()"
+    >
       <template v-if="view">
         <img
           v-if="view.thumbnailUrl"
@@ -28,20 +33,40 @@ const { view, isLoading, hasError, reload } = useChallengeDetail(challengeId);
           class="aspect-video w-full rounded-card object-cover"
         />
         <div class="flex flex-wrap items-center gap-2">
-          <UiBadge tone="accent" testid-prefix="challenges--detail--category">{{ view.categoryLabel }}</UiBadge>
-          <UiBadge tone="warning" testid-prefix="challenges--detail--xp">{{ view.xpLabel }}</UiBadge>
-          <UiBadge v-if="view.minutesLabel" testid-prefix="challenges--detail--minutes">{{ view.minutesLabel }}</UiBadge>
-          <UiBadge v-if="view.submitted" tone="success" testid-prefix="challenges--detail--submitted">{{ $t("challenges.submitted") }}</UiBadge>
+          <UiBadge tone="accent" testid-prefix="challenges--detail--category">{{
+            view.categoryLabel
+          }}</UiBadge>
+          <UiBadge tone="warning" testid-prefix="challenges--detail--xp">{{
+            view.xpLabel
+          }}</UiBadge>
+          <UiBadge v-if="view.minutesLabel" testid-prefix="challenges--detail--minutes">{{
+            view.minutesLabel
+          }}</UiBadge>
+          <UiBadge
+            v-if="view.submitted"
+            tone="success"
+            testid-prefix="challenges--detail--submitted"
+            >{{ $t("challenges.submitted") }}</UiBadge
+          >
         </div>
-        <p data-testid="challenges--detail--description-txt" class="text-sm text-text-secondary">{{ view.description }}</p>
+        <p data-testid="challenges--detail--description-txt" class="text-sm text-text-secondary">
+          {{ view.description }}
+        </p>
 
-        <UiButton v-if="view.lessonId" variant="secondary" :to="`/lessons/${view.lessonId}`" testid-prefix="challenges--detail--lesson">
+        <UiButton
+          v-if="view.lessonId"
+          variant="secondary"
+          :to="`/lessons/${view.lessonId}`"
+          testid-prefix="challenges--detail--lesson"
+        >
           <UiIcon name="video" :size="18" />
           {{ $t("challenges.lesson") }}
         </UiButton>
 
         <section v-if="view.tips.length" class="flex flex-col gap-3">
-          <h2 data-testid="challenges--detail--tips-title-txt" class="text-lg font-semibold">{{ $t("challenges.tips") }}</h2>
+          <h2 data-testid="challenges--detail--tips-title-txt" class="text-lg font-semibold">
+            {{ $t("challenges.tips") }}
+          </h2>
           <ChallengeTipList :tips="view.tips" />
         </section>
 

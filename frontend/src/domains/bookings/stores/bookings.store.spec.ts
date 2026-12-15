@@ -8,7 +8,8 @@ import { useBookingsStore } from "./bookings.store";
 vi.mock("../services/bookings.service");
 vi.mock("~/shared/services/auth.service");
 
-const booking = (id: string, status: BookingDto["status"] = "PENDING_PAYMENT") => ({ id, status }) as BookingDto;
+const booking = (id: string, status: BookingDto["status"] = "PENDING_PAYMENT") =>
+  ({ id, status }) as BookingDto;
 
 describe("bookings store", () => {
   beforeEach(() => {

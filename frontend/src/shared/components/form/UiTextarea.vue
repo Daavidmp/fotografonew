@@ -11,7 +11,14 @@ withDefaults(
     invalid?: boolean;
     testidPrefix?: string;
   }>(),
-  { rows: 4, maxlength: undefined, placeholder: undefined, disabled: false, invalid: false, testidPrefix: "textarea" },
+  {
+    rows: 4,
+    maxlength: undefined,
+    placeholder: undefined,
+    disabled: false,
+    invalid: false,
+    testidPrefix: "textarea",
+  },
 );
 </script>
 

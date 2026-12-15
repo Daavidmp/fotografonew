@@ -15,7 +15,5 @@ export const ROLE = {
   ADMIN: "ADMIN",
 } as const;
 
-export type Role = (typeof ROLE)[keyof typeof ROLE];
-
 /** How long a toast stays on screen. */
 export const TOAST_DURATION_MS = 5000;

@@ -16,7 +16,11 @@ import ChatEmojiPicker from "./ChatEmojiPicker.vue";
  * emoji is one character for the backend.
  */
 const props = withDefaults(
-  defineProps<{ send: (payload: SendMessagePayload) => Promise<boolean>; isSending?: boolean; testidPrefix?: string }>(),
+  defineProps<{
+    send: (payload: SendMessagePayload) => Promise<boolean>;
+    isSending?: boolean;
+    testidPrefix?: string;
+  }>(),
   { isSending: false, testidPrefix: "chat--composer" },
 );
 
@@ -26,7 +30,10 @@ const showAttach = ref(false);
 const field = ref<InstanceType<typeof UiTextarea> | null>(null);
 
 const state = computed(() => composerState(text.value));
-const { insert } = useEmojiInsert(text, () => (field.value?.$el as HTMLTextAreaElement | undefined) ?? null);
+const { insert } = useEmojiInsert(
+  text,
+  () => (field.value?.$el as HTMLTextAreaElement | undefined) ?? null,
+);
 
 async function submit(): Promise<void> {
   if (!state.value.canSend || props.isSending) return;
@@ -65,7 +72,12 @@ function onEnter(event: KeyboardEvent): void {
         :testid-prefix="`${props.testidPrefix}--emoji-toggle`"
         @click="showEmoji = !showEmoji"
       />
-      <UiIconButton icon="paperclip" :label="$t('chat.composer.attach')" :testid-prefix="`${props.testidPrefix}--attach`" @click="showAttach = true" />
+      <UiIconButton
+        icon="paperclip"
+        :label="$t('chat.composer.attach')"
+        :testid-prefix="`${props.testidPrefix}--attach`"
+        @click="showAttach = true"
+      />
       <div class="min-w-0 flex-1" @keydown.enter="onEnter">
         <UiTextarea
           id="chat-composer-text"
@@ -77,7 +89,12 @@ function onEnter(event: KeyboardEvent): void {
           :testid-prefix="props.testidPrefix"
         />
       </div>
-      <UiButton :disabled="!state.canSend" :loading="isSending" :testid-prefix="`${props.testidPrefix}--send`" @click="submit">
+      <UiButton
+        :disabled="!state.canSend"
+        :loading="isSending"
+        :testid-prefix="`${props.testidPrefix}--send`"
+        @click="submit"
+      >
         <UiIcon name="send" :size="18" />
         <span class="sr-only">{{ $t("chat.composer.send") }}</span>
       </UiButton>
@@ -89,9 +106,18 @@ function onEnter(event: KeyboardEvent): void {
       class="text-right text-xs"
       :class="state.tooLong ? 'text-danger' : 'text-text-muted'"
     >
-      {{ state.tooLong ? $t("chat.composer.tooLong", { max: MAX_MESSAGE_CHARS }) : $t("chat.composer.counter", { count: state.count, max: MAX_MESSAGE_CHARS }) }}
+      {{
+        state.tooLong
+          ? $t("chat.composer.tooLong", { max: MAX_MESSAGE_CHARS })
+          : $t("chat.composer.counter", { count: state.count, max: MAX_MESSAGE_CHARS })
+      }}
     </p>
 
-    <ChatAttachModal v-if="showAttach" :send="sendPhoto" :testid-prefix="`${props.testidPrefix}--attach-modal`" @close="showAttach = false" />
+    <ChatAttachModal
+      v-if="showAttach"
+      :send="sendPhoto"
+      :testid-prefix="`${props.testidPrefix}--attach-modal`"
+      @close="showAttach = false"
+    />
   </div>
 </template>

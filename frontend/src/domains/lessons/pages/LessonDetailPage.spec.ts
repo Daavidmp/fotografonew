@@ -44,7 +44,8 @@ async function mountPage(dto: LessonDetailDto) {
   return wrapper;
 }
 
-const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) => wrapper.find(`[data-testid="${id}"]`);
+const byId = (wrapper: Awaited<ReturnType<typeof mountPage>>, id: string) =>
+  wrapper.find(`[data-testid="${id}"]`);
 
 describe("LessonDetailPage", () => {
   beforeEach(() => {
@@ -74,7 +75,9 @@ describe("LessonDetailPage", () => {
     await byId(wrapper, "lessons--detail--complete-btn").trigger("click");
     await flushPromises();
 
-    expect(byId(wrapper, "lessons--detail--xp-txt").text()).toBe("¡Clase completada! Has ganado 100 XP.");
+    expect(byId(wrapper, "lessons--detail--xp-txt").text()).toBe(
+      "¡Clase completada! Has ganado 100 XP.",
+    );
   });
 
   it("should favourite the lesson when the heart is pressed", async () => {

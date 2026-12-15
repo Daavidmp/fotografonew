@@ -1,4 +1,9 @@
-import type { LessonDetailDto, LessonItemDto, LessonLevel, TopicDto } from "../services/lessons.service";
+import type {
+  LessonDetailDto,
+  LessonItemDto,
+  LessonLevel,
+  TopicDto,
+} from "../services/lessons.service";
 
 /** XP the backend grants for completing a lesson (its response carries no amount, README: "100 XP"). */
 export const LESSON_COMPLETE_XP = 100;
@@ -51,7 +56,9 @@ export function toTopicNames(options: OptionsCollection): TopicNames {
 }
 
 export function toTopicOptions(topics: TopicDto[]): OptionsCollection {
-  return [...topics].sort((a, b) => a.sortOrder - b.sortOrder).map((topic) => ({ id: topic.code, label: topic.name }));
+  return [...topics]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((topic) => ({ id: topic.code, label: topic.name }));
 }
 
 export function toLevelOptions(i18n: I18nLike): OptionsCollection {
@@ -66,7 +73,11 @@ function progressPercent(lesson: Pick<LessonItemDto, "progress" | "durationSecon
   return Math.min(100, Math.round((progress.positionSeconds / lesson.durationSeconds) * 100));
 }
 
-export function toLessonCard(dto: LessonItemDto | LessonDetailDto, i18n: I18nLike, topicNames: TopicNames = {}): LessonCardView {
+export function toLessonCard(
+  dto: LessonItemDto | LessonDetailDto,
+  i18n: I18nLike,
+  topicNames: TopicNames = {},
+): LessonCardView {
   return {
     id: dto.id,
     title: dto.title,
@@ -83,7 +94,11 @@ export function toLessonCard(dto: LessonItemDto | LessonDetailDto, i18n: I18nLik
   };
 }
 
-export function toLessonDetail(dto: LessonDetailDto, i18n: I18nLike, topicNames: TopicNames = {}): LessonDetailView {
+export function toLessonDetail(
+  dto: LessonDetailDto,
+  i18n: I18nLike,
+  topicNames: TopicNames = {},
+): LessonDetailView {
   const progress = dto.progress;
   return {
     ...toLessonCard(dto, i18n, topicNames),

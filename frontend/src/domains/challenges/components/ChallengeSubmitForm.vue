@@ -17,7 +17,9 @@ function onUploaded(photo: UploadedPhoto): void {
 
 <template>
   <div class="flex flex-col gap-3" data-testid="challenges--submit--form-misc">
-    <h2 data-testid="challenges--submit--title-txt" class="text-lg font-semibold">{{ $t("challenges.submit.title") }}</h2>
+    <h2 data-testid="challenges--submit--title-txt" class="text-lg font-semibold">
+      {{ $t("challenges.submit.title") }}
+    </h2>
     <p
       v-if="props.alreadySubmitted && earnedXp === null"
       data-testid="challenges--submit--already-txt"
@@ -31,10 +33,19 @@ function onUploaded(photo: UploadedPhoto): void {
       testid-prefix="challenges--submit--picker"
       @uploaded="onUploaded"
     />
-    <p v-if="isLoading" data-testid="challenges--submit--sending-txt" class="text-sm text-text-secondary">
+    <p
+      v-if="isLoading"
+      data-testid="challenges--submit--sending-txt"
+      class="text-sm text-text-secondary"
+    >
       {{ $t("challenges.submit.sending") }}
     </p>
-    <p v-if="errorMessage" role="alert" data-testid="challenges--submit--error-txt" class="text-sm text-danger">
+    <p
+      v-if="errorMessage"
+      role="alert"
+      data-testid="challenges--submit--error-txt"
+      class="text-sm text-danger"
+    >
       {{ errorMessage }}
     </p>
     <p

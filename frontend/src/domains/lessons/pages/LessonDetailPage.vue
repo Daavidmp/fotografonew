@@ -24,7 +24,12 @@ const player = ref<InstanceType<typeof LessonPlayer> | null>(null);
 
 <template>
   <LayoutPage :title="view?.title ?? ''" back-to="/lessons" testid-prefix="lessons--detail">
-    <FeatureAsyncState :is-loading="isLoading" :has-error="hasError" testid-prefix="lessons--detail--state" @retry="reload()">
+    <FeatureAsyncState
+      :is-loading="isLoading"
+      :has-error="hasError"
+      testid-prefix="lessons--detail--state"
+      @retry="reload()"
+    >
       <template v-if="view">
         <LessonLockedPanel v-if="view.locked || !view.videoUrl" />
         <LessonPlayer
@@ -37,13 +42,24 @@ const player = ref<InstanceType<typeof LessonPlayer> | null>(null);
         />
 
         <div class="flex flex-wrap items-center gap-2">
-          <UiBadge tone="accent" testid-prefix="lessons--detail--level">{{ view.levelLabel }}</UiBadge>
+          <UiBadge tone="accent" testid-prefix="lessons--detail--level">{{
+            view.levelLabel
+          }}</UiBadge>
           <UiBadge testid-prefix="lessons--detail--duration">{{ view.durationLabel }}</UiBadge>
-          <UiBadge v-if="view.premium" tone="warning" testid-prefix="lessons--detail--premium">{{ $t("lessons.premium") }}</UiBadge>
-          <UiBadge v-for="(topic, index) in view.topics" :key="topic" :testid-prefix="`lessons--detail--topic-${index}`">{{ topic }}</UiBadge>
+          <UiBadge v-if="view.premium" tone="warning" testid-prefix="lessons--detail--premium">{{
+            $t("lessons.premium")
+          }}</UiBadge>
+          <UiBadge
+            v-for="(topic, index) in view.topics"
+            :key="topic"
+            :testid-prefix="`lessons--detail--topic-${index}`"
+            >{{ topic }}</UiBadge
+          >
         </div>
 
-        <p data-testid="lessons--detail--description-txt" class="text-sm text-text-secondary">{{ view.description }}</p>
+        <p data-testid="lessons--detail--description-txt" class="text-sm text-text-secondary">
+          {{ view.description }}
+        </p>
 
         <div class="flex flex-wrap items-center gap-3">
           <UiButton
@@ -64,7 +80,11 @@ const player = ref<InstanceType<typeof LessonPlayer> | null>(null);
             <UiIcon name="check" :size="18" />
             {{ $t("lessons.complete.button") }}
           </UiButton>
-          <UiBadge v-else-if="view.completed" tone="success" testid-prefix="lessons--detail--completed">
+          <UiBadge
+            v-else-if="view.completed"
+            tone="success"
+            testid-prefix="lessons--detail--completed"
+          >
             {{ $t("lessons.completed") }}
           </UiBadge>
         </div>
@@ -75,12 +95,22 @@ const player = ref<InstanceType<typeof LessonPlayer> | null>(null);
           data-testid="lessons--detail--xp-txt"
           class="rounded-card bg-success-soft px-4 py-3 text-sm text-success"
         >
-          {{ earnedXp > 0 ? $t("lessons.complete.earned", { xp: earnedXp }) : $t("lessons.complete.already") }}
+          {{
+            earnedXp > 0
+              ? $t("lessons.complete.earned", { xp: earnedXp })
+              : $t("lessons.complete.already")
+          }}
         </p>
 
         <section v-if="view.chapters.length" class="flex flex-col gap-2">
-          <h2 data-testid="lessons--detail--chapters-title-txt" class="text-lg font-semibold">{{ $t("lessons.chapters") }}</h2>
-          <LessonChapterList :chapters="view.chapters" :disabled="view.locked" @seek="player?.seek($event)" />
+          <h2 data-testid="lessons--detail--chapters-title-txt" class="text-lg font-semibold">
+            {{ $t("lessons.chapters") }}
+          </h2>
+          <LessonChapterList
+            :chapters="view.chapters"
+            :disabled="view.locked"
+            @seek="player?.seek($event)"
+          />
         </section>
       </template>
     </FeatureAsyncState>

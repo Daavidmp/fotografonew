@@ -12,7 +12,13 @@ import {
   saveStaffProfile,
   setMeetingUrl,
 } from "../services/bookings.service";
-import type { BookingDto, MySlotDto, SlotIntervalDto, StaffProfileDto, StaffProfileRequest } from "../services/bookings.service";
+import type {
+  BookingDto,
+  MySlotDto,
+  SlotIntervalDto,
+  StaffProfileDto,
+  StaffProfileRequest,
+} from "../services/bookings.service";
 
 /** The teacher's own side: profile, published slots and the bookings people made with them. */
 export const useAgendaStore = defineStore("agenda", () => {
@@ -50,7 +56,9 @@ export const useAgendaStore = defineStore("agenda", () => {
   }
 
   function replace(updated: BookingDto): void {
-    bookings.value = bookings.value.map((booking) => (booking.id === updated.id ? updated : booking));
+    bookings.value = bookings.value.map((booking) =>
+      booking.id === updated.id ? updated : booking,
+    );
   }
 
   async function complete(id: string): Promise<void> {
@@ -71,5 +79,18 @@ export const useAgendaStore = defineStore("agenda", () => {
     bookings.value = [];
   });
 
-  return { profile, slots, bookings, loadProfile, saveProfile, loadSlots, publishSlots, deleteSlot, loadBookings, complete, noShow, saveMeetingUrl };
+  return {
+    profile,
+    slots,
+    bookings,
+    loadProfile,
+    saveProfile,
+    loadSlots,
+    publishSlots,
+    deleteSlot,
+    loadBookings,
+    complete,
+    noShow,
+    saveMeetingUrl,
+  };
 });

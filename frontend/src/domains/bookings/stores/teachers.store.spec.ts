@@ -9,7 +9,10 @@ vi.mock("../services/bookings.service");
 vi.mock("~/shared/services/auth.service");
 
 const page = (count: number, from = 0) =>
-  Array.from({ length: count }, (_, index) => ({ userId: `t${from + index}` }) as TeacherSummaryDto);
+  Array.from(
+    { length: count },
+    (_, index) => ({ userId: `t${from + index}` }) as TeacherSummaryDto,
+  );
 
 describe("teachers store", () => {
   beforeEach(() => {
@@ -34,6 +37,10 @@ describe("teachers store", () => {
 
     await useTeachersStore().loadTeachers("", 0);
 
-    expect(service.fetchTeachers).toHaveBeenCalledWith({ topic: undefined, page: 0, size: TEACHERS_PAGE_SIZE });
+    expect(service.fetchTeachers).toHaveBeenCalledWith({
+      topic: undefined,
+      page: 0,
+      size: TEACHERS_PAGE_SIZE,
+    });
   });
 });

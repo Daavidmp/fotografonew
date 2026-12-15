@@ -1,7 +1,12 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 import { useSessionReset } from "~/shared/composables/useSessionReset";
-import { fetchProgress, fetchXpEntries, type ProgressDto, type XpEntryDto } from "../services/progress.service";
+import {
+  fetchProgress,
+  fetchXpEntries,
+  type ProgressDto,
+  type XpEntryDto,
+} from "../services/progress.service";
 
 const XP_PAGE_SIZE = 20;
 

@@ -16,7 +16,10 @@ withDefaults(
 </script>
 
 <template>
-  <section class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8" :data-testid="`${testidPrefix}-misc`">
+  <section
+    class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8"
+    :data-testid="`${testidPrefix}-misc`"
+  >
     <header class="flex flex-wrap items-start justify-between gap-4">
       <div class="flex min-w-0 flex-col gap-1">
         <RouterLink
@@ -28,8 +31,19 @@ withDefaults(
           <UiIcon name="arrow-left" :size="16" />
           {{ $t("generic.actions.back") }}
         </RouterLink>
-        <h1 :data-testid="`${testidPrefix}-title-txt`" class="truncate text-2xl font-bold tracking-tight">{{ title }}</h1>
-        <p v-if="subtitle" :data-testid="`${testidPrefix}-subtitle-txt`" class="text-sm text-text-secondary">{{ subtitle }}</p>
+        <h1
+          :data-testid="`${testidPrefix}-title-txt`"
+          class="truncate text-2xl font-bold tracking-tight"
+        >
+          {{ title }}
+        </h1>
+        <p
+          v-if="subtitle"
+          :data-testid="`${testidPrefix}-subtitle-txt`"
+          class="text-sm text-text-secondary"
+        >
+          {{ subtitle }}
+        </p>
       </div>
       <div v-if="$slots.actions" class="flex items-center gap-2"><slot name="actions" /></div>
     </header>

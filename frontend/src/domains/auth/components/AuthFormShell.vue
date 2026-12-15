@@ -15,8 +15,12 @@ defineProps<{
 <template>
   <div class="flex flex-col gap-8" :data-testid="`${testidPrefix}-misc`">
     <header class="flex flex-col gap-2">
-      <h1 :data-testid="`${testidPrefix}-title-txt`" class="text-3xl font-bold tracking-tight">{{ title }}</h1>
-      <p :data-testid="`${testidPrefix}-subtitle-txt`" class="text-text-secondary">{{ subtitle }}</p>
+      <h1 :data-testid="`${testidPrefix}-title-txt`" class="text-3xl font-bold tracking-tight">
+        {{ title }}
+      </h1>
+      <p :data-testid="`${testidPrefix}-subtitle-txt`" class="text-text-secondary">
+        {{ subtitle }}
+      </p>
     </header>
 
     <slot />

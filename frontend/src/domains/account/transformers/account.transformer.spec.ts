@@ -8,7 +8,14 @@ const i18n: I18nLike = {
   d: (value, format) => `${format}:${String(value)}`,
 };
 
-const user = { id: "u", email: "ana@mail.com", displayName: "Ana", experienceLevel: "PRACTICING", roles: ["STUDENT", "CORRECTOR"], createdAt: "2026-12-01T00:00:00Z" };
+const user = {
+  id: "u",
+  email: "ana@mail.com",
+  displayName: "Ana",
+  experienceLevel: "PRACTICING",
+  roles: ["STUDENT", "CORRECTOR"],
+  createdAt: "2026-12-01T00:00:00Z",
+};
 
 describe("account.transformer", () => {
   it("should translate the staff roles and leave the plain student role out", () => {
@@ -27,6 +34,8 @@ describe("account.transformer", () => {
   });
 
   it("should still work without a date formatter, which is optional on the i18n surface", () => {
-    expect(toProfileView(user, { t: i18n.t, te: i18n.te }).memberSince).toBe("2026-12-01T00:00:00Z");
+    expect(toProfileView(user, { t: i18n.t, te: i18n.te }).memberSince).toBe(
+      "2026-12-01T00:00:00Z",
+    );
   });
 });

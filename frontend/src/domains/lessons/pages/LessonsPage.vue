@@ -9,11 +9,26 @@ import LessonFilters from "../components/LessonFilters.vue";
 import { useLessonCatalogue } from "../composables/useLessonCatalogue";
 
 const catalogue = useLessonCatalogue();
-const { tab, tabs, filters, topicSelect, levelSelect, cards, hasMore, isLoading, hasError, isLoadingMore } = catalogue;
+const {
+  tab,
+  tabs,
+  filters,
+  topicSelect,
+  levelSelect,
+  cards,
+  hasMore,
+  isLoading,
+  hasError,
+  isLoadingMore,
+} = catalogue;
 </script>
 
 <template>
-  <LayoutPage :title="$t('lessons.title')" :subtitle="$t('lessons.subtitle')" testid-prefix="lessons--page">
+  <LayoutPage
+    :title="$t('lessons.title')"
+    :subtitle="$t('lessons.subtitle')"
+    testid-prefix="lessons--page"
+  >
     <LessonContinueList v-if="tab === 'all'" />
 
     <FeatureTabs v-model="tab" :tabs="tabs" testid-prefix="lessons--page--tabs" />
@@ -31,7 +46,9 @@ const { tab, tabs, filters, topicSelect, levelSelect, cards, hasMore, isLoading,
       :is-loading="isLoading"
       :has-error="hasError"
       :is-empty="cards.length === 0"
-      :empty-title="tab === 'favorites' ? $t('lessons.empty.favorites') : $t('lessons.empty.catalog')"
+      :empty-title="
+        tab === 'favorites' ? $t('lessons.empty.favorites') : $t('lessons.empty.catalog')
+      "
       testid-prefix="lessons--page--state"
       @retry="catalogue.reload()"
     >
@@ -41,7 +58,12 @@ const { tab, tabs, filters, topicSelect, levelSelect, cards, hasMore, isLoading,
         </li>
       </ul>
       <div v-if="hasMore" class="flex justify-center">
-        <UiButton variant="secondary" :loading="isLoadingMore" testid-prefix="lessons--page--load-more" @click="catalogue.loadMore()">
+        <UiButton
+          variant="secondary"
+          :loading="isLoadingMore"
+          testid-prefix="lessons--page--load-more"
+          @click="catalogue.loadMore()"
+        >
           {{ $t("generic.actions.loadMore") }}
         </UiButton>
       </div>
