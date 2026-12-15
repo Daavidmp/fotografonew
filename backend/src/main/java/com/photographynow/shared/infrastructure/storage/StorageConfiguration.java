@@ -1,5 +1,7 @@
 package com.photographynow.shared.infrastructure.storage;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
 import java.net.URI;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +17,7 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
 /** Crea los clientes de S3 a partir de la configuración. Spring cierra ambos al apagar la aplicación. */
 @Configuration
+@ConditionalOnProperty(name = "app.storage.type", havingValue = "s3", matchIfMissing = true)
 @EnableConfigurationProperties(S3Properties.class)
 class StorageConfiguration {
 

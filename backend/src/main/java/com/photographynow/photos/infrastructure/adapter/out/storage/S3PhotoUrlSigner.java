@@ -1,5 +1,7 @@
 package com.photographynow.photos.infrastructure.adapter.out.storage;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
 import com.photographynow.photos.application.SignedUrl;
 import com.photographynow.photos.application.port.out.PhotoUrlSigner;
 import com.photographynow.shared.infrastructure.storage.S3Properties;
@@ -12,6 +14,7 @@ import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignReques
 
 /** Firma enlaces de lectura temporales. La firma se calcula en local, sin llamar al almacén. */
 @Component
+@ConditionalOnProperty(name = "app.storage.type", havingValue = "s3", matchIfMissing = true)
 class S3PhotoUrlSigner implements PhotoUrlSigner {
 
     private final S3Presigner presigner;
@@ -33,5 +36,11 @@ class S3PhotoUrlSigner implements PhotoUrlSigner {
                 .getObjectRequest(GetObjectRequest.builder().bucket(bucket).key(key).build())
                 .build();
         return new SignedUrl(presigner.presignGetObject(request).url().toString(), clock.instant().plus(ttl));
+    }
+
+    /** Los enlaces de S3 los comprueba el propio almacén; esta aplicación no sirve ninguno. */
+    @Override
+    public boolean verifies(String key, long expiresAtEpochSecond, String signature) {
+        return false;
     }
 }

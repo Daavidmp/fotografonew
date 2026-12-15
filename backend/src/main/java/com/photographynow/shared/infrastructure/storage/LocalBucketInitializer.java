@@ -1,5 +1,7 @@
 package com.photographynow.shared.infrastructure.storage;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
@@ -18,6 +20,8 @@ import software.amazon.awssdk.services.s3.model.CreateBucketRequest;
  */
 @Component
 @Profile("local")
+@ConditionalOnProperty(name = "app.storage.type", havingValue = "s3", matchIfMissing = true)
+
 class LocalBucketInitializer implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(LocalBucketInitializer.class);

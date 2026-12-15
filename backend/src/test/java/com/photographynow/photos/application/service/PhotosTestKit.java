@@ -3,6 +3,7 @@ package com.photographynow.photos.application.service;
 import com.photographynow.photos.application.SignedUrl;
 import com.photographynow.photos.application.port.out.ImageInspector;
 import com.photographynow.photos.application.port.out.LoadPhotoPort;
+import com.photographynow.photos.application.PhotoFile;
 import com.photographynow.photos.application.port.out.PhotoFileStore;
 import com.photographynow.photos.application.port.out.PhotoUrlSigner;
 import com.photographynow.photos.application.port.out.SavePhotoPort;
@@ -69,6 +70,11 @@ class PhotosTestKit {
         }
 
         @Override
+        public Optional<PhotoFile> read(String key) {
+            return Optional.ofNullable(stored.get(key)).map(bytes -> new PhotoFile(bytes, contentTypes.get(key)));
+        }
+
+        @Override
         public void delete(String key) {
             if (failOnDelete) {
                 throw new IllegalStateException("el almacén no responde");
@@ -95,6 +101,12 @@ class PhotosTestKit {
         @Override
         public SignedUrl signedReadUrl(String key) {
             return new SignedUrl("https://archivos.test/" + key + "?firma=abc", NOW.plusSeconds(600));
+        }
+
+        /** Solo vale la firma "abc" y mientras no haya pasado la caducidad respecto a NOW. */
+        @Override
+        public boolean verifies(String key, long expiresAtEpochSecond, String signature) {
+            return "abc".equals(signature) && expiresAtEpochSecond >= NOW.getEpochSecond();
         }
     }
 }

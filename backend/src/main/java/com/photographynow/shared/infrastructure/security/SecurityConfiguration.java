@@ -31,6 +31,8 @@ class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login",
                                 "/api/auth/refresh", "/api/auth/logout").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        // enlaces firmados a las fotos guardadas en la base de datos: la firma es la autorización
+                        .requestMatchers(HttpMethod.GET, "/api/files").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .bearerTokenResolver(new WebSocketBearerTokenResolver())   // también acepta el token de un WebSocket de navegador

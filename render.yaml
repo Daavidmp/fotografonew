@@ -1,5 +1,5 @@
 # Blueprint de Render: crea el backend (Docker) y su PostgreSQL de una vez.
-# En Render: New > Blueprint > este repositorio. Las variables con "sync: false" las pide al crear.
+# En Render: New > Blueprint > este repositorio. Solo pide ALLOWED_ORIGINS (la dirección de la web en Netlify).
 # La web NO va aquí: va en Netlify (netlify.toml).
 services:
   - type: web
@@ -29,16 +29,9 @@ services:
         generateValue: true          # clave aleatoria de 256 bits que Render guarda y no enseña
       - key: ALLOWED_ORIGINS         # la dirección de la web en Netlify, p. ej. https://photography-now.netlify.app
         sync: false
-      - key: S3_ENDPOINT             # Backblaze B2: https://s3.<región>.backblazeb2.com (sale en los datos del bucket)
-        sync: false
-      - key: S3_REGION               # Backblaze B2: la región del endpoint, p. ej. eu-central-003
-        sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_ACCESS_KEY
-        sync: false
-      - key: S3_SECRET_KEY
-        sync: false
+      - key: STORAGE_TYPE            # las fotos se guardan en la propia PostgreSQL: sin almacén ni cuentas aparte
+        value: database
+      # PUBLIC_URL no hace falta: Render da la dirección del servicio en RENDER_EXTERNAL_URL.
 
 databases:
   - name: photography-now-db

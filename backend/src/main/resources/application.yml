@@ -36,6 +36,9 @@ spring:
     locations: classpath:db/migration
 
 app:
+  # Dirección pública del backend, para los enlaces que sirve él mismo (fotos en la base de datos).
+  # Render la da sola en RENDER_EXTERNAL_URL; vacía, los enlaces son relativos (local, con el proxy de Vite).
+  public-url: ${PUBLIC_URL:${RENDER_EXTERNAL_URL:}}
   web:
     # Orígenes de la web cuando se publica aparte del backend (Netlify), separados por comas.
     # Ej.: https://photography-now.netlify.app,https://*--photography-now.netlify.app
@@ -48,6 +51,7 @@ app:
     refresh-token:
       ttl: 30d                   # sesión máxima sin volver a escribir la contraseña
   storage:
+    type: ${STORAGE_TYPE:s3}     # s3 (SeaweedFS, R2, B2...) o database (las fotos en PostgreSQL, sin cuentas aparte)
     s3:                          # cualquier servicio compatible con S3: R2, B2, AWS, MinIO
       endpoint: ${S3_ENDPOINT:}  # vacío = AWS
       region: ${S3_REGION:auto}
