@@ -2,10 +2,16 @@ import { fileURLToPath, URL } from "node:url";
 
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
-import { defineConfig } from "vite";
+import { defineConfig, type ProxyOptions } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const BACKEND = "http://localhost:8080";
+
+type ProxyServer = Parameters<NonNullable<ProxyOptions["configure"]>>[0];
+const dropOrigin = (proxy: ProxyServer) => {
+  proxy.on("proxyReq", (request) => request.removeHeader("origin"));
+  proxy.on("proxyReqWs", (request) => request.removeHeader("origin"));
+};
 
 export default defineConfig({
   plugins: [
@@ -76,10 +82,11 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    // Same origin for the SPA and the API: no CORS to configure on the backend in development.
+    // Same origin for the SPA and the API: no CORS to configure on the backend in development. The browser's Origin
+    // header is dropped because, once the host is rewritten, the backend would see a cross-origin call and refuse it.
     proxy: {
-      "/api": { target: BACKEND, changeOrigin: true },
-      "/ws": { target: BACKEND, changeOrigin: true, ws: true },
+      "/api": { target: BACKEND, changeOrigin: true, configure: dropOrigin },
+      "/ws": { target: BACKEND, changeOrigin: true, ws: true, configure: dropOrigin },
     },
   },
 });
