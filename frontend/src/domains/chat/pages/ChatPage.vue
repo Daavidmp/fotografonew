@@ -9,7 +9,7 @@ useChatConnection();
 
 <template>
   <LayoutPage :title="$t('chat.title')" testid-prefix="chat--page">
-    <div class="grid gap-6 lg:grid-cols-[22rem_1fr]">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <ChatConversationList />
       <div class="hidden lg:block">
         <UiEmptyState
