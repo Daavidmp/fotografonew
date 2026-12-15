@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
 import { useNavEntries } from "~/app/composables/useNavEntries";
+import logoMarkUrl from "~/assets/logo-mark.png";
 import UiIcon from "~/shared/components/display/UiIcon.vue";
 
 const { entries } = useNavEntries();
@@ -13,12 +14,14 @@ const { entries } = useNavEntries();
   >
     <RouterLink
       to="/"
-      class="flex items-center gap-2 px-2 text-lg font-bold tracking-tight"
+      class="flex items-center gap-3 px-1 text-lg font-bold tracking-tight"
       data-testid="layout--nav--brand-btn"
     >
-      <span class="flex size-8 items-center justify-center rounded-control bg-accent text-on-accent"
-        ><UiIcon name="camera" :size="18"
-      /></span>
+      <img
+        :src="logoMarkUrl"
+        alt=""
+        class="size-11 shrink-0 drop-shadow-lg drop-shadow-accent/40"
+      />
       Photography Now
     </RouterLink>
     <nav :aria-label="$t('nav.mainNavigation')" class="flex flex-col gap-1">
