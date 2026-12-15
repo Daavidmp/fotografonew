@@ -1,3 +1,4 @@
+import { backendSocketUrl } from "~/shared/infrastructure/backendOrigin";
 import type { MessageDto } from "./chat.service";
 
 /**
@@ -37,7 +38,7 @@ let retryTimer: ReturnType<typeof setTimeout> | undefined;
 let closeTimer: ReturnType<typeof setTimeout> | undefined;
 
 function socketUrl(): string {
-  return `${location.protocol === "https:" ? "wss://" : "ws://"}${location.host}${SOCKET_PATH}`;
+  return backendSocketUrl(SOCKET_PATH);
 }
 
 /** The access token's own `exp` (the server closes the socket when it passes); unreadable counts as expired. */

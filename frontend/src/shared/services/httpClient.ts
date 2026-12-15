@@ -9,6 +9,8 @@
  *  - `onError`    runs when nothing recovered it and ALWAYS ends in a rejection.
  */
 
+import { backendUrl } from "~/shared/infrastructure/backendOrigin";
+
 export interface RequestConfig {
   /** Relative to `baseURL`, e.g. `/api/photos`. */
   url: string;
@@ -181,7 +183,8 @@ export class ApiService {
   }
 }
 
-function buildUrl(url: string, params?: Record<string, unknown>): string {
+function buildUrl(path: string, params?: Record<string, unknown>): string {
+  const url = backendUrl(path);
   if (!params) return url;
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {

@@ -1,0 +1,39 @@
+# Web de Photography Now en Netlify. Solo el frontend: el backend (Spring Boot) vive en otro alojamiento y la web
+# lo encuentra por la variable VITE_API_URL, que se pone en Netlify (Site configuration > Environment variables).
+[build]
+  base = "frontend"
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Es una SPA con rutas del navegador: cualquier ruta que no sea un archivo devuelve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# El service worker y el manifiesto se revisan siempre, para que una versión nueva llegue en la siguiente visita.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Type = "application/manifest+json"
+
+# Los archivos con huella en el nombre no cambian nunca.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
