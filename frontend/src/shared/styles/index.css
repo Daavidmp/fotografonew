@@ -2,13 +2,29 @@
 @import "./colors.css";
 
 @layer base {
+  /* A fixed-size app on phones: no pinch or double-tap zoom, no font inflation, and nothing ever scrolls sideways. */
   html {
     color-scheme: dark;
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-surface-page font-sans text-text-primary antialiased;
     min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safari on iPhone zooms into any field whose text is under 16px when it gets focus. */
+  @media (max-width: 639px) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em) !important;
+    }
   }
 
   /* One visible focus ring for every interactive element, keyboard users included. */
