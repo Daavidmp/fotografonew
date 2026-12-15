@@ -20,7 +20,12 @@ public interface UserDirectoryUseCase {
     /**
      * @param staff  {@code true} si es corrector, instructor o administrador
      * @param active {@code true} si la cuenta no está suspendida ni borrada
+     * @param avatarUrl foto de perfil pública, o {@code null} si no tiene
      */
-    record DirectoryEntry(UUID id, String displayName, boolean staff, boolean active) {
+    record DirectoryEntry(UUID id, String displayName, boolean staff, boolean active, String avatarUrl) {
+        /** Sin foto de perfil. */
+        public DirectoryEntry(UUID id, String displayName, boolean staff, boolean active) {
+            this(id, displayName, staff, active, null);
+        }
     }
 }

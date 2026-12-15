@@ -21,7 +21,8 @@ final class UserPersistenceMapper {
                 entity.roles,
                 entity.status,
                 entity.createdAt,
-                entity.lastLoginAt);
+                entity.lastLoginAt,
+                entity.avatarUrl);
     }
 
     static UserJpaEntity toEntity(User user) {
@@ -35,6 +36,7 @@ final class UserPersistenceMapper {
         entity.roles = new HashSet<>(user.roles());
         entity.createdAt = user.createdAt();
         entity.lastLoginAt = user.lastLoginAt();
+        entity.avatarUrl = user.avatarUrl();
         return entity;
     }
 }

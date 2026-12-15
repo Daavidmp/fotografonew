@@ -33,9 +33,9 @@ class PublicProfileController {
         return directory.findAll(new LinkedHashSet<>(ids)).stream().map(PublicProfileResponse::from).toList();
     }
 
-    record PublicProfileResponse(String id, String displayName, boolean staff, boolean active) {
+    record PublicProfileResponse(String id, String displayName, boolean staff, boolean active, String avatarUrl) {
         static PublicProfileResponse from(UserDirectoryUseCase.DirectoryEntry e) {
-            return new PublicProfileResponse(e.id().toString(), e.displayName(), e.staff(), e.active());
+            return new PublicProfileResponse(e.id().toString(), e.displayName(), e.staff(), e.active(), e.avatarUrl());
         }
     }
 }

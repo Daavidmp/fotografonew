@@ -8,7 +8,7 @@ import java.util.List;
 
 /** Lo que la API cuenta de un usuario. Nunca incluye el hash de la contraseña. */
 record UserResponse(String id, String email, String displayName, ExperienceLevel experienceLevel,
-                    List<Role> roles, Instant createdAt) {
+                    List<Role> roles, Instant createdAt, String avatarUrl) {
 
     static UserResponse from(User user) {
         return new UserResponse(
@@ -17,6 +17,7 @@ record UserResponse(String id, String email, String displayName, ExperienceLevel
                 user.displayName(),
                 user.experienceLevel(),
                 user.roles().stream().sorted().toList(),
-                user.createdAt());
+                user.createdAt(),
+                user.avatarUrl());
     }
 }

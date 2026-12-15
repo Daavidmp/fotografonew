@@ -29,7 +29,7 @@ class IdentityDirectoryAdapter implements BookingDirectoryPort {
             return people;
         }
         for (UserDirectoryUseCase.DirectoryEntry entry : userDirectory.findAll(userIds)) {
-            people.put(entry.id(), new PersonRef(entry.id(), entry.displayName(), entry.active()));
+            people.put(entry.id(), new PersonRef(entry.id(), entry.displayName(), entry.active(), entry.avatarUrl()));
         }
         return people;
     }

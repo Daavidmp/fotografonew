@@ -15,17 +15,18 @@ public final class User {
     public static final int MAX_DISPLAY_NAME_LENGTH = 80;
 
     private final UserId id;
-    private final Email email;
-    private final String passwordHash;          // null si solo entra con Google/Apple
-    private final String displayName;
-    private final ExperienceLevel experienceLevel;
+    private Email email;
+    private String passwordHash;                // null si solo entra con Google/Apple
+    private String displayName;
+    private ExperienceLevel experienceLevel;
     private Set<Role> roles;
     private final UserStatus status;
     private final Instant createdAt;
     private Instant lastLoginAt;
+    private final String avatarUrl;             // null si no ha puesto foto
 
     private User(UserId id, Email email, String passwordHash, String displayName, ExperienceLevel experienceLevel,
-                 Set<Role> roles, UserStatus status, Instant createdAt, Instant lastLoginAt) {
+                 Set<Role> roles, UserStatus status, Instant createdAt, Instant lastLoginAt, String avatarUrl) {
         this.id = Objects.requireNonNull(id);
         this.email = Objects.requireNonNull(email);
         this.passwordHash = passwordHash;
@@ -35,6 +36,7 @@ public final class User {
         this.status = Objects.requireNonNull(status);
         this.createdAt = Objects.requireNonNull(createdAt);
         this.lastLoginAt = lastLoginAt;
+        this.avatarUrl = avatarUrl;
     }
 
     /** Alta de una cuenta nueva con contraseña. {@code passwordHash} ya viene cifrado: el dominio nunca ve la clave en claro. */
@@ -43,14 +45,22 @@ public final class User {
         Objects.requireNonNull(passwordHash, "El hash de la contraseña es obligatorio");
         return new User(UserId.generate(), email, passwordHash, validDisplayName(displayName),
                 experienceLevel == null ? ExperienceLevel.BEGINNER : experienceLevel,
-                EnumSet.of(Role.STUDENT), UserStatus.ACTIVE, now, null);
+                EnumSet.of(Role.STUDENT), UserStatus.ACTIVE, now, null, null);
     }
 
     /** Reconstruye un usuario ya guardado. No aplica reglas de alta: los datos ya eran válidos. */
     public static User restore(UserId id, Email email, String passwordHash, String displayName,
                                ExperienceLevel experienceLevel, Set<Role> roles, UserStatus status,
                                Instant createdAt, Instant lastLoginAt) {
-        return new User(id, email, passwordHash, displayName, experienceLevel, roles, status, createdAt, lastLoginAt);
+        return restore(id, email, passwordHash, displayName, experienceLevel, roles, status, createdAt, lastLoginAt, null);
+    }
+
+    /** Igual que el anterior, con la foto de perfil guardada (puede ser nula). */
+    public static User restore(UserId id, Email email, String passwordHash, String displayName,
+                               ExperienceLevel experienceLevel, Set<Role> roles, UserStatus status,
+                               Instant createdAt, Instant lastLoginAt, String avatarUrl) {
+        return new User(id, email, passwordHash, displayName, experienceLevel, roles, status, createdAt, lastLoginAt,
+                avatarUrl);
     }
 
     public boolean canLogin() {
@@ -67,6 +77,25 @@ public final class User {
         EnumSet<Role> updated = roles.isEmpty() ? EnumSet.noneOf(Role.class) : EnumSet.copyOf(roles);
         updated.add(role);
         this.roles = Collections.unmodifiableSet(updated);
+    }
+
+    /** Cambia el nombre visible, con las mismas reglas que en el alta. */
+    public void rename(String newDisplayName) {
+        this.displayName = validDisplayName(newDisplayName);
+    }
+
+    /** Cambia el correo. Que no lo tenga otra cuenta lo comprueba quien llama: el dominio no ve las demás. */
+    public void changeEmail(Email newEmail) {
+        this.email = Objects.requireNonNull(newEmail);
+    }
+
+    public void changeExperienceLevel(ExperienceLevel level) {
+        this.experienceLevel = Objects.requireNonNull(level);
+    }
+
+    /** {@code newHash} ya viene cifrado, como en el alta. */
+    public void changePasswordHash(String newHash) {
+        this.passwordHash = Objects.requireNonNull(newHash);
     }
 
     private static String validDisplayName(String value) {
@@ -89,4 +118,5 @@ public final class User {
     public UserStatus status() { return status; }
     public Instant createdAt() { return createdAt; }
     public Instant lastLoginAt() { return lastLoginAt; }
+    public String avatarUrl() { return avatarUrl; }
 }

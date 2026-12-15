@@ -5,6 +5,7 @@ import com.photographynow.identity.domain.InvalidCredentialsException;
 import com.photographynow.identity.domain.InvalidRefreshTokenException;
 import com.photographynow.identity.domain.InvalidUserDataException;
 import com.photographynow.identity.domain.UserNotFoundException;
+import com.photographynow.identity.domain.WrongPasswordException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -27,6 +28,11 @@ class IdentityExceptionHandler {
     @ExceptionHandler(InvalidCredentialsException.class)
     ProblemDetail invalidCredentials(InvalidCredentialsException e) {
         return problem(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas", e.getMessage());
+    }
+
+    @ExceptionHandler(WrongPasswordException.class)
+    ProblemDetail wrongPassword(WrongPasswordException e) {
+        return problem(HttpStatus.FORBIDDEN, "Contraseña incorrecta", e.getMessage());
     }
 
     @ExceptionHandler(InvalidRefreshTokenException.class)

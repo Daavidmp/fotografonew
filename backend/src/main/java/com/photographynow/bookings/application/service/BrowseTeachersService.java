@@ -56,7 +56,8 @@ class BrowseTeachersService implements BrowseTeachersUseCase {
         return rows.stream()
                 .filter(row -> people.containsKey(row.userId()) && people.get(row.userId()).active())
                 .map(row -> new TeacherSummary(row.userId(), people.get(row.userId()).displayName(), row.headline(),
-                        row.sessionPriceCents(), row.sessionMinutes(), row.topics(), row.nextSlotAt()))
+                        row.sessionPriceCents(), row.sessionMinutes(), row.topics(), row.nextSlotAt(),
+                        people.get(row.userId()).avatarUrl()))
                 .toList();
     }
 
@@ -70,7 +71,7 @@ class BrowseTeachersService implements BrowseTeachersUseCase {
         Instant now = clock.instant();
         return new TeacherDetail(teacherId, person.displayName(), profile.headline(), profile.bio(),
                 profile.sessionPriceCents(), profile.sessionMinutes(), List.copyOf(profile.topics()),
-                slots.findOpenFuture(teacherId, now, MAX_OPEN_SLOTS));
+                slots.findOpenFuture(teacherId, now, MAX_OPEN_SLOTS), person.avatarUrl());
     }
 
     private BookingNotFoundException notFound() {

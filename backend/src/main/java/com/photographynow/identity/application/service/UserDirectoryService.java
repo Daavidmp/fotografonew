@@ -36,6 +36,7 @@ class UserDirectoryService implements UserDirectoryUseCase {
 
     private static DirectoryEntry entry(User user) {
         boolean staff = user.roles().stream().anyMatch(role -> role != Role.STUDENT);
-        return new DirectoryEntry(user.id().value(), user.displayName(), staff, user.status() == UserStatus.ACTIVE);
+        return new DirectoryEntry(user.id().value(), user.displayName(), staff, user.status() == UserStatus.ACTIVE,
+                user.avatarUrl());
     }
 }

@@ -35,6 +35,9 @@ class UserJpaEntity {
     @Column(name = "display_name", nullable = false)
     String displayName;
 
+    @Column(name = "avatar_url")
+    String avatarUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "experience_level", nullable = false)
     ExperienceLevel experienceLevel;
