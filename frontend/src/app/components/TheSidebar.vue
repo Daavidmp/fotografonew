@@ -14,13 +14,13 @@ const { entries } = useNavEntries();
   >
     <RouterLink
       to="/"
-      class="flex items-center gap-3 px-1 text-lg font-bold tracking-tight"
+      class="flex items-center gap-3 px-1 text-xl font-bold leading-tight tracking-tight"
       data-testid="layout--nav--brand-btn"
     >
       <img
         :src="logoMarkUrl"
         alt=""
-        class="size-11 shrink-0 drop-shadow-lg drop-shadow-accent/40"
+        class="size-16 shrink-0 drop-shadow-lg drop-shadow-accent/40"
       />
       Photography Now
     </RouterLink>

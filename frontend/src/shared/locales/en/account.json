@@ -44,5 +44,14 @@
     "action": "Install",
     "manualBefore": "On iPhone or iPad: tap",
     "manualAfter": "and then “Add to Home Screen”."
+  },
+  "tabs": {
+    "profile": "My account",
+    "courses": "My courses"
+  },
+  "theme": "Theme",
+  "themes": {
+    "dark": "Dark blue",
+    "light": "White"
   }
 }

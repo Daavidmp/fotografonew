@@ -44,5 +44,14 @@
     "action": "Instalar",
     "manualBefore": "En el iPhone o el iPad: pulsa",
     "manualAfter": "y luego «Añadir a pantalla de inicio»."
+  },
+  "tabs": {
+    "profile": "Mi cuenta",
+    "courses": "Mis cursos"
+  },
+  "theme": "Tema",
+  "themes": {
+    "dark": "Azul oscuro",
+    "light": "Blanco"
   }
 }

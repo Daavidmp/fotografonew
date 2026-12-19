@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 import { accountRoutes } from "~/domains/account/account.routes";
 import { authRoutes } from "~/domains/auth/auth.routes";
-import { bookingsRoutes } from "~/domains/bookings/bookings.routes";
 import { challengesRoutes } from "~/domains/challenges/challenges.routes";
 import { chatRoutes } from "~/domains/chat/chat.routes";
 import { correctionsRoutes } from "~/domains/corrections/corrections.routes";
@@ -24,7 +23,6 @@ const routes: RouteRecordRaw[] = [
   ...challengesRoutes,
   ...referencesRoutes,
   ...progressRoutes,
-  ...bookingsRoutes,
   ...plansRoutes,
   ...notificationsRoutes,
   ...accountRoutes,

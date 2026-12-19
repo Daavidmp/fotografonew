@@ -22,12 +22,10 @@ export const NAV_ENTRIES: NavEntry[] = [
     icon: "camera",
     primary: true,
   },
-  { id: "chat", labelKey: "nav.chat", to: "/chat", icon: "message-circle", primary: true },
   { id: "lessons", labelKey: "nav.lessons", to: "/lessons", icon: "book-open", primary: true },
   { id: "challenges", labelKey: "nav.challenges", to: "/challenges", icon: "target" },
   { id: "references", labelKey: "nav.references", to: "/references", icon: "film" },
   { id: "progress", labelKey: "nav.progress", to: "/progress", icon: "trophy" },
-  { id: "teachers", labelKey: "nav.teachers", to: "/teachers", icon: "users" },
   { id: "plans", labelKey: "nav.plans", to: "/plans", icon: "credit-card" },
   {
     id: "corrector",
@@ -36,6 +34,5 @@ export const NAV_ENTRIES: NavEntry[] = [
     icon: "check",
     staffOnly: true,
   },
-  { id: "agenda", labelKey: "nav.agenda", to: "/staff/agenda", icon: "calendar", staffOnly: true },
   { id: "profile", labelKey: "nav.profile", to: "/profile", icon: "user", primary: true },
 ];

@@ -10,12 +10,14 @@ import { detectInitialLocale } from "~/shared/i18n/localePreference";
 import { useDispatcher } from "~/shared/infrastructure/feedback";
 import { setLocale, useI18n } from "~/shared/infrastructure/i18n";
 import { lockViewportZoom } from "~/shared/infrastructure/fixedViewport";
+import { applyTheme, savedTheme } from "~/shared/infrastructure/theme";
 import { listenForInstallPrompt } from "~/shared/infrastructure/installPrompt";
 import { useRouter as useNavigationRouter } from "~/shared/infrastructure/navigation";
 import { useApplicationStore } from "~/shared/stores/application";
 import { useAuthenticationStore } from "~/shared/stores/authentication";
 
 async function bootstrap(): Promise<void> {
+  applyTheme(savedTheme());
   lockViewportZoom();
   listenForInstallPrompt();
   // The locale is loaded before mounting so the first render already has its texts, and set on the instance right

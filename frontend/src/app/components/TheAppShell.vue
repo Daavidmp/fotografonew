@@ -2,6 +2,7 @@
 import { RouterLink } from "vue-router";
 import logoMarkUrl from "~/assets/logo-mark.png";
 import { NotificationsBell } from "~/domains/notifications";
+import { PlanAdBanner } from "~/domains/plans";
 import TheBottomNav from "./TheBottomNav.vue";
 import TheSidebar from "./TheSidebar.vue";
 </script>
@@ -17,14 +18,15 @@ import TheSidebar from "./TheSidebar.vue";
         <!-- On a phone the sidebar is hidden, so the brand lives here. -->
         <RouterLink
           to="/"
-          class="flex items-center gap-2 font-bold tracking-tight lg:hidden"
+          class="flex items-center gap-2.5 text-lg font-bold tracking-tight lg:hidden"
           data-testid="layout--app--brand-btn"
         >
-          <img :src="logoMarkUrl" alt="" class="size-9" />
+          <img :src="logoMarkUrl" alt="" class="size-12" />
           Photography Now
         </RouterLink>
         <NotificationsBell />
       </header>
+      <PlanAdBanner />
       <slot />
     </main>
     <TheBottomNav />
