@@ -2,16 +2,16 @@
   "title": "Planes",
   "subtitle": "Elige cómo quieres aprender",
   "catalogue": "Planes disponibles",
-  "priceTbd": "Precio por definir",
   "perMonth": "{price} / mes",
   "perYear": "{price} / año",
   "unlimited": "Sin límite",
-  "quota": "{count} corrección al mes | {count} correcciones al mes",
+  "quota": "{count} corrección al día | {count} correcciones al día",
   "corrections": "Correcciones",
   "trial": "{days} días de prueba",
   "features": {
     "adFree": "Sin anuncios",
-    "allLessons": "Todas las clases"
+    "allLessons": "Todas las clases",
+    "withAds": "Con anuncios"
   },
   "interval": {
     "label": "Facturación",
@@ -48,5 +48,11 @@
     "paymentUnavailable": "El pago todavía no está disponible. Estamos trabajando en ello: vuelve a intentarlo más adelante.",
     "alreadySubscribed": "Ya tienes una suscripción vigente.",
     "failed": "No hemos podido empezar la prueba. Inténtalo de nuevo."
+  },
+  "free": "Gratis",
+  "ad": {
+    "label": "Publicidad",
+    "text": "Hazte Premium: correcciones sin límite, todas las clases y sin anuncios.",
+    "cta": "Quitar anuncios"
   }
 }

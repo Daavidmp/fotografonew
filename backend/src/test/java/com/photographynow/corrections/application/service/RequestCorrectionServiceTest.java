@@ -72,10 +72,12 @@ class RequestCorrectionServiceTest {
     }
 
     @Test
-    void the_quota_resets_on_the_first_of_the_month_utc() {
+    void the_quota_resets_at_midnight_spanish_time() {
         kit.quota.limit = Optional.of(1);
-        kit.requestBy(kit.ana);                       // 15 de diciembre
-        kit.clock.advance(Duration.ofDays(17));       // 1 de enero
+        kit.requestBy(kit.ana);                       // 15 de diciembre, 11:00 en España
+        kit.clock.advance(Duration.ofHours(12));      // 23:00 en España: el mismo día
+        assertThatThrownBy(() -> kit.requestBy(kit.ana)).isInstanceOf(QuotaExceededException.class);
+        kit.clock.advance(Duration.ofHours(1));       // medianoche en España: día nuevo
 
         assertThat(kit.requestBy(kit.ana)).isNotNull();
     }

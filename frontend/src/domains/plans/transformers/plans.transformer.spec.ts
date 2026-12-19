@@ -17,7 +17,7 @@ const plan = (over: Partial<PlanDto> = {}): PlanDto => ({
   monthlyPriceCents: 999,
   yearlyPriceCents: null,
   currency: "EUR",
-  monthlyCorrectionQuota: null,
+  dailyCorrectionQuota: null,
   adFree: true,
   allLessons: true,
   trialDays: 7,
@@ -35,22 +35,31 @@ const subscription = (over: Partial<SubscriptionDto> = {}): SubscriptionDto => (
   currentPeriodEnd: "2027-01-15T00:00:00Z",
   cancelAtPeriodEnd: false,
   premium: true,
-  monthlyCorrectionQuota: null,
+  dailyCorrectionQuota: null,
   adFree: true,
   ...over,
 });
 
 describe("plans.transformer", () => {
-  it("should format a price only when there is one and say it is undefined otherwise", () => {
-    const view = toPlanView(plan(), i18n);
+  it("should format the price of a paid plan and call a plan without one free", () => {
+    const view = toPlanView(plan({ monthlyPriceCents: 1999, yearlyPriceCents: 21000 }), i18n);
 
-    expect(view.monthlyPriceLabel).toBe('plans.perMonth:{"price":"currency(9.99)"}');
-    expect(view.yearlyPriceLabel).toBe("plans.priceTbd");
+    expect(view.monthlyPriceLabel).toBe('plans.perMonth:{"price":"currency(19.99)"}');
+    expect(view.yearlyPriceLabel).toBe('plans.perYear:{"price":"currency(210)"}');
+    expect(toPlanView(plan({ monthlyPriceCents: null }), i18n).monthlyPriceLabel).toBe(
+      "plans.free",
+    );
+    expect(toPlanView(plan({ monthlyPriceCents: 0 }), i18n).monthlyPriceLabel).toBe("plans.free");
   });
 
-  it("should call a null quota unlimited and a number a monthly allowance", () => {
+  it("should say whether the plan has ads", () => {
+    expect(toPlanView(plan(), i18n).features).toContain("plans.features.adFree");
+    expect(toPlanView(plan({ adFree: false }), i18n).features).toContain("plans.features.withAds");
+  });
+
+  it("should call a null quota unlimited and a number a daily allowance", () => {
     expect(toPlanView(plan(), i18n).quotaLabel).toBe("plans.unlimited");
-    expect(toPlanView(plan({ monthlyCorrectionQuota: 1 }), i18n).quotaLabel).toBe(
+    expect(toPlanView(plan({ dailyCorrectionQuota: 1 }), i18n).quotaLabel).toBe(
       'plans.quota:{"count":1}',
     );
   });

@@ -1,7 +1,0 @@
-{
-  "subsystems": {
-    "Teacher": "Teacher directory and profile: cards, filter",
-    "Slot": "Availability slots: day groups to pick from, rows and form to publish them",
-    "Agenda": "The teacher's own agenda: profile form and booking rows"
-  }
-}

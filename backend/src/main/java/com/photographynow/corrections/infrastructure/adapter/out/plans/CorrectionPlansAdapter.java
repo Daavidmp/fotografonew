@@ -25,8 +25,8 @@ class CorrectionPlansAdapter implements CorrectionQuotaPort {
     }
 
     @Override
-    public Optional<Integer> monthlyQuota(UUID studentId) {
-        return plans.monthlyCorrectionQuota(studentId);
+    public Optional<Integer> dailyQuota(UUID studentId) {
+        return plans.dailyCorrectionQuota(studentId);
     }
 
     @Override

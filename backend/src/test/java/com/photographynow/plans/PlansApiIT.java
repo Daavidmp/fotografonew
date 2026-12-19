@@ -62,17 +62,18 @@ class PlansApiIT {
     // ------------------------------------------------------------------ catálogo
 
     @Test
-    void the_catalogue_lists_the_active_plans_with_undefined_prices_as_null() throws Exception {
+    void the_catalogue_lists_the_active_plans_with_their_prices() throws Exception {
         User ana = newUser();
 
         mvc.perform(get("/api/plans").header("Authorization", "Bearer " + ana.token()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].code", hasItems("FREE", "PREMIUM")))
                 .andExpect(jsonPath("$[0].code").value("FREE"))
-                .andExpect(jsonPath("$[0].monthlyCorrectionQuota").value(1))
+                .andExpect(jsonPath("$[0].dailyCorrectionQuota").value(1))
                 .andExpect(jsonPath("$[1].code").value("PREMIUM"))
-                .andExpect(jsonPath("$[1].monthlyPriceCents").value(nullValue()))
-                .andExpect(jsonPath("$[1].monthlyCorrectionQuota").value(nullValue()))
+                .andExpect(jsonPath("$[1].monthlyPriceCents").value(1999))
+                .andExpect(jsonPath("$[1].yearlyPriceCents").value(21000))
+                .andExpect(jsonPath("$[1].dailyCorrectionQuota").value(nullValue()))
                 .andExpect(jsonPath("$[1].allLessons").value(true))
                 .andExpect(jsonPath("$[1].trialDays").value(7));
     }
@@ -98,7 +99,7 @@ class PlansApiIT {
                 .andExpect(jsonPath("$.id").value(nullValue()))
                 .andExpect(jsonPath("$.status").value(nullValue()))
                 .andExpect(jsonPath("$.premium").value(false))
-                .andExpect(jsonPath("$.monthlyCorrectionQuota").value(1))
+                .andExpect(jsonPath("$.dailyCorrectionQuota").value(1))
                 .andExpect(jsonPath("$.adFree").value(false));
     }
 
@@ -116,7 +117,7 @@ class PlansApiIT {
                 .andExpect(jsonPath("$.trialEndsAt").isNotEmpty())
                 .andExpect(jsonPath("$.cancelAtPeriodEnd").value(false))
                 .andExpect(jsonPath("$.premium").value(true))
-                .andExpect(jsonPath("$.monthlyCorrectionQuota").value(nullValue()));
+                .andExpect(jsonPath("$.dailyCorrectionQuota").value(nullValue()));
 
         mvc.perform(get("/api/subscriptions/me").header("Authorization", "Bearer " + ana.token()))
                 .andExpect(jsonPath("$.planCode").value("PREMIUM"))
@@ -271,16 +272,16 @@ class PlansApiIT {
         User luis = newUser();
 
         assertThat(premiumAccess.hasPremium(ana.uuid())).isFalse();
-        assertThat(premiumAccess.monthlyCorrectionQuota(ana.uuid())).contains(1);
+        assertThat(premiumAccess.dailyCorrectionQuota(ana.uuid())).contains(1);
 
         start(ana, "PREMIUM", "MONTH").andExpect(status().isCreated());
         assertThat(premiumAccess.hasPremium(ana.uuid())).isTrue();
-        assertThat(premiumAccess.monthlyCorrectionQuota(ana.uuid())).isEmpty();
+        assertThat(premiumAccess.dailyCorrectionQuota(ana.uuid())).isEmpty();
         assertThat(premiumAccess.hasPremium(luis.uuid())).isFalse();
 
         backdate(ana);
         assertThat(premiumAccess.hasPremium(ana.uuid())).isFalse();   // caducada, aunque el job no haya pasado
-        assertThat(premiumAccess.monthlyCorrectionQuota(ana.uuid())).contains(1);
+        assertThat(premiumAccess.dailyCorrectionQuota(ana.uuid())).contains(1);
         assertThat(premiumAccess.hasPremium(UUID.randomUUID())).isFalse();   // desconocida: sin excepción
     }
 

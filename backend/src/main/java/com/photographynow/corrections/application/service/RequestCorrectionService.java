@@ -10,7 +10,7 @@ import com.photographynow.corrections.domain.PhotoNotAvailableException;
 import com.photographynow.corrections.domain.QuotaExceededException;
 import java.time.Clock;
 import java.time.Instant;
-import java.time.ZoneOffset;
+import java.time.ZoneId;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 class RequestCorrectionService implements RequestCorrectionUseCase {
+
+    private static final ZoneId SPAIN = ZoneId.of("Europe/Madrid");
 
     private final CorrectionPhotosPort photos;
     private final SaveCorrectionPort saveCorrection;
@@ -40,7 +42,7 @@ class RequestCorrectionService implements RequestCorrectionUseCase {
             throw new PhotoNotAvailableException();   // no se distingue "no existe" de "es de otra persona"
         }
         Instant now = clock.instant();
-        enforceMonthlyQuota(command.studentId(), now);
+        enforceDailyQuota(command.studentId(), now);
 
         Correction correction = Correction.request(command.studentId(), command.photoId(),
                 command.topics(), command.marks(), command.note(), now);
@@ -49,11 +51,11 @@ class RequestCorrectionService implements RequestCorrectionUseCase {
         return saved;
     }
 
-    /** El mes natural en UTC. Sin límite (Premium) no se cuenta nada. */
-    private void enforceMonthlyQuota(UUID studentId, Instant now) {
-        quota.monthlyQuota(studentId).ifPresent(limit -> {
-            Instant monthStart = now.atZone(ZoneOffset.UTC).toLocalDate().withDayOfMonth(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-            if (quota.usedSinceLocking(studentId, monthStart) >= limit) {
+    /** El día natural en hora de España: el cupo se renueva a medianoche. Sin límite (Premium) no se cuenta nada. */
+    private void enforceDailyQuota(UUID studentId, Instant now) {
+        quota.dailyQuota(studentId).ifPresent(limit -> {
+            Instant dayStart = now.atZone(SPAIN).toLocalDate().atStartOfDay(SPAIN).toInstant();
+            if (quota.usedSinceLocking(studentId, dayStart) >= limit) {
                 throw new QuotaExceededException(limit);
             }
         });

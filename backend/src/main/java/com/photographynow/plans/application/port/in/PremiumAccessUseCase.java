@@ -12,7 +12,7 @@ public interface PremiumAccessUseCase {
     boolean hasPremium(UUID userId);
 
     /**
-     * Correcciones al mes que le tocan; vacío significa sin límite. Sin suscripción vigente se aplica el plan FREE.
+     * Correcciones al día que le tocan; vacío significa sin límite. Sin suscripción vigente se aplica el plan FREE.
      */
-    Optional<Integer> monthlyCorrectionQuota(UUID userId);
+    Optional<Integer> dailyCorrectionQuota(UUID userId);
 }

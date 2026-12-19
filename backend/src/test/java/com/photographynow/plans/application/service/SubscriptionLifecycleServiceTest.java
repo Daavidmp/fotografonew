@@ -25,7 +25,7 @@ class SubscriptionLifecycleServiceTest {
         assertThat(view.id()).isNull();
         assertThat(view.status()).isNull();
         assertThat(view.premium()).isFalse();
-        assertThat(view.monthlyCorrectionQuota()).isEqualTo(1);
+        assertThat(view.dailyCorrectionQuota()).isEqualTo(1);
     }
 
     @Test
@@ -36,7 +36,7 @@ class SubscriptionLifecycleServiceTest {
         assertThat(view.planCode()).isEqualTo("PREMIUM");
         assertThat(view.status()).isEqualTo(SubscriptionStatus.TRIALING);
         assertThat(view.premium()).isTrue();
-        assertThat(view.monthlyCorrectionQuota()).isNull();
+        assertThat(view.dailyCorrectionQuota()).isNull();
         assertThat(kit.getMine.get(kit.luis).planCode()).isEqualTo("FREE");
     }
 
@@ -93,18 +93,18 @@ class SubscriptionLifecycleServiceTest {
     @Test
     void premium_and_quota_follow_the_live_subscription_and_fall_back_to_free() {
         assertThat(kit.access.hasPremium(kit.ana)).isFalse();
-        assertThat(kit.access.monthlyCorrectionQuota(kit.ana)).contains(1);
+        assertThat(kit.access.dailyCorrectionQuota(kit.ana)).contains(1);
 
         kit.start.start(kit.ana, "PREMIUM", BillingInterval.MONTH);
         assertThat(kit.access.hasPremium(kit.ana)).isTrue();
-        assertThat(kit.access.monthlyCorrectionQuota(kit.ana)).isEmpty();                              // sin límite
+        assertThat(kit.access.dailyCorrectionQuota(kit.ana)).isEmpty();                              // sin límite
 
         kit.activate.activate(new Command(kit.luis, "PRO", BillingInterval.MONTH, null, null));
-        assertThat(kit.access.monthlyCorrectionQuota(kit.luis)).isEqualTo(Optional.of(20));
+        assertThat(kit.access.dailyCorrectionQuota(kit.luis)).isEqualTo(Optional.of(20));
 
         kit.clock.advance(Duration.ofDays(8));                                                         // caduca la prueba de Ana
         assertThat(kit.access.hasPremium(kit.ana)).isFalse();
-        assertThat(kit.access.monthlyCorrectionQuota(kit.ana)).contains(1);
+        assertThat(kit.access.dailyCorrectionQuota(kit.ana)).contains(1);
     }
 
     @Test

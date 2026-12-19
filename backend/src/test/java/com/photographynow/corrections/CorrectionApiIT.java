@@ -139,7 +139,7 @@ class CorrectionApiIT {
     // ------------------------------------------------------------------ cupo del plan, premios y avisos
 
     @Test
-    void the_free_plan_allows_one_correction_a_month_and_answers_402_after() throws Exception {
+    void the_free_plan_allows_one_correction_a_day_and_answers_402_after() throws Exception {
         User ana = newFreeUser();
 
         request(ana, newPhoto(ana), "[]", "[]", null).andExpect(status().isCreated());
@@ -638,7 +638,7 @@ class CorrectionApiIT {
         return user;
     }
 
-    /** Una alumna con el plan gratuito (1 corrección al mes). */
+    /** Una alumna con el plan gratuito (1 corrección al día). */
     private User newFreeUser() throws Exception {
         String email = "u" + UUID.randomUUID().toString().substring(0, 8) + "@test.com";
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)

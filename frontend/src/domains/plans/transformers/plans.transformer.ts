@@ -34,10 +34,10 @@ export interface SubscriptionView {
   hasLiveSubscription: boolean;
 }
 
-/** A price is only formatted when there is one; `null` is "to be defined". */
+/** A plan without a price (`null` or 0) is the free one. */
 function priceLabel(cents: number | null, perKey: string, i18n: PlansI18n): string {
-  return cents === null
-    ? i18n.t("plans.priceTbd")
+  return cents === null || cents === 0
+    ? i18n.t("plans.free")
     : i18n.t(perKey, { price: i18n.n(cents / CENTS, "currency") });
 }
 
@@ -49,14 +49,14 @@ function quotaLabel(quota: number | null, i18n: I18nLike): string {
 
 export function toPlanView(dto: PlanDto, i18n: PlansI18n): PlanView {
   const features: string[] = [];
-  if (dto.adFree) features.push(i18n.t("plans.features.adFree"));
+  features.push(i18n.t(dto.adFree ? "plans.features.adFree" : "plans.features.withAds"));
   if (dto.allLessons) features.push(i18n.t("plans.features.allLessons"));
   return {
     code: dto.code,
     name: dto.name,
     monthlyPriceLabel: priceLabel(dto.monthlyPriceCents, "plans.perMonth", i18n),
     yearlyPriceLabel: priceLabel(dto.yearlyPriceCents, "plans.perYear", i18n),
-    quotaLabel: quotaLabel(dto.monthlyCorrectionQuota, i18n),
+    quotaLabel: quotaLabel(dto.dailyCorrectionQuota, i18n),
     trialLabel: dto.trialDays > 0 ? i18n.t("plans.trial", { days: dto.trialDays }) : "",
     features,
     canTry: dto.code !== FREE_PLAN_CODE && dto.trialDays > 0,
@@ -76,7 +76,7 @@ export function toSubscriptionView(dto: SubscriptionDto, i18n: I18nLike): Subscr
     planName: isFree ? i18n.t("plans.current.free") : dto.planName,
     isFree,
     statusLabel: dto.status ? i18n.t(`plans.status.${dto.status}`) : "",
-    quotaLabel: quotaLabel(dto.monthlyCorrectionQuota, i18n),
+    quotaLabel: quotaLabel(dto.dailyCorrectionQuota, i18n),
     periodLabel,
     isCancelling: dto.cancelAtPeriodEnd,
     canCancel: !isFree && live && !dto.cancelAtPeriodEnd,

@@ -4,7 +4,7 @@ package com.photographynow.plans.domain;
  * Un plan del catálogo. Los precios pueden ser {@code null}: "por definir". Una cuota {@code null} es "sin límite".
  */
 public record Plan(String code, String name, Integer monthlyPriceCents, Integer yearlyPriceCents, String currency,
-                   Integer monthlyCorrectionQuota, boolean adFree, boolean allLessons, int trialDays, boolean active) {
+                   Integer dailyCorrectionQuota, boolean adFree, boolean allLessons, int trialDays, boolean active) {
 
     public static final String FREE_CODE = "FREE";
 

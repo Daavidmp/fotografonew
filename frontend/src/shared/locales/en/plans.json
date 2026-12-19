@@ -2,16 +2,16 @@
   "title": "Plans",
   "subtitle": "Choose how you want to learn",
   "catalogue": "Available plans",
-  "priceTbd": "Price to be defined",
   "perMonth": "{price} / month",
   "perYear": "{price} / year",
   "unlimited": "Unlimited",
-  "quota": "{count} correction a month | {count} corrections a month",
+  "quota": "{count} correction a day | {count} corrections a day",
   "corrections": "Corrections",
   "trial": "{days}-day trial",
   "features": {
     "adFree": "No ads",
-    "allLessons": "All lessons"
+    "allLessons": "All lessons",
+    "withAds": "With ads"
   },
   "interval": {
     "label": "Billing",
@@ -48,5 +48,11 @@
     "paymentUnavailable": "Payment is not available yet. We are working on it: please try again later.",
     "alreadySubscribed": "You already have a live subscription.",
     "failed": "We could not start the trial. Please try again."
+  },
+  "free": "Free",
+  "ad": {
+    "label": "Advertisement",
+    "text": "Go Premium: unlimited corrections, every lesson and no ads.",
+    "cta": "Remove ads"
   }
 }

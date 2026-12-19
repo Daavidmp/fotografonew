@@ -111,7 +111,7 @@ class CorrectionsTestKit {
         }
 
         @Override
-        public Optional<Integer> monthlyQuota(UUID studentId) {
+        public Optional<Integer> dailyQuota(UUID studentId) {
             return limit;
         }
 

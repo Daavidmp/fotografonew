@@ -15,17 +15,17 @@ import java.util.UUID;
 public record SubscriptionView(UUID id, String planCode, String planName, SubscriptionStatus status,
                                BillingInterval interval, Instant trialEndsAt, Instant currentPeriodStart,
                                Instant currentPeriodEnd, boolean cancelAtPeriodEnd, boolean premium,
-                               Integer monthlyCorrectionQuota, boolean adFree) {
+                               Integer dailyCorrectionQuota, boolean adFree) {
 
     public static SubscriptionView of(Subscription s, Plan plan, Instant now) {
         return new SubscriptionView(s.id(), plan.code(), plan.name(), s.status(), s.interval(), s.trialEndsAt(),
                 s.currentPeriodStart(), s.currentPeriodEnd(), s.cancelAtPeriodEnd(), s.grantsPremium(plan, now),
-                plan.monthlyCorrectionQuota(), plan.adFree());
+                plan.dailyCorrectionQuota(), plan.adFree());
     }
 
     /** El plan gratuito efectivo de quien no tiene suscripción vigente. */
     public static SubscriptionView free(Plan freePlan) {
         return new SubscriptionView(null, freePlan.code(), freePlan.name(), null, null, null, null, null, false,
-                freePlan.allLessons(), freePlan.monthlyCorrectionQuota(), freePlan.adFree());
+                freePlan.allLessons(), freePlan.dailyCorrectionQuota(), freePlan.adFree());
     }
 }

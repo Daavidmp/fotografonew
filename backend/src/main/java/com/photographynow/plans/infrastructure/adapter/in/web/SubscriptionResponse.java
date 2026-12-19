@@ -10,11 +10,11 @@ import java.util.UUID;
 record SubscriptionResponse(UUID id, String planCode, String planName, SubscriptionStatus status,
                             BillingInterval interval, Instant trialEndsAt, Instant currentPeriodStart,
                             Instant currentPeriodEnd, boolean cancelAtPeriodEnd, boolean premium,
-                            Integer monthlyCorrectionQuota, boolean adFree) {
+                            Integer dailyCorrectionQuota, boolean adFree) {
 
     static SubscriptionResponse from(SubscriptionView v) {
         return new SubscriptionResponse(v.id(), v.planCode(), v.planName(), v.status(), v.interval(), v.trialEndsAt(),
                 v.currentPeriodStart(), v.currentPeriodEnd(), v.cancelAtPeriodEnd(), v.premium(),
-                v.monthlyCorrectionQuota(), v.adFree());
+                v.dailyCorrectionQuota(), v.adFree());
     }
 }

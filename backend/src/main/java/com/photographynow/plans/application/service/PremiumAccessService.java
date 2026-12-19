@@ -36,13 +36,13 @@ class PremiumAccessService implements PremiumAccessUseCase {
     }
 
     @Override
-    public Optional<Integer> monthlyCorrectionQuota(UUID userId) {
+    public Optional<Integer> dailyCorrectionQuota(UUID userId) {
         Plan plan = liveSubscription(userId, clock.instant())
                 .flatMap(s -> loadPlan.findByCode(s.planCode()))
                 .or(() -> loadPlan.findByCode(Plan.FREE_CODE))
                 .orElse(null);
         // Si faltase hasta el plan FREE (no debería), la opción segura es no conceder correcciones.
-        return plan == null ? Optional.of(0) : Optional.ofNullable(plan.monthlyCorrectionQuota());
+        return plan == null ? Optional.of(0) : Optional.ofNullable(plan.dailyCorrectionQuota());
     }
 
     private Optional<Subscription> liveSubscription(UUID userId, Instant now) {

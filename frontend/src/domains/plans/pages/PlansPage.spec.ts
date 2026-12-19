@@ -14,7 +14,7 @@ const free = {
   monthlyPriceCents: 0,
   yearlyPriceCents: 0,
   currency: "EUR",
-  monthlyCorrectionQuota: 1,
+  dailyCorrectionQuota: 1,
   adFree: false,
   allLessons: false,
   trialDays: 0,
@@ -22,10 +22,10 @@ const free = {
 const premium = {
   code: "PREMIUM",
   name: "Premium",
-  monthlyPriceCents: null,
-  yearlyPriceCents: null,
+  monthlyPriceCents: 1999,
+  yearlyPriceCents: 21000,
   currency: "EUR",
-  monthlyCorrectionQuota: null,
+  dailyCorrectionQuota: null,
   adFree: true,
   allLessons: true,
   trialDays: 7,
@@ -41,7 +41,7 @@ const freeMine = {
   currentPeriodEnd: null,
   cancelAtPeriodEnd: false,
   premium: false,
-  monthlyCorrectionQuota: 1,
+  dailyCorrectionQuota: 1,
   adFree: false,
 };
 const trialing = {
@@ -53,7 +53,7 @@ const trialing = {
   trialEndsAt: "2026-12-22T00:00:00Z",
   currentPeriodEnd: "2027-01-15T00:00:00Z",
   premium: true,
-  monthlyCorrectionQuota: null,
+  dailyCorrectionQuota: null,
 };
 
 async function mountPage() {
@@ -74,12 +74,19 @@ describe("PlansPage", () => {
     vi.mocked(service.fetchMySubscription).mockResolvedValue(freeMine);
   });
 
-  it("should show undefined prices and unlimited quota as such, and my effective free plan", async () => {
+  it("should show the prices, the free plan with ads and unlimited quota, and my effective free plan", async () => {
     const wrapper = await mountPage();
 
     expect(wrapper.find('[data-testid="plans--current--name-txt"]').text()).toBe("Plan gratuito");
-    expect(wrapper.find('[data-testid="plans--plan-PREMIUM-price-txt"]').text()).toBe(
-      "Precio por definir",
+    expect(wrapper.find('[data-testid="plans--plan-PREMIUM-price-txt"]').text()).toMatch(
+      /^19,99\s€ \/ mes$/,
+    );
+    expect(wrapper.find('[data-testid="plans--plan-FREE-price-txt"]').text()).toBe("Gratis");
+    expect(wrapper.find('[data-testid="plans--plan-FREE-quota-txt"]').text()).toContain(
+      "1 corrección al día",
+    );
+    expect(wrapper.find('[data-testid="plans--plan-FREE-feature-0-txt"]').text()).toBe(
+      "Con anuncios",
     );
     expect(wrapper.find('[data-testid="plans--plan-PREMIUM-quota-txt"]').text()).toContain(
       "Sin límite",

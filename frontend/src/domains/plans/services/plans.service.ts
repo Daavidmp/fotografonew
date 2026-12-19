@@ -14,12 +14,12 @@ export type SubscriptionStatus = "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELLED
 export interface PlanDto {
   code: string;
   name: string;
-  /** `null` means "price to be defined". */
+  /** `null` (or 0) on the free plan. */
   monthlyPriceCents: number | null;
   yearlyPriceCents: number | null;
   currency: string;
-  /** `null` means unlimited. */
-  monthlyCorrectionQuota: number | null;
+  /** Corrections a day; `null` means unlimited. */
+  dailyCorrectionQuota: number | null;
   adFree: boolean;
   allLessons: boolean;
   trialDays: number;
@@ -37,7 +37,7 @@ export interface SubscriptionDto {
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
   premium: boolean;
-  monthlyCorrectionQuota: number | null;
+  dailyCorrectionQuota: number | null;
   adFree: boolean;
 }
 
