@@ -22,7 +22,6 @@ export function notificationTarget(
   }
   if (type === "NEW_MESSAGE") return data?.conversationId ? `/chat/${data.conversationId}` : null;
   if (type === "BADGE_AWARDED" || type === "LEVEL_UP") return "/progress";
-  if (type.startsWith("BOOKING_")) return "/bookings";
   return null;
 }
 

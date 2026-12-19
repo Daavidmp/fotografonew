@@ -13,7 +13,7 @@ describe("notifications.transformer", () => {
     ["NEW_MESSAGE", { conversationId: "k1" }, "/chat/k1"],
     ["BADGE_AWARDED", null, "/progress"],
     ["LEVEL_UP", {}, "/progress"],
-    ["BOOKING_CONFIRMED", { bookingId: "b" }, "/bookings"],
+    ["BOOKING_CONFIRMED", { bookingId: "b" }, null],
     ["SOMETHING_ELSE", { a: "b" }, null],
     ["NEW_MESSAGE", {}, null],
     ["CORRECTION_READY", null, null],

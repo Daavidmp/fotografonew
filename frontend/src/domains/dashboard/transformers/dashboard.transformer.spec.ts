@@ -32,7 +32,7 @@ describe("dashboard.transformer", () => {
       "new-correction",
       "lessons",
       "challenges",
-      "teachers",
+      "plans",
     ]);
   });
 

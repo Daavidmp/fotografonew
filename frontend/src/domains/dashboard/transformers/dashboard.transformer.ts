@@ -39,7 +39,7 @@ export function quickActions(isStaff: boolean, i18n: I18nLike): QuickAction[] {
       to: "/challenges",
       icon: "target",
     },
-    { id: "teachers", label: i18n.t("dashboard.actions.teachers"), to: "/teachers", icon: "users" },
+    { id: "plans", label: i18n.t("dashboard.actions.plans"), to: "/plans", icon: "credit-card" },
   ];
   if (isStaff) {
     actions.unshift({
