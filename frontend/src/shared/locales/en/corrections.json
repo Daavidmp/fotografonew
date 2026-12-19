@@ -47,7 +47,7 @@
     "note": "Note for the corrector",
     "noteHint": "Optional, up to {max} characters.",
     "submit": "Request correction",
-    "quotaExceeded": "You have used this month's free correction. Go Premium to request more.",
+    "quotaExceeded": "You have used today's free correction. Come back tomorrow or go Premium to request without limits.",
     "seePlans": "See plans"
   },
   "detail": {
@@ -94,5 +94,9 @@
       "title": "Each suggestion needs a title of up to {max} characters.",
       "crop": "The crop must be a rectangle that fits inside the photo."
     }
+  },
+  "hours": {
+    "student": "Teachers correct photos from 9:00 to 21:00. If you send yours outside those hours, it will be corrected from 9:00.",
+    "staff": "Your correction hours are from 9:00 to 21:00."
   }
 }

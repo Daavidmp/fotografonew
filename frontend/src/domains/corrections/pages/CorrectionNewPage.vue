@@ -5,6 +5,7 @@ import UiCard from "~/shared/components/display/UiCard.vue";
 import UiField from "~/shared/components/form/UiField.vue";
 import UiTextarea from "~/shared/components/form/UiTextarea.vue";
 import LayoutPage from "~/shared/components/layout/LayoutPage.vue";
+import CorrectionHoursNotice from "../components/CorrectionHoursNotice.vue";
 import CorrectionPhotoMarks from "../components/CorrectionPhotoMarks.vue";
 import { useCorrectionRequest } from "../composables/useCorrectionRequest";
 import { MAX_MARKS, MAX_NOTE_LENGTH } from "../transformers/corrections.transformer";
@@ -31,6 +32,7 @@ const {
     back-to="/corrections"
     testid-prefix="corrections--new"
   >
+    <CorrectionHoursNotice testid-prefix="corrections--new--hours" />
     <form class="flex flex-col gap-6" novalidate @submit.prevent="submit">
       <UiCard testid-prefix="corrections--new--photo">
         <h2 data-testid="corrections--new--photo-title-txt" class="mb-3 text-base font-semibold">

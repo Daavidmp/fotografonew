@@ -4,6 +4,7 @@ import UiButton from "~/shared/components/actions/UiButton.vue";
 import UiIcon from "~/shared/components/display/UiIcon.vue";
 import FeatureAsyncState from "~/shared/components/feedback/FeatureAsyncState.vue";
 import LayoutPage from "~/shared/components/layout/LayoutPage.vue";
+import CorrectionHoursNotice from "../components/CorrectionHoursNotice.vue";
 import CorrectionCard from "../components/CorrectionCard.vue";
 import { useCorrectionList } from "../composables/useCorrectionList";
 
@@ -24,6 +25,7 @@ onMounted(load);
         {{ $t("corrections.askNew") }}
       </UiButton>
     </template>
+    <CorrectionHoursNotice testid-prefix="corrections--page--hours" />
 
     <FeatureAsyncState
       :is-loading="isLoading"

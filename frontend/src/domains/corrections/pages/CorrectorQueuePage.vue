@@ -6,6 +6,7 @@ import UiBadge from "~/shared/components/display/UiBadge.vue";
 import UiCard from "~/shared/components/display/UiCard.vue";
 import FeatureAsyncState from "~/shared/components/feedback/FeatureAsyncState.vue";
 import LayoutPage from "~/shared/components/layout/LayoutPage.vue";
+import CorrectionHoursNotice from "../components/CorrectionHoursNotice.vue";
 import { useCorrectionQueue } from "../composables/useCorrectionQueue";
 
 const {
@@ -30,6 +31,7 @@ onMounted(load);
     :subtitle="$t('corrections.queue.subtitle')"
     testid-prefix="corrections--queue"
   >
+    <CorrectionHoursNotice for-staff testid-prefix="corrections--queue--hours" />
     <p
       v-if="tookTooLate"
       role="alert"

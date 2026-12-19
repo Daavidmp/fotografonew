@@ -47,7 +47,7 @@
     "note": "Nota para el corrector",
     "noteHint": "Opcional, hasta {max} caracteres.",
     "submit": "Pedir corrección",
-    "quotaExceeded": "Has agotado la corrección gratuita de este mes. Pasa a Premium para pedir más.",
+    "quotaExceeded": "Ya has usado tu corrección gratuita de hoy. Vuelve mañana o pásate a Premium para pedir sin límite.",
     "seePlans": "Ver planes"
   },
   "detail": {
@@ -94,5 +94,9 @@
       "title": "Cada sugerencia necesita un título de hasta {max} caracteres.",
       "crop": "El recorte tiene que ser un rectángulo que quepa dentro de la foto."
     }
+  },
+  "hours": {
+    "student": "Los profesores corrigen las fotos de 9:00 a 21:00. Si la envías fuera de ese horario, la corregirán a partir de las 9:00.",
+    "staff": "Tu horario de corrección es de 9:00 a 21:00."
   }
 }
