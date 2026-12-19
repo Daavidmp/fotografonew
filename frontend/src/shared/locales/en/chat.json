@@ -1,19 +1,10 @@
 {
-  "title": "Chat",
-  "selectConversation": "Pick a conversation to read it.",
-  "emptyList": "You have no conversations yet",
-  "emptyListDescription": "They open by themselves when a corrector takes your correction, or you can write to someone on the team.",
-  "noMessages": "No messages yet",
+  "title": "Correction chat",
+  "hint": "This chat is only for talking about the photo of this correction with the person correcting it.",
   "emptyThread": "No messages yet. Write the first one!",
   "unknownPerson": "Unknown person",
-  "photo": "📷 Photo",
   "photoRemoved": "Photo removed",
   "photoAlt": "Photo sent",
-  "unreadCount": "{count} unread",
-  "kind": {
-    "CORRECTION": "Correction",
-    "DIRECT": "Direct"
-  },
   "loadOlder": "Load earlier messages",
   "composer": {
     "placeholder": "Write a message",
@@ -32,7 +23,6 @@
     "send": "Send screenshot"
   },
   "open": {
-    "label": "Open chat",
-    "forbidden": "You can only open a direct chat with someone on the team."
+    "label": "Talk about this photo"
   }
 }

@@ -24,8 +24,8 @@ vi.mock("~/shared/services/users.service", () => ({
 
 const conversation = {
   id: "c1",
-  kind: "DIRECT" as const,
-  correctionId: null,
+  kind: "CORRECTION" as const,
+  correctionId: "k1",
   participants: ["me", "ana"],
   createdAt: "2026-12-01T10:00:00Z",
   unread: 1,

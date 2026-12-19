@@ -17,7 +17,17 @@ export function useConversationThread(conversationId: Ref<string>) {
   const authentication = useAuthenticationStore();
   const directory = useUserDirectoryStore();
 
-  const { isLoading, error, execute: load } = useAsyncState((id: string) => store.loadMessages(id));
+  // The chat list is gone, so the thread loads the conversations itself: it needs them for the other person's name
+  // and so that live messages of this conversation are applied.
+  const {
+    isLoading,
+    error,
+    execute: load,
+  } = useAsyncState(async (id: string) => {
+    if (!store.conversations.some((candidate) => candidate.id === id))
+      await store.loadConversations();
+    await store.loadMessages(id);
+  });
   const { execute: markRead } = useAsyncState((id: string) => store.markRead(id));
   const { isLoading: isSending, execute: sendOnce } = useAsyncState(
     async (id: string, payload: SendMessagePayload) => {

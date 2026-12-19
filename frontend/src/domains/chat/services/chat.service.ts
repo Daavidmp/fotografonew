@@ -1,5 +1,4 @@
 import { apiService } from "~/shared/services/httpClient";
-import { errorStatus } from "~/shared/transformers/apiError.transformer";
 
 /** Endpoint map, private to this module and exported only so specs name the same strings. */
 export const CHAT_URLS = {
@@ -8,8 +7,6 @@ export const CHAT_URLS = {
   messages: (id: string) => `/api/conversations/${id}/messages`,
   read: (id: string) => `/api/conversations/${id}/read`,
 } as const;
-
-const HTTP_FORBIDDEN = 403;
 
 export type ConversationKind = "CORRECTION" | "DIRECT";
 export type MessageKind = "TEXT" | "IMAGE";
@@ -50,20 +47,6 @@ export interface SendMessagePayload {
 export async function fetchConversations(page = 0, size = 50): Promise<ConversationDto[]> {
   return (
     await apiService.get<ConversationDto[]>(CHAT_URLS.conversations, { params: { page, size } })
-  ).data;
-}
-
-/**
- * A direct chat is refused (403) when neither person is on the team; the button that asks shows that inline,
- * so the interceptor must not toast it too.
- */
-export async function openDirectConversation(userId: string): Promise<ConversationDto> {
-  return (
-    await apiService.post<ConversationDto>(
-      CHAT_URLS.conversations,
-      { userId },
-      { skipFeedbackInterceptor: (error) => errorStatus(error) === HTTP_FORBIDDEN },
-    )
   ).data;
 }
 

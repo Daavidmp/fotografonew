@@ -1,26 +1,16 @@
-import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { useAsyncState } from "~/shared/composables/useAsyncState";
-import { errorStatus } from "~/shared/transformers/apiError.transformer";
-import { fetchConversationByCorrection, openDirectConversation } from "../services/chat.service";
+import { fetchConversationByCorrection } from "../services/chat.service";
 
-const HTTP_FORBIDDEN = 403;
-
-/** Finds (or opens) the conversation for a correction or a person and goes to it. */
+/** Finds the conversation of a correction and goes to it: the chat only exists to talk about that photo. */
 export function useOpenChat() {
   const router = useRouter();
 
-  const { isLoading, error, execute } = useAsyncState(
-    async (target: { correctionId?: string; userId?: string }) => {
-      const conversation = target.correctionId
-        ? await fetchConversationByCorrection(target.correctionId)
-        : await openDirectConversation(target.userId ?? "");
-      await router.push(`/chat/${conversation.id}`);
-      return conversation;
-    },
-  );
+  const { isLoading, execute } = useAsyncState(async (correctionId: string) => {
+    const conversation = await fetchConversationByCorrection(correctionId);
+    await router.push(`/chat/${conversation.id}`);
+    return conversation;
+  });
 
-  const isForbidden = computed(() => errorStatus(error.value) === HTTP_FORBIDDEN);
-
-  return { open: execute, isLoading, isForbidden };
+  return { open: execute, isLoading };
 }

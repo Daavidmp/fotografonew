@@ -1,19 +1,10 @@
 {
-  "title": "Chat",
-  "selectConversation": "Elige una conversación para leerla.",
-  "emptyList": "Todavía no tienes conversaciones",
-  "emptyListDescription": "Se abren solas cuando un corrector coge tu corrección, o puedes escribir a alguien del equipo.",
-  "noMessages": "Sin mensajes todavía",
+  "title": "Chat de la corrección",
+  "hint": "Este chat es solo para hablar de la foto de esta corrección con quien la corrige.",
   "emptyThread": "Aún no hay mensajes. ¡Escribe el primero!",
   "unknownPerson": "Persona desconocida",
-  "photo": "📷 Foto",
   "photoRemoved": "Foto eliminada",
   "photoAlt": "Foto enviada",
-  "unreadCount": "{count} sin leer",
-  "kind": {
-    "CORRECTION": "Corrección",
-    "DIRECT": "Directo"
-  },
   "loadOlder": "Cargar mensajes anteriores",
   "composer": {
     "placeholder": "Escribe un mensaje",
@@ -32,7 +23,6 @@
     "send": "Enviar captura"
   },
   "open": {
-    "label": "Abrir chat",
-    "forbidden": "Solo puedes abrir un chat directo con alguien del equipo."
+    "label": "Hablar de esta foto"
   }
 }

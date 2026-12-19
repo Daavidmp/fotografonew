@@ -23,8 +23,8 @@ const message = (id: string, minute: number, overrides: Partial<MessageDto> = {}
 });
 const conversation = (id: string, unread = 0): ConversationDto => ({
   id,
-  kind: "DIRECT",
-  correctionId: null,
+  kind: "CORRECTION",
+  correctionId: "k1",
   participants: ["me", "ana"],
   createdAt: "2026-12-01T10:00:00Z",
   unread,

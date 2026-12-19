@@ -1,12 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import type { ConversationDto, MessageDto } from "../services/chat.service";
+import type { MessageDto } from "../services/chat.service";
 import {
   composerState,
   countChars,
   MAX_MESSAGE_CHARS,
   mergeMessages,
-  toConversationView,
   toMessageView,
 } from "./chat.transformer";
 
@@ -19,7 +18,6 @@ const NOW = new Date("2026-12-15T12:00:00Z");
 const context = {
   meId: "me",
   nameOf: (id: string) => (id === "ana" ? "Ana" : ""),
-  avatarOf: (id: string) => (id === "ana" ? "https://img.test/ana.jpg" : null),
   i18n,
   now: NOW,
 };
@@ -34,17 +32,6 @@ const message = (overrides: Partial<MessageDto> = {}): MessageDto => ({
   createdAt: "2026-12-15T10:00:00Z",
   ...overrides,
 });
-const conversation = (overrides: Partial<ConversationDto> = {}): ConversationDto => ({
-  id: "c1",
-  kind: "DIRECT",
-  correctionId: null,
-  participants: ["me", "ana"],
-  createdAt: "2026-12-01T10:00:00Z",
-  unread: 2,
-  lastMessage: message(),
-  ...overrides,
-});
-
 describe("chat.transformer", () => {
   it("should count an emoji as one character, as the backend does", () => {
     expect(countChars("😀")).toBe(1);
@@ -63,54 +50,6 @@ describe("chat.transformer", () => {
   it("should not allow sending an empty or blank message", () => {
     expect(composerState("").canSend).toBe(false);
     expect(composerState("  \n ").canSend).toBe(false);
-  });
-
-  it("should name the other person, show their photo, preview the last text and show the time for today's messages", () => {
-    expect(toConversationView(conversation(), context)).toEqual({
-      id: "c1",
-      name: "Ana",
-      avatarUrl: "https://img.test/ana.jpg",
-      kind: "DIRECT",
-      kindLabel: "chat.kind.DIRECT",
-      preview: "Hola",
-      time: "time:2026-12-15T10:00:00.000Z",
-      unread: 2,
-      hasUnread: true,
-    });
-  });
-
-  it("should preview a photo as '📷 Foto' and use the date for an older message", () => {
-    const view = toConversationView(
-      conversation({
-        unread: null,
-        lastMessage: message({ kind: "IMAGE", body: null, createdAt: "2026-12-10T10:00:00Z" }),
-      }),
-      context,
-    );
-
-    expect(view.preview).toBe("chat.photo");
-    expect(view.time).toBe("short:2026-12-10T10:00:00.000Z");
-    expect(view.hasUnread).toBe(false);
-  });
-
-  it("should keep the caption in the preview of a photo and fall back when the person is unknown", () => {
-    const view = toConversationView(
-      conversation({
-        participants: ["me", "zoe"],
-        lastMessage: message({ kind: "IMAGE", body: "mira" }),
-      }),
-      context,
-    );
-
-    expect(view.preview).toBe("📷 mira");
-    expect(view.name).toBe("chat.unknownPerson");
-  });
-
-  it("should say there is nothing yet for a conversation without messages", () => {
-    const view = toConversationView(conversation({ lastMessage: null }), context);
-
-    expect(view.preview).toBe("chat.noMessages");
-    expect(view.time).toBe("");
   });
 
   it("should mark own messages and expose a photo link or flag the removed photo", () => {

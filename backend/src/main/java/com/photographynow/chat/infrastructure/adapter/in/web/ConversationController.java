@@ -6,7 +6,6 @@ import com.photographynow.chat.application.port.in.FindConversationByCorrectionU
 import com.photographynow.chat.application.port.in.ListMessagesUseCase;
 import com.photographynow.chat.application.port.in.ListMyConversationsUseCase;
 import com.photographynow.chat.application.port.in.MarkConversationReadUseCase;
-import com.photographynow.chat.application.port.in.OpenDirectConversationUseCase;
 import com.photographynow.chat.application.port.in.SendMessageUseCase;
 import com.photographynow.chat.application.port.in.SendPhotoMessageUseCase;
 import com.photographynow.chat.domain.ConversationId;
@@ -27,7 +26,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** El chat de quien hace la petición. Quien no participa en una conversación recibe 404, como si no existiera. */
+/**
+ * El chat de quien hace la petición. Solo existe el de cada corrección (se abre al aceptarla) y sirve para hablar de esa
+ * foto: no hay chat general. Quien no participa en una conversación recibe 404, como si no existiera.
+ */
 @RestController
 @RequestMapping("/api/conversations")
 class ConversationController {
@@ -37,14 +39,12 @@ class ConversationController {
     private final ListMessagesUseCase listMessages;
     private final SendMessageUseCase sendMessage;
     private final MarkConversationReadUseCase markRead;
-    private final OpenDirectConversationUseCase openDirect;
     private final SendPhotoMessageUseCase sendPhotoMessage;
 
     ConversationController(ListMyConversationsUseCase listMine, FindConversationByCorrectionUseCase findByCorrection,
                            ListMessagesUseCase listMessages, SendMessageUseCase sendMessage, MarkConversationReadUseCase markRead,
-                           OpenDirectConversationUseCase openDirect, SendPhotoMessageUseCase sendPhotoMessage) {
+                           SendPhotoMessageUseCase sendPhotoMessage) {
         this.sendPhotoMessage = sendPhotoMessage;
-        this.openDirect = openDirect;
         this.listMine = listMine;
         this.findByCorrection = findByCorrection;
         this.listMessages = listMessages;
@@ -57,15 +57,6 @@ class ConversationController {
     List<ConversationResponse> mine(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size,
                                     @AuthenticationPrincipal Jwt token) {
         return listMine.list(userId(token), Paging.of(page, size)).stream().map(ConversationResponse::from).toList();
-    }
-
-    /**
-     * Abre un chat con otra persona, cuando se quiera y sin ninguna corrección de por medio. Si ya hay uno entre las dos,
-     * devuelve ese (lo abra quien lo abra). Al menos una de las dos personas tiene que ser del equipo.
-     */
-    @PostMapping
-    ConversationResponse open(@Valid @RequestBody OpenConversationRequest body, @AuthenticationPrincipal Jwt token) {
-        return ConversationResponse.from(openDirect.open(userId(token), body.userId()));
     }
 
     /** La conversación de una corrección (existe desde que un corrector la acepta). */

@@ -1,9 +1,4 @@
-import type {
-  ConversationDto,
-  ConversationKind,
-  MessageDto,
-  MessageKind,
-} from "../services/chat.service";
+import type { MessageDto, MessageKind } from "../services/chat.service";
 
 export const MAX_MESSAGE_CHARS = 2000;
 
@@ -11,23 +6,8 @@ export const MAX_MESSAGE_CHARS = 2000;
 export interface ChatViewContext {
   meId: string | null;
   nameOf: (id: string) => string;
-  /** The person's profile photo; leave it out where no photo is shown. */
-  avatarOf?: (id: string) => string | null;
   i18n: I18nLike;
   now?: Date;
-}
-
-export interface ConversationView {
-  id: string;
-  name: string;
-  /** The other person's photo, `null` shows the initials. */
-  avatarUrl: string | null;
-  kind: ConversationKind;
-  kindLabel: string;
-  preview: string;
-  time: string;
-  unread: number;
-  hasUnread: boolean;
 }
 
 export interface MessageView {
@@ -63,32 +43,6 @@ function formatWhen(iso: string, { i18n, now = new Date() }: ChatViewContext): s
   const date = new Date(iso);
   const sameDay = date.toDateString() === now.toDateString();
   return i18n.d?.(date, sameDay ? "time" : "short") ?? iso;
-}
-
-function previewOf(message: MessageDto | null, i18n: I18nLike): string {
-  if (!message) return i18n.t("chat.noMessages");
-  if (message.kind === "IMAGE") return message.body ? `📷 ${message.body}` : i18n.t("chat.photo");
-  return message.body ?? "";
-}
-
-export function toConversationView(
-  dto: ConversationDto,
-  context: ChatViewContext,
-): ConversationView {
-  const { i18n, meId } = context;
-  const otherId = dto.participants.find((id) => id !== meId);
-  const unread = dto.unread ?? 0;
-  return {
-    id: dto.id,
-    name: (otherId && context.nameOf(otherId)) || i18n.t("chat.unknownPerson"),
-    avatarUrl: (otherId && context.avatarOf?.(otherId)) || null,
-    kind: dto.kind,
-    kindLabel: i18n.t(`chat.kind.${dto.kind}`),
-    preview: previewOf(dto.lastMessage, i18n),
-    time: dto.lastMessage ? formatWhen(dto.lastMessage.createdAt, context) : "",
-    unread,
-    hasUnread: unread > 0,
-  };
 }
 
 export function toMessageView(dto: MessageDto, context: ChatViewContext): MessageView {

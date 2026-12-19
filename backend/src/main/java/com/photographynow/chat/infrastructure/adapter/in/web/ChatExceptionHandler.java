@@ -1,8 +1,6 @@
 package com.photographynow.chat.infrastructure.adapter.in.web;
 
 import com.photographynow.chat.domain.AttachmentNotAvailableException;
-import com.photographynow.chat.domain.ChatNotAllowedException;
-import com.photographynow.chat.domain.ChatPartnerNotFoundException;
 import com.photographynow.chat.domain.ConversationNotFoundException;
 import com.photographynow.chat.domain.InvalidConversationException;
 import com.photographynow.chat.domain.InvalidMessageException;
@@ -33,16 +31,6 @@ class ChatExceptionHandler {
     @ExceptionHandler(AttachmentNotAvailableException.class)
     ProblemDetail attachmentNotAvailable(AttachmentNotAvailableException e) {
         return problem(HttpStatus.UNPROCESSABLE_CONTENT, "Foto no disponible", e.getMessage());
-    }
-
-    @ExceptionHandler(ChatPartnerNotFoundException.class)
-    ProblemDetail partnerNotFound(ChatPartnerNotFoundException e) {
-        return problem(HttpStatus.NOT_FOUND, "Persona no encontrada", e.getMessage());
-    }
-
-    @ExceptionHandler(ChatNotAllowedException.class)
-    ProblemDetail notAllowed(ChatNotAllowedException e) {
-        return problem(HttpStatus.FORBIDDEN, "No permitido", e.getMessage());
     }
 
     private static ProblemDetail problem(HttpStatus status, String title, String detail) {

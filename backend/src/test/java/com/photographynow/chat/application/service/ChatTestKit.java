@@ -1,11 +1,9 @@
 package com.photographynow.chat.application.service;
 
-import com.photographynow.chat.application.ChatPerson;
 import com.photographynow.chat.application.ConversationSummary;
 import com.photographynow.chat.application.MessagePaging;
 import com.photographynow.chat.application.Paging;
 import com.photographynow.chat.application.PhotoLink;
-import com.photographynow.chat.application.port.out.ChatDirectoryPort;
 import com.photographynow.chat.application.port.out.ChatNotificationsPort;
 import com.photographynow.chat.application.port.out.ChatPhotosPort;
 import com.photographynow.chat.application.MessageView;
@@ -54,18 +52,9 @@ class ChatTestKit {
     final ListMyConversationsService listMine = new ListMyConversationsService(chat);
     final MarkConversationReadService markRead = new MarkConversationReadService(chat, chat, clock);
 
-    final FakeDirectory directory = new FakeDirectory();
-    final OpenDirectConversationService openDirect = new OpenDirectConversationService(chat, chat, directory, clock);
-
     final UUID ana = UUID.randomUUID();
     final UUID angel = UUID.randomUUID();
     final UUID luis = UUID.randomUUID();
-
-    ChatTestKit() {
-        directory.add(ana, false, true);     // alumna
-        directory.add(luis, false, true);    // otra alumna
-        directory.add(angel, true, true);    // corrector
-    }
 
     /** La conversación de una corrección de Ana, llevada por Ángel. */
     ConversationId conversationOfAnaAndAngel() {
@@ -159,20 +148,6 @@ class ChatTestKit {
                 return Optional.empty();
             }
             return Optional.of(new PhotoLink("https://archivos.test/" + photoId + "?firma=abc", START.plusSeconds(600)));
-        }
-    }
-
-    /** Directorio de personas de mentira: quién existe, si es del equipo y si está activa. */
-    static class FakeDirectory implements ChatDirectoryPort {
-        private final Map<UUID, ChatPerson> people = new HashMap<>();
-
-        void add(UUID id, boolean staff, boolean active) {
-            people.put(id, new ChatPerson(id, staff, active));
-        }
-
-        @Override
-        public Optional<ChatPerson> find(UUID userId) {
-            return Optional.ofNullable(people.get(userId));
         }
     }
 

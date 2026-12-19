@@ -317,136 +317,17 @@ class ChatApiIT {
         assertThat(times).isSortedAccordingTo(java.util.Comparator.reverseOrder());   // del más reciente al más antiguo
     }
 
-    // ------------------------------------------------------------------ chat directo, sin corrección
+    // ------------------------------------------------------------------ solo el chat de una corrección
 
     @Test
-    void a_student_opens_a_chat_with_a_corrector_whenever_she_wants_without_any_correction() throws Exception {
+    void there_is_no_general_chat_a_conversation_can_only_be_opened_by_accepting_a_correction() throws Exception {
         User ana = newUser();
         User angel = newCorrector();
 
-        String conversation = idOf(openDirect(ana, angel.id()).andExpect(status().isOk())
-                .andExpect(jsonPath("$.kind").value("DIRECT"))
-                .andExpect(jsonPath("$.correctionId").value(nullValue()))
-                .andExpect(jsonPath("$.participants", containsInAnyOrder(ana.id(), angel.id()))));
-
-        writeTo(ana, conversation, "Hola, ¿podrías ayudarme con el encuadre?").andExpect(status().isCreated());
-        writeTo(angel, conversation, "¡Claro, cuéntame!").andExpect(status().isCreated());
-
-        for (User who : List.of(ana, angel)) {
-            mvc.perform(get("/api/conversations/" + conversation + "/messages").header("Authorization", "Bearer " + who.token()))
-                    .andExpect(status().isOk())
-                    .andExpect(jsonPath("$", hasSize(2)))
-                    .andExpect(jsonPath("$[0].body").value("¡Claro, cuéntame!"));
-        }
-        mvc.perform(get("/api/conversations").header("Authorization", "Bearer " + angel.token()))
-                .andExpect(jsonPath("$[0].id").value(conversation))
-                .andExpect(jsonPath("$[0].kind").value("DIRECT"))
-                .andExpect(jsonPath("$[0].unread").value(0));
-    }
-
-    @Test
-    void opening_it_again_returns_the_same_chat_whoever_opens_it_and_stores_only_one() throws Exception {
-        User ana = newUser();
-        User angel = newCorrector();
-
-        String first = idOf(openDirect(ana, angel.id()).andExpect(status().isOk()));
-        String again = idOf(openDirect(ana, angel.id()).andExpect(status().isOk()));
-        String fromTheOtherSide = idOf(openDirect(angel, ana.id()).andExpect(status().isOk()));
-
-        assertThat(again).isEqualTo(first);
-        assertThat(fromTheOtherSide).isEqualTo(first);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM conversations WHERE kind = 'DIRECT' AND id IN "
-                + "(SELECT conversation_id FROM conversation_participants WHERE user_id = ?::uuid)", Integer.class, ana.id())).isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM conversation_participants WHERE conversation_id = ?::uuid", Integer.class, first)).isEqualTo(2);
-    }
-
-    @Test
-    void two_students_cannot_open_a_chat_but_an_admin_counts_as_staff() throws Exception {
-        User ana = newUser();
-        User luis = newUser();
-        String adminId = JsonPath.read(mvc.perform(get("/api/me").header("Authorization", "Bearer " + adminToken()))
-                .andReturn().getResponse().getContentAsString(), "$.id");
-
-        openDirect(ana, luis.id()).andExpect(status().isForbidden());
-        openDirect(ana, adminId).andExpect(status().isOk());
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM conversation_participants WHERE user_id = ?::uuid", Integer.class, luis.id())).isZero();
-    }
-
-    @Test
-    void invalid_requests_to_open_a_direct_chat() throws Exception {
-        User ana = newUser();
-        User angel = newCorrector();
-        User suspended = newCorrector();
-        jdbc.update("UPDATE users SET status = 'SUSPENDED' WHERE id = ?::uuid", suspended.id());
-
-        openDirect(ana, ana.id()).andExpect(status().isBadRequest());                                    // consigo misma
-        openDirect(ana, UUID.randomUUID().toString()).andExpect(status().isNotFound());                  // no existe
-        openDirect(ana, suspended.id()).andExpect(status().isNotFound());                                // cuenta suspendida
         mvc.perform(post("/api/conversations").header("Authorization", "Bearer " + ana.token())
-                .contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isBadRequest());
-        mvc.perform(post("/api/conversations").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"userId\":\"" + angel.id() + "\"}")).andExpect(status().isUnauthorized());
-    }
-
-    @Test
-    void a_direct_chat_is_private_to_its_two_people() throws Exception {
-        User ana = newUser();
-        User angel = newCorrector();
-        User luis = newUser();
-        User marta = newCorrector();
-        String conversation = idOf(openDirect(ana, angel.id()).andExpect(status().isOk()));
-        writeTo(ana, conversation, "privado").andExpect(status().isCreated());
-
-        for (User stranger : List.of(luis, marta)) {
-            mvc.perform(get("/api/conversations/" + conversation + "/messages").header("Authorization", "Bearer " + stranger.token()))
-                    .andExpect(status().isNotFound());
-            writeTo(stranger, conversation, "intruso").andExpect(status().isNotFound());
-        }
-    }
-
-    @Test
-    void a_direct_chat_and_the_chat_of_a_correction_between_the_same_two_people_are_separate() throws Exception {
-        Chat correctionChat = openChat();
-
-        String direct = idOf(openDirect(correctionChat.ana(), correctionChat.angel().id()).andExpect(status().isOk()));
-
-        assertThat(direct).isNotEqualTo(correctionChat.conversationId());
-        mvc.perform(get("/api/conversations").header("Authorization", "Bearer " + correctionChat.ana().token()))
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[?(@.kind == 'DIRECT')]", hasSize(1)))
-                .andExpect(jsonPath("$[?(@.kind == 'CORRECTION')]", hasSize(1)));
-    }
-
-    @Test
-    void when_both_people_open_the_chat_at_the_same_time_exactly_one_conversation_exists() throws Exception {
-        User ana = newUser();
-        User angel = newCorrector();
-
-        int attempts = 8;
-        ExecutorService pool = Executors.newFixedThreadPool(attempts);
-        CountDownLatch go = new CountDownLatch(1);
-        List<Future<String>> results = new ArrayList<>();
-        for (int i = 0; i < attempts; i++) {
-            boolean anaOpens = i % 2 == 0;
-            results.add(pool.submit(() -> {
-                go.await();
-                ResultActions opened = anaOpens ? openDirect(ana, angel.id()) : openDirect(angel, ana.id());
-                assertThat(opened.andReturn().getResponse().getStatus()).isEqualTo(200);   // nadie recibe un error por la carrera
-                return JsonPath.read(opened.andReturn().getResponse().getContentAsString(), "$.id");
-            }));
-        }
-        go.countDown();
-        Set<String> ids = new HashSet<>();
-        for (Future<String> result : results) {
-            ids.add(result.get(30, TimeUnit.SECONDS));
-        }
-        pool.shutdown();
-
-        assertThat(ids).hasSize(1);                                          // todos recibieron la misma conversación
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM conversations WHERE direct_key = ?", Integer.class,
-                jdbc.queryForObject("SELECT direct_key FROM conversations WHERE id = ?::uuid", String.class, ids.iterator().next()))).isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM conversation_participants WHERE conversation_id = ?::uuid", Integer.class,
-                ids.iterator().next())).isEqualTo(2);                         // sin participantes duplicados ni conversaciones huérfanas
+                .contentType(MediaType.APPLICATION_JSON).content("{\"userId\":\"" + angel.id() + "\"}"))
+                .andExpect(status().isMethodNotAllowed());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM conversations WHERE kind = 'DIRECT'", Integer.class)).isZero();
     }
 
     // ------------------------------------------------------------------ emojis
@@ -724,11 +605,6 @@ class ChatApiIT {
         String captionJson = caption == null ? "null" : "\"" + caption + "\"";
         return mvc.perform(post("/api/conversations/" + chat.conversationId() + "/messages").header("Authorization", "Bearer " + who.token())
                 .contentType(MediaType.APPLICATION_JSON).content("{\"photoId\":\"" + photoId + "\",\"body\":" + captionJson + "}"));
-    }
-
-    private ResultActions openDirect(User who, String otherUserId) throws Exception {
-        return mvc.perform(post("/api/conversations").header("Authorization", "Bearer " + who.token())
-                .contentType(MediaType.APPLICATION_JSON).content("{\"userId\":\"" + otherUserId + "\"}"));
     }
 
     private ResultActions writeTo(User who, String conversationId, String body) throws Exception {

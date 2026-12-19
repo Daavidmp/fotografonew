@@ -7,7 +7,6 @@ import {
   fetchConversations,
   fetchMessages,
   markConversationRead,
-  openDirectConversation,
   sendMessage,
 } from "./chat.service";
 
@@ -48,19 +47,5 @@ describe("chat.service", () => {
       body: "mira",
     });
     expect(apiService.post).toHaveBeenNthCalledWith(2, "/api/conversations/c1/read");
-  });
-
-  it("should not let the interceptor toast a 403 when opening a direct chat, only that status", async () => {
-    await openDirectConversation("u2");
-
-    const config = vi.mocked(apiService.post).mock.calls[0]![2]!;
-    const skip = config.skipFeedbackInterceptor as (error: unknown) => boolean;
-    expect(apiService.post).toHaveBeenCalledWith(
-      CHAT_URLS.conversations,
-      { userId: "u2" },
-      expect.anything(),
-    );
-    expect(skip({ response: { status: 403 } })).toBe(true);
-    expect(skip({ response: { status: 500 } })).toBe(false);
   });
 });
