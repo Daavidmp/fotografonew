@@ -4,6 +4,7 @@ import { apiService } from "~/shared/services/httpClient";
 export const LESSONS_URLS = {
   catalog: "/api/lessons",
   favorites: "/api/lessons/favorites",
+  completed: "/api/lessons/completed",
   continueWatching: "/api/lessons/continue",
   topics: "/api/topics",
   byId: (id: string) => `/api/lessons/${id}`,
@@ -77,6 +78,12 @@ export async function fetchCatalog(params: CatalogParams): Promise<LessonItemDto
 
 export async function fetchFavorites(params: PageParams): Promise<LessonItemDto[]> {
   return (await apiService.get<LessonItemDto[]>(LESSONS_URLS.favorites, { params: { ...params } }))
+    .data;
+}
+
+/** The lessons this person finished, last finished first. */
+export async function fetchCompleted(params: PageParams): Promise<LessonItemDto[]> {
+  return (await apiService.get<LessonItemDto[]>(LESSONS_URLS.completed, { params: { ...params } }))
     .data;
 }
 

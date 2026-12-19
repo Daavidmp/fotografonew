@@ -5,7 +5,10 @@
   "completed": "Completed",
   "progress": "{percent}% watched",
   "chapters": "Chapters",
-  "tabs": { "all": "Catalogue", "favorites": "Favourites" },
+  "tabs": {
+    "all": "Catalogue",
+    "favorites": "Saved"
+  },
   "filters": {
     "search": "Search",
     "searchPlaceholder": "Title or topic…",
@@ -21,7 +24,7 @@
   },
   "empty": {
     "catalog": "No lessons match those filters",
-    "favorites": "You have no favourite lessons yet"
+    "favorites": "You have not saved any lesson yet"
   },
   "continue": {
     "title": "Keep watching",
@@ -35,12 +38,23 @@
     "cta": "See plans"
   },
   "favorite": {
-    "add": "Add to favourites",
-    "remove": "Remove from favourites"
+    "add": "Save for later",
+    "remove": "Remove from saved"
   },
   "complete": {
     "button": "Mark as completed",
     "earned": "Lesson completed! You earned {xp} XP.",
     "already": "This lesson was already completed."
+  },
+  "myCourses": {
+    "tabs": {
+      "completed": "Completed",
+      "saved": "Saved for later"
+    },
+    "empty": {
+      "completed": "You have not finished any course yet",
+      "saved": "You have no courses saved for later"
+    },
+    "browse": "See all lessons"
   }
 }

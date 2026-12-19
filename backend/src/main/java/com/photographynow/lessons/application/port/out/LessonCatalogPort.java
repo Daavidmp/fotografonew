@@ -15,6 +15,9 @@ public interface LessonCatalogPort {
     /** Mis favoritas publicadas, la última marcada primero. */
     List<LessonSummary> favorites(UUID userId, Paging paging);
 
+    /** Mis clases completadas y publicadas, la última terminada primero. */
+    List<LessonSummary> completed(UUID userId, Paging paging);
+
     /** Publicadas con progreso mayor que 0 y sin completar, la última vista primero. */
     List<LessonSummary> inProgress(UUID userId, int limit);
 

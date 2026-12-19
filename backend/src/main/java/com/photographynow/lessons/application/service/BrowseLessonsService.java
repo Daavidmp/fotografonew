@@ -37,6 +37,11 @@ class BrowseLessonsService implements BrowseLessonsUseCase {
     }
 
     @Override
+    public List<LessonItem> completed(UUID userId, Paging paging) {
+        return withLocks(userId, catalog.completed(userId, paging));
+    }
+
+    @Override
     public List<LessonItem> continueWatching(UUID userId) {
         return withLocks(userId, catalog.inProgress(userId, CONTINUE_LIMIT));
     }

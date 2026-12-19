@@ -5,7 +5,10 @@
   "completed": "Completada",
   "progress": "{percent}% visto",
   "chapters": "Capítulos",
-  "tabs": { "all": "Catálogo", "favorites": "Favoritas" },
+  "tabs": {
+    "all": "Catálogo",
+    "favorites": "Guardadas"
+  },
   "filters": {
     "search": "Buscar",
     "searchPlaceholder": "Título o tema…",
@@ -21,7 +24,7 @@
   },
   "empty": {
     "catalog": "No hay clases con esos filtros",
-    "favorites": "Aún no tienes clases favoritas"
+    "favorites": "Aún no has guardado ninguna clase"
   },
   "continue": {
     "title": "Seguir viendo",
@@ -35,12 +38,23 @@
     "cta": "Ver planes"
   },
   "favorite": {
-    "add": "Añadir a favoritas",
-    "remove": "Quitar de favoritas"
+    "add": "Guardar para más tarde",
+    "remove": "Quitar de guardadas"
   },
   "complete": {
     "button": "Marcar como completada",
     "earned": "¡Clase completada! Has ganado {xp} XP.",
     "already": "Esta clase ya estaba completada."
+  },
+  "myCourses": {
+    "tabs": {
+      "completed": "Realizados",
+      "saved": "Guardados para más tarde"
+    },
+    "empty": {
+      "completed": "Todavía no has terminado ningún curso",
+      "saved": "No tienes cursos guardados para más tarde"
+    },
+    "browse": "Ver todas las clases"
   }
 }

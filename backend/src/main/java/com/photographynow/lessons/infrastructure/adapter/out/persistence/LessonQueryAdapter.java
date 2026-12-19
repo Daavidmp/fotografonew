@@ -68,6 +68,12 @@ class LessonQueryAdapter implements LessonCatalogPort, TopicCatalogPort {
     }
 
     @Override
+    public List<LessonSummary> completed(UUID userId, Paging paging) {
+        return fetch(userId, "l.status = 'PUBLISHED' AND p.completed_at IS NOT NULL", "p.completed_at DESC, l.id DESC",
+                Map.of(), paging.size(), paging.offset());
+    }
+
+    @Override
     public List<LessonSummary> inProgress(UUID userId, int limit) {
         return fetch(userId, "l.status = 'PUBLISHED' AND p.position_seconds > 0 AND p.completed_at IS NULL",
                 "p.last_watched_at DESC, l.id DESC", Map.of(), limit, 0);

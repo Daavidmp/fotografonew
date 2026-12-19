@@ -64,6 +64,14 @@ class LessonController {
         return browse.favorites(userId(token), Paging.of(page, size)).stream().map(LessonItemResponse::from).toList();
     }
 
+    /** Las clases que ya ha terminado, para la pestaña "Mis cursos" del perfil. */
+    @GetMapping("/lessons/completed")
+    List<LessonItemResponse> completed(@RequestParam(required = false) Integer page,
+                                       @RequestParam(required = false) Integer size,
+                                       @AuthenticationPrincipal Jwt token) {
+        return browse.completed(userId(token), Paging.of(page, size)).stream().map(LessonItemResponse::from).toList();
+    }
+
     @GetMapping("/lessons/continue")
     List<LessonItemResponse> continueWatching(@AuthenticationPrincipal Jwt token) {
         return browse.continueWatching(userId(token)).stream().map(LessonItemResponse::from).toList();

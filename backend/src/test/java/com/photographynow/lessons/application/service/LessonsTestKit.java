@@ -139,6 +139,12 @@ class LessonsTestKit {
         }
 
         @Override
+        public List<LessonSummary> completed(UUID userId, Paging paging) {
+            return lessons.values().stream().map(l -> summary(l, userId))
+                    .filter(s -> s.progress() != null && s.progress().completed()).toList();
+        }
+
+        @Override
         public List<LessonSummary> inProgress(UUID userId, int limit) {
             return lessons.values().stream().map(l -> summary(l, userId))
                     .filter(s -> s.progress() != null && s.progress().positionSeconds() > 0 && !s.progress().completed())

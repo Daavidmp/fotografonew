@@ -5,6 +5,7 @@ import { useSessionReset } from "~/shared/composables/useSessionReset";
 import {
   deleteFavorite,
   fetchCatalog,
+  fetchCompleted,
   fetchContinue,
   fetchFavorites,
   fetchLesson,
@@ -18,6 +19,7 @@ import {
 import { toTopicOptions } from "../transformers/lessons.transformer";
 
 export const LESSONS_PAGE_SIZE = 12;
+const MY_COURSES_PAGE_SIZE = 100;
 
 export interface LessonFilters {
   topic: string;
@@ -32,6 +34,7 @@ export const useLessonsStore = defineStore("lessons", () => {
   const favorites = ref<LessonItemDto[]>([]);
   const favoritesHasMore = ref(false);
   const continueList = ref<LessonItemDto[]>([]);
+  const completed = ref<LessonItemDto[]>([]);
   const lesson = ref<LessonDetailDto | null>(null);
   const topics = useCachedCatalogue(fetchTopics, toTopicOptions);
 
@@ -62,6 +65,11 @@ export const useLessonsStore = defineStore("lessons", () => {
     favoritesHasMore.value = items.length === LESSONS_PAGE_SIZE;
   }
 
+  /** The profile shows them all in one go: a person finishes few enough lessons for one large page. */
+  async function loadCompleted(): Promise<void> {
+    completed.value = await fetchCompleted({ page: 0, size: MY_COURSES_PAGE_SIZE });
+  }
+
   async function loadContinue(): Promise<void> {
     continueList.value = await fetchContinue();
   }
@@ -83,7 +91,7 @@ export const useLessonsStore = defineStore("lessons", () => {
   async function setFavorite(id: string, favorite: boolean): Promise<void> {
     await (favorite ? putFavorite(id) : deleteFavorite(id));
     if (lesson.value?.id === id) lesson.value = { ...lesson.value, favorite };
-    for (const list of [catalog, continueList]) {
+    for (const list of [catalog, continueList, completed]) {
       list.value = list.value.map((item) => (item.id === id ? { ...item, favorite } : item));
     }
     if (!favorite) favorites.value = favorites.value.filter((item) => item.id !== id);
@@ -93,6 +101,7 @@ export const useLessonsStore = defineStore("lessons", () => {
     catalog.value = [];
     favorites.value = [];
     continueList.value = [];
+    completed.value = [];
     lesson.value = null;
   });
 
@@ -102,12 +111,14 @@ export const useLessonsStore = defineStore("lessons", () => {
     favorites,
     favoritesHasMore,
     continueList,
+    completed,
     lesson,
     topicOptions: topics.get,
     ensureTopics: topics.ensure,
     loadCatalog,
     loadFavorites,
     loadContinue,
+    loadCompleted,
     loadLesson,
     saveProgress,
     complete,

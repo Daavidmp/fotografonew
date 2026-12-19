@@ -87,6 +87,6 @@ describe("LessonDetailPage", () => {
     await flushPromises();
 
     expect(service.putFavorite).toHaveBeenCalledWith("l1");
-    expect(byId(wrapper, "lessons--detail--favorite-btn").text()).toBe("Quitar de favoritas");
+    expect(byId(wrapper, "lessons--detail--favorite-btn").text()).toBe("Quitar de guardadas");
   });
 });

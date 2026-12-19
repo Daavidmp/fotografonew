@@ -396,6 +396,26 @@ class LessonsApiIT {
     }
 
     @Test
+    void completed_lists_only_the_lessons_i_finished() throws Exception {
+        String a = publishedLesson();
+        String b = publishedLesson();
+        String started = publishedLesson();
+        User ana = newStudent();
+        User luis = newStudent();
+
+        mvc.perform(post("/api/lessons/" + a + "/complete").header("Authorization", bearer(ana))).andExpect(status().isOk());
+        mvc.perform(post("/api/lessons/" + b + "/complete").header("Authorization", bearer(ana))).andExpect(status().isOk());
+        mvc.perform(put("/api/lessons/" + started + "/progress").header("Authorization", bearer(ana))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"positionSeconds\":30}")).andExpect(status().isOk());
+
+        mvc.perform(get("/api/lessons/completed").header("Authorization", bearer(ana)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[*].id", org.hamcrest.Matchers.containsInAnyOrder(a, b)))
+                .andExpect(jsonPath("$[0].progress.completed").value(true));
+        mvc.perform(get("/api/lessons/completed").header("Authorization", bearer(luis))).andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
     void continue_watching_lists_started_unfinished_lessons_last_seen_first() throws Exception {
         String a = publishedLesson();
         String b = publishedLesson();
